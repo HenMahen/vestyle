@@ -1,0 +1,27 @@
+{
+  "name": "vestyle-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "VESTYLE Fashion E-Commerce monorepo (React + Vite frontend, NestJS + Prisma backend)",
+  "packageManager": "pnpm@12.14.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev:backend": "pnpm --filter @vestyle/backend run start:dev",
+    "dev:frontend": "pnpm --filter @vestyle/frontend run dev",
+    "build": "pnpm -r run build",
+    "build:backend": "pnpm --filter @vestyle/backend run build",
+    "build:frontend": "pnpm --filter @vestyle/frontend run build",
+    "lint": "pnpm -r run lint",
+    "typecheck": "pnpm -r run typecheck",
+    "test:backend": "pnpm --filter @vestyle/backend run test",
+    "test:backend:e2e": "pnpm --filter @vestyle/backend run test:e2e",
+    "test:backend:cov": "pnpm --filter @vestyle/backend run test:cov",
+    "db:generate": "pnpm --filter @vestyle/backend run prisma:generate",
+    "db:migrate": "pnpm --filter @vestyle/backend run prisma:migrate",
+    "db:seed": "pnpm --filter @vestyle/backend run prisma:seed",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose down"
+  }
+}

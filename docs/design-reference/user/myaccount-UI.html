@@ -1,0 +1,526 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLANC — My Account</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F7F5F0',
+        'secondary-background': '#EAE7E0',
+        'pure-white': '#FFFFFF',
+        'dark-charcoal': '#252525',
+        'muted-olive': '#68745E',
+        'neutral-border': '#DDD9D1',
+        'primary': '#68745E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F5DA',
+        'on-primary-container': '#141E0E',
+        'secondary': '#252525',
+        'on-secondary': '#FFFFFF',
+        'surface': '#F7F5F0',
+        'on-surface': '#252525',
+        'on-surface-variant': '#5F5E5B',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EAE7E0',
+        'surface-container': '#E4E2DD',
+        'outline': '#DDD9D1',
+        'outline-variant': '#C8C6C2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'garment-flip': '420ms',
+        'drawer-enter': '320ms',
+        'drawer-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'garment-flip': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'garment-flip': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Editorial Navigation Bar (Parity with BLANC Shell) -->
+    <header class="w-full bg-surface-container-lowest sticky top-0 z-30 border-b border-outline">
+      <div class="max-w-[1440px] mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../home/AtelierVeraHomepage.html" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-widest uppercase whitespace-nowrap">
+          <span data-design-text-token="headline-lg">BLANC</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-md md:gap-gutter-xl ml-auto">
+          <a href="../home/AtelierVeraHomepage.html#all-products" aria-label="Search collection" class="inline-flex items-center gap-2 h-9 text-on-surface hover:text-primary transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+            <span data-design-text-token="label-lg" class="hidden sm:inline font-label text-label-lg uppercase">Search</span>
+          </a>
+
+          <a href="../account/Account.html" aria-label="Account" class="inline-flex items-center gap-2 h-9 text-primary transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+            <span data-design-text-token="label-lg" class="hidden sm:inline font-label text-label-lg uppercase">Account</span>
+          </a>
+
+          <a href="../orders/MyOrders.html" aria-label="My Orders" class="inline-flex items-center gap-2 h-9 text-on-surface hover:text-primary transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg" class="hidden sm:inline font-label text-label-lg uppercase">Orders</span>
+          </a>
+
+          <a href="../cart/Bag.html" id="bag-trigger" aria-label="Cart" class="inline-flex items-center gap-2 h-9 text-on-surface hover:text-primary transition-colors duration-state-change whitespace-nowrap">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+            <span data-design-text-token="label-lg" class="hidden sm:inline font-label text-label-lg uppercase">Cart</span>
+            <span id="bag-count" data-design-text-token="label-lg" class="font-label text-label-lg tabular-nums">(2)</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 bg-surface">
+      <div class="max-w-[1440px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section flex flex-col gap-gutter-xl">
+
+        <!-- Page Heading & Account Sub-Navigation -->
+        <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg border-b border-outline pb-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary tracking-widest">Private Client</span>
+            <h1 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-surface">My Account &amp; Profile</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-prose text-pretty">
+              Manage your personal profile, security credentials, and Indonesian delivery addresses for Atelier Véra.
+            </p>
+          </div>
+
+          <nav aria-label="Account sections" class="flex flex-wrap items-center gap-gutter-sm">
+            <a href="../orders/MyOrders.html" class="px-gutter-lg py-gutter-sm border border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface font-label text-label-sm uppercase tracking-wider transition-colors duration-state-change">
+              <span data-design-text-token="label-sm">My Orders</span>
+            </a>
+            <span aria-current="page" class="px-gutter-lg py-gutter-sm border border-primary bg-primary text-on-primary font-label text-label-sm uppercase tracking-wider">
+              <span data-design-text-token="label-sm">My Account / Profile</span>
+            </span>
+          </nav>
+        </section>
+
+        <!-- Account Management Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+          <!-- Left Column: Personal Info & Change Password -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+
+            <!-- 1. Personal Information & Edit Profile -->
+            <section aria-labelledby="personal-info-heading" class="bg-surface-container-lowest border border-outline p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex items-start justify-between gap-gutter-md border-b border-outline pb-gutter-md">
+                <div class="flex items-center gap-gutter-md">
+                  <div class="w-12 h-12 bg-secondary text-on-secondary flex items-center justify-center font-headline text-title-lg">
+                    NK
+                  </div>
+                  <div class="flex flex-col">
+                    <h2 id="personal-info-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Personal Information</h2>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">BLANC Private Member</span>
+                  </div>
+                </div>
+
+                <button id="edit-profile-toggle" type="button" class="px-gutter-md py-gutter-xs border border-on-surface bg-surface-container-lowest text-on-surface hover:bg-secondary hover:text-on-secondary font-label text-label-sm uppercase tracking-wider transition-colors duration-state-change" fdprocessedid="pjfa9s">
+                  Edit Profile
+                </button>
+              </div>
+
+              <!-- Read-only Profile View -->
+              <div id="profile-readonly" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Full Name</span>
+                  <span id="display-name" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Nadia Kusuma</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Email Address</span>
+                  <span id="display-email" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">nadia.kusuma@ateliervera.id</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Phone Number</span>
+                  <span id="display-phone" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface tabular-nums">+62 812-8840-2910</span>
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Preferred Boutique</span>
+                  <span id="display-boutique" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface">Plaza Indonesia, Jakarta</span>
+                </div>
+              </div>
+
+              <!-- Edit Profile Form (Hidden by default) -->
+              <form id="profile-edit-form" class="hidden flex flex-col gap-gutter-md">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="input-name" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Full Name</label>
+                    <input id="input-name" type="text" value="Nadia Kusuma" class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-0">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="input-email" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Email Address</label>
+                    <input id="input-email" type="email" value="nadia.kusuma@ateliervera.id" class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-0">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="input-phone" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Phone Number</label>
+                    <input id="input-phone" type="tel" value="+62 812-8840-2910" class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-0 tabular-nums">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="input-boutique" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Preferred Boutique</label>
+                    <select id="input-boutique" class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-0">
+                      <option value="Plaza Indonesia, Jakarta">Plaza Indonesia, Jakarta</option>
+                      <option value="Pacific Place, Jakarta">Pacific Place, Jakarta</option>
+                      <option value="Tunjungan Plaza, Surabaya">Tunjungan Plaza, Surabaya</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="flex items-center gap-gutter-sm pt-gutter-xs">
+                  <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-primary text-on-primary px-gutter-xl py-gutter-sm font-label text-label-lg uppercase tracking-wider hover:bg-secondary transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Save Changes</span>
+                  </button>
+                  <button id="cancel-profile-edit" type="button" class="inline-flex items-center justify-center border border-outline bg-surface-container-lowest text-on-surface px-gutter-lg py-gutter-sm font-label text-label-lg uppercase tracking-wider hover:border-on-surface transition-colors duration-state-change">
+                    Cancel
+                  </button>
+                </div>
+              </form>
+
+              <p id="profile-feedback" class="hidden font-body text-body-md text-primary">Profile details updated.</p>
+            </section>
+
+            <!-- 2. Change Password -->
+            <section aria-labelledby="password-heading" class="bg-surface-container-lowest border border-outline p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="border-b border-outline pb-gutter-md">
+                <h2 id="password-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Change Password</h2>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Use at least 8 characters with a mix of letters and numerals.</p>
+              </div>
+
+              <form id="password-form" class="flex flex-col gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="current-password" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Current Password</label>
+                  <input id="current-password" type="password" placeholder="••••••••••••" class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-0" fdprocessedid="a2v0so">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="new-password" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">New Password</label>
+                    <input id="new-password" type="password" placeholder="Minimum 8 characters" class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-0" fdprocessedid="rfgx9zh">
+                  </div>
+                  <div class="flex flex-col gap-gutter-xs">
+                    <label for="confirm-password" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Confirm New Password</label>
+                    <input id="confirm-password" type="password" placeholder="Re-enter new password" class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-0" fdprocessedid="wvfppm">
+                  </div>
+                </div>
+                <div class="flex items-center justify-between gap-gutter-md pt-gutter-xs">
+                  <button type="submit" class="inline-flex items-center justify-center border border-on-surface bg-secondary text-on-secondary px-gutter-xl py-gutter-sm font-label text-label-lg uppercase tracking-wider hover:bg-primary hover:border-primary transition-colors duration-state-change" fdprocessedid="zkmdwl">
+                    <span data-design-text-token="label-lg">Update Password</span>
+                  </button>
+                  <span id="password-feedback" class="hidden font-body text-body-md text-primary">Password updated successfully.</span>
+                </div>
+              </form>
+            </section>
+
+          </div>
+
+          <!-- Right Column: Manage Shipping Addresses & Logout -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+
+            <!-- 3. Manage Shipping Addresses -->
+            <section aria-labelledby="addresses-heading" class="bg-surface-container-lowest border border-outline p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg">
+              <div class="flex items-center justify-between gap-gutter-md border-b border-outline pb-gutter-md">
+                <div>
+                  <h2 id="addresses-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Manage Shipping Addresses</h2>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Saved Indonesian delivery destinations.</p>
+                </div>
+                <button id="toggle-add-address" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs border border-on-surface bg-surface-container-lowest text-on-surface hover:bg-secondary hover:text-on-secondary font-label text-label-sm uppercase tracking-wider transition-colors duration-state-change" fdprocessedid="c5ku3">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                  <span>Add Address</span>
+                </button>
+              </div>
+
+              <!-- Add New Address Inline Form -->
+              <form id="add-address-form" class="hidden border border-outline bg-surface p-gutter-md flex flex-col gap-gutter-md">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">New Shipping Address</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+                  <input id="addr-label" type="text" placeholder="Label (e.g. Home, Office)" class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-xs focus:border-primary focus:ring-0">
+                  <input id="addr-phone" type="tel" placeholder="Phone (+62 812...)" class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-xs focus:border-primary focus:ring-0">
+                </div>
+                <input id="addr-street" type="text" placeholder="Street Address, District, City &amp; Postal Code" class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-xs focus:border-primary focus:ring-0">
+                <div class="flex items-center gap-gutter-sm">
+                  <button type="submit" class="px-gutter-lg py-gutter-xs bg-primary text-on-primary font-label text-label-sm uppercase tracking-wider hover:bg-secondary transition-colors duration-state-change">Save Address</button>
+                  <button id="cancel-add-address" type="button" class="px-gutter-lg py-gutter-xs border border-outline bg-surface-container-lowest text-on-surface font-label text-label-sm uppercase tracking-wider">Cancel</button>
+                </div>
+              </form>
+
+              <!-- Saved Addresses List -->
+              <div id="addresses-list" class="flex flex-col gap-gutter-md">
+
+                <article class="address-item border border-primary bg-surface-container-lowest p-gutter-md flex flex-col gap-gutter-sm" data-default="true">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface font-medium">Primary Residence</span>
+                      <span class="default-badge px-gutter-sm py-gutter-xs bg-primary text-on-primary font-label text-label-sm uppercase tracking-wider">Default</span>
+                    </div>
+                    <div class="flex items-center gap-gutter-sm">
+                      <button type="button" class="set-default-btn hidden font-label text-label-sm uppercase text-primary hover:underline">Set Default</button>
+                      <button type="button" class="remove-addr-btn font-label text-label-sm uppercase text-on-surface-variant hover:text-error" fdprocessedid="fxqx8b">Remove</button>
+                    </div>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    Nadia Kusuma · Jl. Senopati No. 48, Kebayoran Baru, Jakarta Selatan 12190 · +62 812-8840-2910
+                  </p>
+                </article>
+
+                <article class="address-item border border-outline bg-surface-container-lowest p-gutter-md flex flex-col gap-gutter-sm" data-default="false">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <div class="flex items-center gap-gutter-sm">
+                      <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface font-medium">Atelier Studio</span>
+                      <span class="default-badge hidden px-gutter-sm py-gutter-xs bg-primary text-on-primary font-label text-label-sm uppercase tracking-wider">Default</span>
+                    </div>
+                    <div class="flex items-center gap-gutter-sm">
+                      <button type="button" class="set-default-btn font-label text-label-sm uppercase text-primary hover:underline" fdprocessedid="qan9z8">Set Default</button>
+                      <button type="button" class="remove-addr-btn font-label text-label-sm uppercase text-on-surface-variant hover:text-error" fdprocessedid="7bzuqh">Remove</button>
+                    </div>
+                  </div>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    Nadia Kusuma · Jl. Kemang Raya No. 12B, Mampang Prapatan, Jakarta Selatan 12730 · +62 812-8840-2910
+                  </p>
+                </article>
+
+              </div>
+            </section>
+
+            <!-- 4. Account Session & Logout -->
+            <section aria-labelledby="session-heading" class="bg-surface-container-lowest border border-outline p-gutter-lg md:p-gutter-xl flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 id="session-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Session &amp; Sign Out</h2>
+                <p id="session-status" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                  Signed in as nadia.kusuma@ateliervera.id
+                </p>
+              </div>
+              <button id="logout-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs border border-error text-error bg-surface-container-lowest px-gutter-xl py-gutter-sm font-label text-label-lg uppercase tracking-wider hover:bg-error hover:text-on-error transition-colors duration-state-change shrink-0" fdprocessedid="znz90n">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                <span id="logout-label" data-design-text-token="label-lg">Logout</span>
+              </button>
+            </section>
+
+          </div>
+
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Minimal Editorial Footer -->
+    
+
+  </div>
+
+  <script>
+    (function () {
+      // Edit Profile toggle
+      var editBtn = document.getElementById('edit-profile-toggle');
+      var readonlyBox = document.getElementById('profile-readonly');
+      var editForm = document.getElementById('profile-edit-form');
+      var cancelEditBtn = document.getElementById('cancel-profile-edit');
+      var profileFeedback = document.getElementById('profile-feedback');
+
+      function setEditMode(editing) {
+        if (editing) {
+          readonlyBox.classList.add('hidden');
+          editForm.classList.remove('hidden');
+          editBtn.classList.add('hidden');
+        } else {
+          readonlyBox.classList.remove('hidden');
+          editForm.classList.add('hidden');
+          editBtn.classList.remove('hidden');
+        }
+      }
+
+      if (editBtn) editBtn.addEventListener('click', function () { setEditMode(true); });
+      if (cancelEditBtn) cancelEditBtn.addEventListener('click', function () { setEditMode(false); });
+
+      if (editForm) {
+        editForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          document.getElementById('display-name').textContent = document.getElementById('input-name').value;
+          document.getElementById('display-email').textContent = document.getElementById('input-email').value;
+          document.getElementById('display-phone').textContent = document.getElementById('input-phone').value;
+          document.getElementById('display-boutique').textContent = document.getElementById('input-boutique').value;
+          setEditMode(false);
+          profileFeedback.classList.remove('hidden');
+          setTimeout(function () { profileFeedback.classList.add('hidden'); }, 2500);
+        });
+      }
+
+      // Change Password form
+      var passwordForm = document.getElementById('password-form');
+      var passwordFeedback = document.getElementById('password-feedback');
+      if (passwordForm) {
+        passwordForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          passwordFeedback.classList.remove('hidden');
+          passwordForm.reset();
+          setTimeout(function () { passwordFeedback.classList.add('hidden'); }, 2500);
+        });
+      }
+
+      // Shipping Addresses
+      var toggleAddrBtn = document.getElementById('toggle-add-address');
+      var addAddrForm = document.getElementById('add-address-form');
+      var cancelAddrBtn = document.getElementById('cancel-add-address');
+      var addrList = document.getElementById('addresses-list');
+
+      if (toggleAddrBtn && addAddrForm) {
+        toggleAddrBtn.addEventListener('click', function () {
+          addAddrForm.classList.toggle('hidden');
+        });
+      }
+      if (cancelAddrBtn && addAddrForm) {
+        cancelAddrBtn.addEventListener('click', function () {
+          addAddrForm.classList.add('hidden');
+        });
+      }
+
+      function bindAddressEvents(container) {
+        container.querySelectorAll('.set-default-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('.address-item').forEach(function (item) {
+              item.classList.remove('border-primary');
+              item.classList.add('border-outline');
+              item.querySelector('.default-badge').classList.add('hidden');
+              item.querySelector('.set-default-btn').classList.remove('hidden');
+            });
+            var card = btn.closest('.address-item');
+            card.classList.remove('border-outline');
+            card.classList.add('border-primary');
+            card.querySelector('.default-badge').classList.remove('hidden');
+            btn.classList.add('hidden');
+          });
+        });
+
+        container.querySelectorAll('.remove-addr-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var card = btn.closest('.address-item');
+            if (card && document.querySelectorAll('.address-item').length > 1) {
+              card.remove();
+            }
+          });
+        });
+      }
+
+      if (addrList) bindAddressEvents(addrList);
+
+      if (addAddrForm) {
+        addAddrForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var label = document.getElementById('addr-label').value.trim() || 'Additional Address';
+          var phone = document.getElementById('addr-phone').value.trim() || '+62 812-8840-2910';
+          var street = document.getElementById('addr-street').value.trim();
+          if (!street) return;
+
+          var article = document.createElement('article');
+          article.className = 'address-item border border-outline bg-surface-container-lowest p-gutter-md flex flex-col gap-gutter-sm';
+          article.innerHTML = '<div class="flex items-center justify-between gap-gutter-sm">' +
+            '<div class="flex items-center gap-gutter-sm">' +
+            '<span class="font-body text-title-md text-on-surface font-medium">' + label + '</span>' +
+            '<span class="default-badge hidden px-gutter-sm py-gutter-xs bg-primary text-on-primary font-label text-label-sm uppercase tracking-wider">Default</span>' +
+            '</div>' +
+            '<div class="flex items-center gap-gutter-sm">' +
+            '<button type="button" class="set-default-btn font-label text-label-sm uppercase text-primary hover:underline">Set Default</button>' +
+            '<button type="button" class="remove-addr-btn font-label text-label-sm uppercase text-on-surface-variant hover:text-error">Remove</button>' +
+            '</div></div>' +
+            '<p class="font-body text-body-md text-on-surface-variant">Nadia Kusuma · ' + street + ' · ' + phone + '</p>';
+          addrList.appendChild(article);
+          bindAddressEvents(article);
+          addAddrForm.reset();
+          addAddrForm.classList.add('hidden');
+        });
+      }
+
+      // Logout interaction
+      var logoutBtn = document.getElementById('logout-btn');
+      var logoutLabel = document.getElementById('logout-label');
+      var sessionStatus = document.getElementById('session-status');
+      var signedOut = false;
+
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function () {
+          signedOut = !signedOut;
+          if (signedOut) {
+            logoutLabel.textContent = 'Sign Back In';
+            sessionStatus.textContent = 'You have been signed out of Atelier Véra.';
+          } else {
+            logoutLabel.textContent = 'Logout';
+            sessionStatus.textContent = 'Signed in as nadia.kusuma@ateliervera.id';
+          }
+        });
+      }
+    })();
+  </script>
+
+
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span><span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span></body></html>

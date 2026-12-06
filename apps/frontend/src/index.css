@@ -1,0 +1,432 @@
+@import "tailwindcss";
+
+@theme {
+  /* Contemporary 20s Seoul Studio Palette (Dominantly Pure White + Cool Studio Grey + Ink Black) */
+  --color-warm-ivory: #F7F7F8;
+  --color-secondary-background: #F1F2F5;
+  --color-pure-white: #FFFFFF;
+  --color-dark-charcoal: #141416;
+  --color-muted-olive: #141416;
+  --color-neutral-border: #E6E7EB;
+
+  --color-primary: #141416;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #EEF2FF;
+  --color-on-primary-container: #1E3A8A;
+
+  --color-secondary: #27272A;
+  --color-on-secondary: #FFFFFF;
+
+  --color-accent: #2F54EB;
+
+  --color-surface: #F7F7F8;
+  --color-on-surface: #141416;
+  --color-on-surface-variant: #666870;
+  --color-surface-container-lowest: #FFFFFF;
+  --color-surface-container-low: #F3F4F6;
+  --color-surface-container: #EAECEF;
+
+  --color-outline: #E6E7EB;
+  --color-outline-variant: #D4D6DC;
+
+  --color-error: #C81E1E;
+  --color-on-error: #FFFFFF;
+
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-headline: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-title: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+  --font-serif-editorial: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-label: "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --radius-none: 0px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 48px;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-surface-container-lowest);
+    color: var(--color-on-surface);
+    font-family: var(--font-body);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Brushed Chrome Hanging Rail (Tops 3D Boutique Rack & Bottoms Showcases) */
+.rail-bar-metal {
+  background: linear-gradient(180deg, #e5e7eb 0%, #c5c8d0 50%, #9ca0aa 100%);
+}
+
+.rail-rod-3d {
+  background: linear-gradient(
+    180deg,
+    #f1f3f6 0%,
+    #d6dbe2 24%,
+    #ffffff 46%,
+    #aeb6c2 76%,
+    #78808e 100%
+  );
+  box-shadow:
+    0 6px 14px rgba(18, 20, 26, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.rail-3d-slot {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.rail-garment-shadow-active {
+  filter: drop-shadow(0 22px 20px rgba(16, 18, 24, 0.16))
+    drop-shadow(0 6px 10px rgba(16, 18, 24, 0.08));
+}
+
+.rail-garment-shadow-side {
+  filter: drop-shadow(0 14px 14px rgba(16, 18, 24, 0.12))
+    drop-shadow(0 3px 6px rgba(16, 18, 24, 0.06));
+}
+
+.rail-garment-stage {
+  perspective: 1100px;
+  transition:
+    flex-grow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    max-width 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rail-garment-body-angled {
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateY(-34deg) scale(0.94);
+  opacity: 0.88;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 220ms ease-out;
+}
+
+.rail-garment-item:hover .rail-garment-body-angled {
+  transform: perspective(900px) rotateY(-14deg) scale(0.99);
+  opacity: 1;
+}
+
+.rail-garment-item.is-facing .rail-garment-body-angled {
+  transform: perspective(900px) rotateY(0deg) scale(1.03);
+  opacity: 1;
+}
+
+.rail-garment-body-flat {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rail-garment-item:hover .rail-garment-body-flat,
+.rail-garment-item.is-facing .rail-garment-body-flat {
+  transform: scale(1.03);
+}
+
+/* Shoes Architectural Display Rack */
+.shoe-profile-img {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shoe-rack-bay:hover .shoe-profile-img {
+  transform: translateX(6px) scale(1.03);
+}
+
+/* Accessories Display Shelf */
+.mannequin-bust {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mannequin-slot:hover .mannequin-bust {
+  transform: translateY(-5px) scale(1.02);
+}
+
+/* Outfits Try-the-Look Depth Staging (Seamless White Gallery Lineup) */
+.look-seamless-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 12%,
+    black 88%,
+    transparent 100%
+  );
+}
+
+.look-figure {
+  transition:
+    transform 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms ease-out,
+    filter 320ms ease-out;
+}
+
+.look-figure.is-center {
+  transform: scale(1.04) translateY(0px);
+  opacity: 1;
+  filter: blur(0px);
+  z-index: 30;
+}
+
+.look-figure.is-near {
+  transform: scale(0.88) translateY(-6px);
+  opacity: 0.86;
+  filter: blur(1.4px);
+  z-index: 20;
+}
+
+.look-figure.is-far {
+  transform: scale(0.76) translateY(-14px);
+  opacity: 0.56;
+  filter: blur(3px);
+  z-index: 10;
+}
+
+.look-figure:hover {
+  opacity: 0.96;
+  filter: blur(0px);
+}
+
+/* Page Load, Hero Choreography, Scroll Reveal & Interactive Action Motion */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes heroRevealUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroModelSwap {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dropdownPop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.motion-page-enter {
+  animation: pageEnter 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.motion-hero-up {
+  animation: heroRevealUp 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.motion-hero-model {
+  animation: heroModelSwap 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.motion-delay-1 {
+  animation-delay: 70ms;
+}
+
+.motion-delay-2 {
+  animation-delay: 140ms;
+}
+
+.motion-delay-3 {
+  animation-delay: 210ms;
+}
+
+.motion-delay-4 {
+  animation-delay: 280ms;
+}
+
+.motion-drawer-in {
+  animation: drawerSlideIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.motion-modal-pop {
+  animation: modalPopIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.motion-backdrop-in {
+  animation: backdropFadeIn 220ms ease-out both;
+}
+
+.motion-dropdown-pop {
+  animation: dropdownPop 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.motion-toast-in {
+  animation: toastSlideUp 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.press-scale {
+  transition:
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.press-scale:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .rail-garment-body-angled {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .look-figure.is-near,
+  .look-figure.is-far {
+    filter: none !important;
+  }
+}

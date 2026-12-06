@@ -1,0 +1,437 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLANC Admin — Inventory Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F7F5F0',
+        'secondary-background': '#EAE7E0',
+        'pure-white': '#FFFFFF',
+        'dark-charcoal': '#252525',
+        'muted-olive': '#68745E',
+        'neutral-border': '#DDD9D1',
+        'primary': '#68745E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F5DA',
+        'on-primary-container': '#141E0E',
+        'secondary': '#252525',
+        'on-secondary': '#FFFFFF',
+        'surface': '#F7F5F0',
+        'on-surface': '#252525',
+        'on-surface-variant': '#5F5E5B',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EAE7E0',
+        'surface-container': '#E4E2DD',
+        'outline': '#DDD9D1',
+        'outline-variant': '#C8C6C2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'garment-flip': '420ms',
+        'drawer-enter': '320ms',
+        'drawer-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'garment-flip': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'garment-flip': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Sidebar Navigation -->
+    <aside class="w-full lg:w-64 bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline flex flex-col justify-between shrink-0">
+      <div>
+        <div class="px-gutter-lg py-gutter-lg border-b border-outline flex items-center justify-between lg:block">
+          <a href="../home/AtelierVeraHomepage.html" class="font-headline text-headline-md text-on-surface tracking-widest uppercase block">
+            <span data-design-text-token="headline-md">BLANC</span>
+          </a>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary tracking-widest block">Admin Console</span>
+        </div>
+
+        <nav aria-label="Admin navigation" class="p-gutter-md flex lg:flex-col gap-gutter-xs overflow-x-auto">
+          <a href="../admin/AdminDashboard.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg uppercase tracking-wider whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../admin/AdminProducts.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg uppercase tracking-wider whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">checkroom</span>
+            <span data-design-text-token="label-lg">Products</span>
+          </a>
+          <a href="../admin/AdminInventory.html" aria-current="page" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-lg">Inventory</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-gutter-sm p-gutter-lg border-t border-outline">
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Signed in as</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Atelier Admin · Jakarta</span>
+        </div>
+        <a href="../home/AtelierVeraHomepage.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+          <span>View Storefront</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Inventory Content -->
+    <main class="flex-1 bg-surface p-gutter-md md:p-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Top Header -->
+      <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md border-b border-outline pb-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary tracking-widest">Stock &amp; Variants</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Inventory Management</h1>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Jakarta Central Warehouse</span>
+        </div>
+      </header>
+
+      <!-- Low Stock & Out of Stock Notification Banner -->
+      <section aria-label="Low stock notifications" class="bg-surface-container-lowest border border-error/50 p-gutter-md md:p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+        <div class="flex items-start gap-gutter-sm">
+          <span class="material-symbols-outlined text-[22px] text-error shrink-0" aria-hidden="true">notifications_active</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="title-md" class="font-body text-title-md text-on-surface font-medium">Low Stock &amp; Out-of-Stock Notifications</span>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              1 variant is currently out of stock (Ivory Silk Shirt · Ivory / M) and 2 variants are below the 5-unit threshold.
+            </p>
+          </div>
+        </div>
+        <button type="button" data-inv-filter="low" class="inv-filter-trigger px-gutter-md py-gutter-xs border border-error text-error bg-surface-container-lowest font-label text-label-sm uppercase tracking-wider hover:bg-error hover:text-on-error transition-colors duration-state-change shrink-0">
+          View Alerts Only
+        </button>
+      </section>
+
+      <!-- Stock Availability Filter Bar -->
+      <section aria-label="Filter inventory" class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-xs md:gap-gutter-sm">
+          <button type="button" data-inv-filter="all" class="inv-filter-btn px-gutter-md py-gutter-xs border border-on-surface bg-secondary text-on-secondary font-label text-label-sm uppercase tracking-wider transition-colors duration-state-change">
+            All Variants (6)
+          </button>
+          <button type="button" data-inv-filter="in" class="inv-filter-btn px-gutter-md py-gutter-xs border border-outline bg-surface-container-lowest text-on-surface-variant hover:border-on-surface font-label text-label-sm uppercase tracking-wider transition-colors duration-state-change">
+            In Stock (3)
+          </button>
+          <button type="button" data-inv-filter="low" class="inv-filter-btn px-gutter-md py-gutter-xs border border-outline bg-surface-container-lowest text-on-surface-variant hover:border-on-surface font-label text-label-sm uppercase tracking-wider transition-colors duration-state-change">
+            Low Stock (2)
+          </button>
+          <button type="button" data-inv-filter="out" class="inv-filter-btn px-gutter-md py-gutter-xs border border-outline bg-surface-container-lowest text-on-surface-variant hover:border-on-surface font-label text-label-sm uppercase tracking-wider transition-colors duration-state-change">
+            Out of Stock (1)
+          </button>
+        </div>
+      </section>
+
+      <!-- Variant Stock Matrix Table -->
+      <section aria-label="Stock per size and color" class="bg-surface-container-lowest border border-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline text-on-surface-variant font-label text-label-sm uppercase">
+                <th class="py-gutter-sm pr-gutter-md font-medium">Product &amp; SKU</th>
+                <th class="py-gutter-sm pr-gutter-md font-medium">Color</th>
+                <th class="py-gutter-sm pr-gutter-md font-medium">Size</th>
+                <th class="py-gutter-sm pr-gutter-md font-medium">Availability</th>
+                <th class="py-gutter-sm font-medium text-right">Stock Quantity</th>
+              </tr>
+            </thead>
+            <tbody id="inventory-tbody" class="divide-y divide-outline font-body text-body-md">
+
+              <!-- Row 1: Out of stock -->
+              <tr class="inv-row" data-stock-state="out">
+                <td class="py-gutter-md pr-gutter-md">
+                  <div class="flex flex-col">
+                    <span class="font-headline text-title-lg text-on-surface">Ivory Silk Shirt</span>
+                    <span class="font-label text-label-sm uppercase text-on-surface-variant">BLC-TOP-008-IVR-M</span>
+                  </div>
+                </td>
+                <td class="py-gutter-md pr-gutter-md text-on-surface-variant">Ivory</td>
+                <td class="py-gutter-md pr-gutter-md tabular-nums">M</td>
+                <td class="py-gutter-md pr-gutter-md">
+                  <span class="stock-badge px-gutter-sm py-gutter-xs border border-error bg-error text-on-error font-label text-label-sm uppercase tracking-wider">Out of Stock</span>
+                </td>
+                <td class="py-gutter-md text-right">
+                  <div class="inline-flex items-center gap-gutter-xs">
+                    <button type="button" class="stock-dec w-8 h-8 border border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface font-body">-</button>
+                    <input type="number" min="0" value="0" aria-label="Stock quantity for Ivory Silk Shirt M" class="stock-input w-16 h-8 text-center border border-outline bg-surface-container-lowest font-body text-body-md tabular-nums focus:border-primary focus:ring-0">
+                    <button type="button" class="stock-inc w-8 h-8 border border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface font-body">+</button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 2: Low stock -->
+              <tr class="inv-row" data-stock-state="low">
+                <td class="py-gutter-md pr-gutter-md">
+                  <div class="flex flex-col">
+                    <span class="font-headline text-title-lg text-on-surface">Square-Toe Derby</span>
+                    <span class="font-label text-label-sm uppercase text-on-surface-variant">BLC-SHOE-014-BLK-41</span>
+                  </div>
+                </td>
+                <td class="py-gutter-md pr-gutter-md text-on-surface-variant">Black</td>
+                <td class="py-gutter-md pr-gutter-md tabular-nums">EU 41</td>
+                <td class="py-gutter-md pr-gutter-md">
+                  <span class="stock-badge px-gutter-sm py-gutter-xs border border-error text-error bg-surface-container-lowest font-label text-label-sm uppercase tracking-wider">Low Stock</span>
+                </td>
+                <td class="py-gutter-md text-right">
+                  <div class="inline-flex items-center gap-gutter-xs">
+                    <button type="button" class="stock-dec w-8 h-8 border border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface font-body">-</button>
+                    <input type="number" min="0" value="2" aria-label="Stock quantity for Square-Toe Derby EU 41" class="stock-input w-16 h-8 text-center border border-outline bg-surface-container-lowest font-body text-body-md tabular-nums focus:border-primary focus:ring-0">
+                    <button type="button" class="stock-inc w-8 h-8 border border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface font-body">+</button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 3: Low stock -->
+              <tr class="inv-row" data-stock-state="low">
+                <td class="py-gutter-md pr-gutter-md">
+                  <div class="flex flex-col">
+                    <span class="font-headline text-title-lg text-on-surface">Tailored Wool Trench</span>
+                    <span class="font-label text-label-sm uppercase text-on-surface-variant">BLC-OUT-001-SND-L</span>
+                  </div>
+                </td>
+                <td class="py-gutter-md pr-gutter-md text-on-surface-variant">Warm Sand</td>
+                <td class="py-gutter-md pr-gutter-md tabular-nums">L</td>
+                <td class="py-gutter-md pr-gutter-md">
+                  <span class="stock-badge px-gutter-sm py-gutter-xs border border-error text-error bg-surface-container-lowest font-label text-label-sm uppercase tracking-wider">Low Stock</span>
+                </td>
+                <td class="py-gutter-md text-right">
+                  <div class="inline-flex items-center gap-gutter-xs">
+                    <button type="button" class="stock-dec w-8 h-8 border border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface font-body">-</button>
+                    <input type="number" min="0" value="3" aria-label="Stock quantity for Tailored Wool Trench L" class="stock-input w-16 h-8 text-center border border-outline bg-surface-container-lowest font-body text-body-md tabular-nums focus:border-primary focus:ring-0">
+                    <button type="button" class="stock-inc w-8 h-8 border border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface font-body">+</button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 4: In stock -->
+              <tr class="inv-row" data-stock-state="in">
+                <td class="py-gutter-md pr-gutter-md">
+                  <div class="flex flex-col">
+                    <span class="font-headline text-title-lg text-on-surface">Tailored Wool Trench</span>
+                    <span class="font-label text-label-sm uppercase text-on-surface-variant">BLC-OUT-001-SND-M</span>
+                  </div>
+                </td>
+                <td class="py-gutter-md pr-gutter-md text-on-surface-variant">Warm Sand</td>
+                <td class="py-gutter-md pr-gutter-md tabular-nums">M</td>
+                <td class="py-gutter-md pr-gutter-md">
+                  <span class="stock-badge px-gutter-sm py-gutter-xs border border-primary bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-wider">In Stock</span>
+                </td>
+                <td class="py-gutter-md text-right">
+                  <div class="inline-flex items-center gap-gutter-xs">
+                    <button type="button" class="stock-dec w-8 h-8 border border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface font-body">-</button>
+                    <input type="number" min="0" value="14" aria-label="Stock quantity for Tailored Wool Trench M" class="stock-input w-16 h-8 text-center border border-outline bg-surface-container-lowest font-body text-body-md tabular-nums focus:border-primary focus:ring-0">
+                    <button type="button" class="stock-inc w-8 h-8 border border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface font-body">+</button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 5: In stock -->
+              <tr class="inv-row" data-stock-state="in">
+                <td class="py-gutter-md pr-gutter-md">
+                  <div class="flex flex-col">
+                    <span class="font-headline text-title-lg text-on-surface">Structured Loafer</span>
+                    <span class="font-label text-label-sm uppercase text-on-surface-variant">BLC-SHOE-019-ESP-40</span>
+                  </div>
+                </td>
+                <td class="py-gutter-md pr-gutter-md text-on-surface-variant">Espresso</td>
+                <td class="py-gutter-md pr-gutter-md tabular-nums">EU 40</td>
+                <td class="py-gutter-md pr-gutter-md">
+                  <span class="stock-badge px-gutter-sm py-gutter-xs border border-primary bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-wider">In Stock</span>
+                </td>
+                <td class="py-gutter-md text-right">
+                  <div class="inline-flex items-center gap-gutter-xs">
+                    <button type="button" class="stock-dec w-8 h-8 border border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface font-body">-</button>
+                    <input type="number" min="0" value="18" aria-label="Stock quantity for Structured Loafer EU 40" class="stock-input w-16 h-8 text-center border border-outline bg-surface-container-lowest font-body text-body-md tabular-nums focus:border-primary focus:ring-0">
+                    <button type="button" class="stock-inc w-8 h-8 border border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface font-body">+</button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- Row 6: In stock -->
+              <tr class="inv-row" data-stock-state="in">
+                <td class="py-gutter-md pr-gutter-md">
+                  <div class="flex flex-col">
+                    <span class="font-headline text-title-lg text-on-surface">Navy Suede Loafer</span>
+                    <span class="font-label text-label-sm uppercase text-on-surface-variant">BLC-SHOE-022-NVY-41</span>
+                  </div>
+                </td>
+                <td class="py-gutter-md pr-gutter-md text-on-surface-variant">Navy</td>
+                <td class="py-gutter-md pr-gutter-md tabular-nums">EU 41</td>
+                <td class="py-gutter-md pr-gutter-md">
+                  <span class="stock-badge px-gutter-sm py-gutter-xs border border-primary bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-wider">In Stock</span>
+                </td>
+                <td class="py-gutter-md text-right">
+                  <div class="inline-flex items-center gap-gutter-xs">
+                    <button type="button" class="stock-dec w-8 h-8 border border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface font-body">-</button>
+                    <input type="number" min="0" value="11" aria-label="Stock quantity for Navy Suede Loafer EU 41" class="stock-input w-16 h-8 text-center border border-outline bg-surface-container-lowest font-body text-body-md tabular-nums focus:border-primary focus:ring-0">
+                    <button type="button" class="stock-inc w-8 h-8 border border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface font-body">+</button>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      function syncRowBadge(row, val) {
+        var badge = row.querySelector('.stock-badge');
+        if (val <= 0) {
+          row.setAttribute('data-stock-state', 'out');
+          badge.textContent = 'Out of Stock';
+          badge.className = 'stock-badge px-gutter-sm py-gutter-xs border border-error bg-error text-on-error font-label text-label-sm uppercase tracking-wider';
+        } else if (val <= 5) {
+          row.setAttribute('data-stock-state', 'low');
+          badge.textContent = 'Low Stock';
+          badge.className = 'stock-badge px-gutter-sm py-gutter-xs border border-error text-error bg-surface-container-lowest font-label text-label-sm uppercase tracking-wider';
+        } else {
+          row.setAttribute('data-stock-state', 'in');
+          badge.textContent = 'In Stock';
+          badge.className = 'stock-badge px-gutter-sm py-gutter-xs border border-primary bg-primary-container text-on-primary-container font-label text-label-sm uppercase tracking-wider';
+        }
+      }
+
+      document.querySelectorAll('.inv-row').forEach(function (row) {
+        var input = row.querySelector('.stock-input');
+        var dec = row.querySelector('.stock-dec');
+        var inc = row.querySelector('.stock-inc');
+
+        if (dec) {
+          dec.addEventListener('click', function () {
+            var val = Math.max(0, (parseInt(input.value, 10) || 0) - 1);
+            input.value = val;
+            syncRowBadge(row, val);
+          });
+        }
+        if (inc) {
+          inc.addEventListener('click', function () {
+            var val = (parseInt(input.value, 10) || 0) + 1;
+            input.value = val;
+            syncRowBadge(row, val);
+          });
+        }
+        if (input) {
+          input.addEventListener('change', function () {
+            var val = Math.max(0, parseInt(input.value, 10) || 0);
+            input.value = val;
+            syncRowBadge(row, val);
+          });
+        }
+      });
+
+      function applyFilter(filter) {
+        document.querySelectorAll('.inv-filter-btn').forEach(function (b) {
+          if (b.getAttribute('data-inv-filter') === filter) {
+            b.classList.remove('border-outline', 'bg-surface-container-lowest', 'text-on-surface-variant');
+            b.classList.add('border-on-surface', 'bg-secondary', 'text-on-secondary');
+          } else {
+            b.classList.remove('border-on-surface', 'bg-secondary', 'text-on-secondary');
+            b.classList.add('border-outline', 'bg-surface-container-lowest', 'text-on-surface-variant');
+          }
+        });
+        document.querySelectorAll('.inv-row').forEach(function (row) {
+          var state = row.getAttribute('data-stock-state');
+          if (filter === 'all' || state === filter) {
+            row.classList.remove('hidden');
+          } else {
+            row.classList.add('hidden');
+          }
+        });
+      }
+
+      document.querySelectorAll('.inv-filter-btn, .inv-filter-trigger').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyFilter(btn.getAttribute('data-inv-filter'));
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,444 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLANC Admin — Sales &amp; Reports</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F7F5F0',
+        'secondary-background': '#EAE7E0',
+        'pure-white': '#FFFFFF',
+        'dark-charcoal': '#252525',
+        'muted-olive': '#68745E',
+        'neutral-border': '#DDD9D1',
+        'primary': '#68745E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F5DA',
+        'on-primary-container': '#141E0E',
+        'secondary': '#252525',
+        'on-secondary': '#FFFFFF',
+        'surface': '#F7F5F0',
+        'on-surface': '#252525',
+        'on-surface-variant': '#5F5E5B',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EAE7E0',
+        'surface-container': '#E4E2DD',
+        'outline': '#DDD9D1',
+        'outline-variant': '#C8C6C2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'garment-flip': '420ms',
+        'drawer-enter': '320ms',
+        'drawer-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'garment-flip': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'garment-flip': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Sidebar Navigation -->
+    <aside class="w-full lg:w-64 bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline flex flex-col justify-between shrink-0">
+      <div>
+        <div class="px-gutter-lg py-gutter-lg border-b border-outline flex items-center justify-between lg:block">
+          <a href="../home/AtelierVeraHomepage.html" class="font-headline text-headline-md text-on-surface tracking-widest uppercase block">
+            <span data-design-text-token="headline-md">BLANC</span>
+          </a>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary tracking-widest block">Admin Console</span>
+        </div>
+
+        <nav aria-label="Admin navigation" class="p-gutter-md flex lg:flex-col gap-gutter-xs overflow-x-auto">
+          <a href="../admin/AdminDashboard.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg uppercase tracking-wider whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../admin/AdminProducts.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg uppercase tracking-wider whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">checkroom</span>
+            <span data-design-text-token="label-lg">Products</span>
+          </a>
+          <a href="../admin/AdminInventory.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg uppercase tracking-wider whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-lg">Inventory</span>
+          </a>
+          <a href="../admin/AdminOrders.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg uppercase tracking-wider whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Orders</span>
+          </a>
+          <a href="../admin/AdminCustomers.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg uppercase tracking-wider whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Customers</span>
+          </a>
+          <a href="../admin/AdminCategories.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg uppercase tracking-wider whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">category</span>
+            <span data-design-text-token="label-lg">Categories</span>
+          </a>
+          <a href="../admin/AdminReports.html" aria-current="page" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Sales &amp; Reports</span>
+          </a>
+          <a href="../admin/AdminSettings.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg uppercase tracking-wider whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-gutter-sm p-gutter-lg border-t border-outline">
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Signed in as</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Atelier Admin · Jakarta</span>
+        </div>
+        <a href="../home/AtelierVeraHomepage.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+          <span>View Storefront</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Sales & Reports Content -->
+    <main class="flex-1 bg-surface p-gutter-md md:p-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Top Header + Daily / Weekly / Monthly Switcher -->
+      <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md border-b border-outline pb-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary tracking-widest">Financial Analytics</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Sales &amp; Reports</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs" role="tablist" aria-label="Revenue timeframe">
+          <button type="button" data-timeframe="daily" class="report-tf-btn px-gutter-md py-gutter-xs border border-outline bg-surface-container-lowest text-on-surface-variant hover:border-on-surface font-label text-label-sm uppercase tracking-wider transition-colors duration-state-change">Daily</button>
+          <button type="button" data-timeframe="weekly" class="report-tf-btn px-gutter-md py-gutter-xs border border-outline bg-surface-container-lowest text-on-surface-variant hover:border-on-surface font-label text-label-sm uppercase tracking-wider transition-colors duration-state-change">Weekly</button>
+          <button type="button" data-timeframe="monthly" class="report-tf-btn px-gutter-md py-gutter-xs border border-on-surface bg-secondary text-on-secondary font-label text-label-sm uppercase tracking-wider transition-colors duration-state-change">Monthly</button>
+        </div>
+      </header>
+
+      <!-- Revenue & Order Statistics KPI Row -->
+      <section aria-label="Order statistics and revenue" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+        <article class="bg-surface-container-lowest border border-outline p-gutter-lg flex flex-col justify-between gap-gutter-xs h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Period Revenue</span>
+          <span id="rep-rev" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">Rp 284.500.000</span>
+          <span id="rep-rev-sub" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">+14.2% vs prior month</span>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline p-gutter-lg flex flex-col justify-between gap-gutter-xs h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Completed Orders</span>
+          <span id="rep-orders" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">342</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">96.4% fulfillment rate</span>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline p-gutter-lg flex flex-col justify-between gap-gutter-xs h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Average Order Value</span>
+          <span id="rep-aov" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">Rp 4.850.000</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">+6.1% basket size</span>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline p-gutter-lg flex flex-col justify-between gap-gutter-xs h-full">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Cancellation Rate</span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">3.6%</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">12 cancelled orders</span>
+        </article>
+      </section>
+
+      <!-- Sales Trends & Revenue per Category -->
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-stretch">
+
+        <!-- Sales Trends Chart -->
+        <section aria-labelledby="trends-heading" class="xl:col-span-7 bg-surface-container-lowest border border-outline p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+          <div class="flex items-center justify-between border-b border-outline pb-gutter-md">
+            <div>
+              <h2 id="trends-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Sales Trends</h2>
+              <p id="trends-subtitle" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Monthly gross sales trajectory (IDR Millions).</p>
+            </div>
+            <span id="trends-badge" class="font-label text-label-sm uppercase text-primary border border-outline px-gutter-sm py-gutter-xs shrink-0 whitespace-nowrap">Monthly View</span>
+          </div>
+
+          <div id="trends-bars" class="grid grid-cols-6 gap-gutter-md items-end h-56 pt-gutter-lg border-b border-outline pb-gutter-sm">
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="bar-val font-label text-label-sm text-on-surface-variant tabular-nums">165M</span>
+              <div class="bar-fill w-full bg-surface-container border border-outline" style="height: 52%;"></div>
+              <span class="bar-lbl font-label text-label-sm uppercase text-on-surface-variant">Jun</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="bar-val font-label text-label-sm text-on-surface-variant tabular-nums">192M</span>
+              <div class="bar-fill w-full bg-surface-container border border-outline" style="height: 62%;"></div>
+              <span class="bar-lbl font-label text-label-sm uppercase text-on-surface-variant">Jul</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="bar-val font-label text-label-sm text-on-surface-variant tabular-nums">210M</span>
+              <div class="bar-fill w-full bg-surface-container border border-outline" style="height: 68%;"></div>
+              <span class="bar-lbl font-label text-label-sm uppercase text-on-surface-variant">Aug</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="bar-val font-label text-label-sm text-on-surface-variant tabular-nums">238M</span>
+              <div class="bar-fill w-full bg-surface-container border border-outline" style="height: 78%;"></div>
+              <span class="bar-lbl font-label text-label-sm uppercase text-on-surface-variant">Sep</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="bar-val font-label text-label-sm text-on-surface-variant tabular-nums">249M</span>
+              <div class="bar-fill w-full bg-surface-container border border-outline" style="height: 82%;"></div>
+              <span class="bar-lbl font-label text-label-sm uppercase text-on-surface-variant">Oct</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs h-full justify-end">
+              <span class="bar-val font-label text-label-sm text-primary tabular-nums font-medium">284.5M</span>
+              <div class="bar-fill w-full bg-primary" style="height: 95%;"></div>
+              <span class="bar-lbl font-label text-label-sm uppercase text-on-surface font-medium">Nov</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Revenue per Category -->
+        <section aria-labelledby="cat-rev-heading" class="xl:col-span-5 bg-surface-container-lowest border border-outline p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="border-b border-outline pb-gutter-md">
+            <h2 id="cat-rev-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Revenue per Category</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Share of gross merchandise value by collection.</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex justify-between font-body text-body-md">
+                <span class="text-on-surface font-medium">Shoes</span>
+                <span class="text-on-surface tabular-nums">Rp 102.4M (36%)</span>
+              </div>
+              <div class="w-full h-2 bg-surface-container-low"><div class="h-2 bg-primary" style="width: 36%;"></div></div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex justify-between font-body text-body-md">
+                <span class="text-on-surface font-medium">Tops &amp; Outerwear</span>
+                <span class="text-on-surface tabular-nums">Rp 85.3M (30%)</span>
+              </div>
+              <div class="w-full h-2 bg-surface-container-low"><div class="h-2 bg-secondary" style="width: 30%;"></div></div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex justify-between font-body text-body-md">
+                <span class="text-on-surface font-medium">Bottoms</span>
+                <span class="text-on-surface tabular-nums">Rp 51.2M (18%)</span>
+              </div>
+              <div class="w-full h-2 bg-surface-container-low"><div class="h-2 bg-primary" style="width: 18%;"></div></div>
+            </div>
+
+            <div class="flex flex-col gap-gutter-xs">
+              <div class="flex justify-between font-body text-body-md">
+                <span class="text-on-surface font-medium">Outfit Sets &amp; Accessories</span>
+                <span class="text-on-surface tabular-nums">Rp 45.6M (16%)</span>
+              </div>
+              <div class="w-full h-2 bg-surface-container-low"><div class="h-2 bg-outline-variant" style="width: 16%;"></div></div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Best-Selling Products Table -->
+      <section aria-labelledby="top-products-heading" class="bg-surface-container-lowest border border-outline p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between border-b border-outline pb-gutter-sm">
+          <h2 id="top-products-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Best-Selling Products</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Top Performing SKUs</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-outline text-on-surface-variant font-label text-label-sm uppercase">
+                <th class="py-gutter-sm pr-gutter-md font-medium">Product</th>
+                <th class="py-gutter-sm pr-gutter-md font-medium">Category</th>
+                <th class="py-gutter-sm pr-gutter-md font-medium">Units Sold</th>
+                <th class="py-gutter-sm font-medium text-right">Gross Revenue</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline font-body text-body-md">
+              <tr>
+                <td class="py-gutter-sm pr-gutter-md font-headline text-title-lg text-on-surface">Tailored Wool Trench</td>
+                <td class="py-gutter-sm pr-gutter-md text-on-surface-variant">Outerwear</td>
+                <td class="py-gutter-sm pr-gutter-md tabular-nums">42</td>
+                <td class="py-gutter-sm text-right tabular-nums font-medium">Rp 289.380.000</td>
+              </tr>
+              <tr>
+                <td class="py-gutter-sm pr-gutter-md font-headline text-title-lg text-on-surface">Structured Loafer</td>
+                <td class="py-gutter-sm pr-gutter-md text-on-surface-variant">Shoes</td>
+                <td class="py-gutter-sm pr-gutter-md tabular-nums">38</td>
+                <td class="py-gutter-sm text-right tabular-nums font-medium">Rp 125.400.000</td>
+              </tr>
+              <tr>
+                <td class="py-gutter-sm pr-gutter-md font-headline text-title-lg text-on-surface">Ivory Silk Shirt</td>
+                <td class="py-gutter-sm pr-gutter-md text-on-surface-variant">Tops</td>
+                <td class="py-gutter-sm pr-gutter-md tabular-nums">35</td>
+                <td class="py-gutter-sm text-right tabular-nums font-medium">Rp 96.250.000</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var dataByTf = {
+        daily: {
+          rev: 'Rp 12.450.000',
+          sub: '+8.4% vs yesterday',
+          orders: '14',
+          aov: 'Rp 4.450.000',
+          badge: 'Daily View',
+          subtitle: 'Hourly / daily gross sales trajectory (IDR Millions).',
+          bars: [
+            { l: 'Mon', v: '7.2M', h: '48%' },
+            { l: 'Tue', v: '8.4M', h: '56%' },
+            { l: 'Wed', v: '9.1M', h: '62%' },
+            { l: 'Thu', v: '10.8M', h: '74%' },
+            { l: 'Fri', v: '11.5M', h: '80%' },
+            { l: 'Sat', v: '12.4M', h: '92%' }
+          ]
+        },
+        weekly: {
+          rev: 'Rp 74.800.000',
+          sub: '+11.0% vs prior week',
+          orders: '86',
+          aov: 'Rp 4.720.000',
+          badge: 'Weekly View',
+          subtitle: 'Weekly gross sales trajectory (IDR Millions).',
+          bars: [
+            { l: 'W1', v: '48M', h: '55%' },
+            { l: 'W2', v: '54M', h: '62%' },
+            { l: 'W3', v: '61M', h: '70%' },
+            { l: 'W4', v: '64M', h: '74%' },
+            { l: 'W5', v: '69M', h: '82%' },
+            { l: 'W6', v: '74.8M', h: '94%' }
+          ]
+        },
+        monthly: {
+          rev: 'Rp 284.500.000',
+          sub: '+14.2% vs prior month',
+          orders: '342',
+          aov: 'Rp 4.850.000',
+          badge: 'Monthly View',
+          subtitle: 'Monthly gross sales trajectory (IDR Millions).',
+          bars: [
+            { l: 'Jun', v: '165M', h: '52%' },
+            { l: 'Jul', v: '192M', h: '62%' },
+            { l: 'Aug', v: '210M', h: '68%' },
+            { l: 'Sep', v: '238M', h: '78%' },
+            { l: 'Oct', v: '249M', h: '82%' },
+            { l: 'Nov', v: '284.5M', h: '95%' }
+          ]
+        }
+      };
+
+      document.querySelectorAll('.report-tf-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var tf = btn.getAttribute('data-timeframe');
+          var d = dataByTf[tf];
+          if (!d) return;
+
+          document.querySelectorAll('.report-tf-btn').forEach(function (b) {
+            b.classList.remove('border-on-surface', 'bg-secondary', 'text-on-secondary');
+            b.classList.add('border-outline', 'bg-surface-container-lowest', 'text-on-surface-variant');
+          });
+          btn.classList.remove('border-outline', 'bg-surface-container-lowest', 'text-on-surface-variant');
+          btn.classList.add('border-on-surface', 'bg-secondary', 'text-on-secondary');
+
+          document.getElementById('rep-rev').textContent = d.rev;
+          document.getElementById('rep-rev-sub').textContent = d.sub;
+          document.getElementById('rep-orders').textContent = d.orders;
+          document.getElementById('rep-aov').textContent = d.aov;
+          document.getElementById('trends-badge').textContent = d.badge;
+          document.getElementById('trends-subtitle').textContent = d.subtitle;
+
+          var cols = document.querySelectorAll('#trends-bars > div');
+          cols.forEach(function (col, idx) {
+            if (d.bars[idx]) {
+              col.querySelector('.bar-val').textContent = d.bars[idx].v;
+              col.querySelector('.bar-lbl').textContent = d.bars[idx].l;
+              col.querySelector('.bar-fill').style.height = d.bars[idx].h;
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLANC Admin — Admin Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F7F5F0',
+        'secondary-background': '#EAE7E0',
+        'pure-white': '#FFFFFF',
+        'dark-charcoal': '#252525',
+        'muted-olive': '#68745E',
+        'neutral-border': '#DDD9D1',
+        'primary': '#68745E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F5DA',
+        'on-primary-container': '#141E0E',
+        'secondary': '#252525',
+        'on-secondary': '#FFFFFF',
+        'surface': '#F7F5F0',
+        'on-surface': '#252525',
+        'on-surface-variant': '#5F5E5B',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EAE7E0',
+        'surface-container': '#E4E2DD',
+        'outline': '#DDD9D1',
+        'outline-variant': '#C8C6C2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'garment-flip': '420ms',
+        'drawer-enter': '320ms',
+        'drawer-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'garment-flip': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'garment-flip': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Sidebar Navigation -->
+    <aside class="w-full lg:w-64 bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline flex flex-col justify-between shrink-0">
+      <div>
+        <div class="px-gutter-lg py-gutter-lg border-b border-outline flex items-center justify-between lg:block">
+          <a href="../home/AtelierVeraHomepage.html" class="font-headline text-headline-md text-on-surface tracking-widest uppercase block">
+            <span data-design-text-token="headline-md">BLANC</span>
+          </a>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary tracking-widest block">Admin Console</span>
+        </div>
+
+        <nav aria-label="Admin navigation" class="p-gutter-md flex lg:flex-col gap-gutter-xs overflow-x-auto">
+          <a href="../admin/AdminDashboard.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg uppercase tracking-wider whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../admin/AdminProducts.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg uppercase tracking-wider whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">checkroom</span>
+            <span data-design-text-token="label-lg">Products</span>
+          </a>
+          <a href="../admin/AdminInventory.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg uppercase tracking-wider whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-lg">Inventory</span>
+          </a>
+          <a href="../admin/AdminOrders.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg uppercase tracking-wider whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Orders</span>
+          </a>
+          <a href="../admin/AdminCustomers.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg uppercase tracking-wider whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Customers</span>
+          </a>
+          <a href="../admin/AdminCategories.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg uppercase tracking-wider whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">category</span>
+            <span data-design-text-token="label-lg">Categories</span>
+          </a>
+          <a href="../admin/AdminReports.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg uppercase tracking-wider whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bar_chart</span>
+            <span data-design-text-token="label-lg">Sales &amp; Reports</span>
+          </a>
+          <a href="../admin/AdminSettings.html" aria-current="page" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-gutter-sm p-gutter-lg border-t border-outline">
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Signed in as</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Atelier Admin · Jakarta</span>
+        </div>
+        <a href="../home/AtelierVeraHomepage.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+          <span>View Storefront</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Admin Settings Content -->
+    <main class="flex-1 bg-surface p-gutter-md md:p-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Top Header -->
+      <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md border-b border-outline pb-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary tracking-widest">Console Preferences</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Admin Settings</h1>
+        </div>
+      </header>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column: Admin Profile & Change Password -->
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+
+          <!-- 1. Admin Profile -->
+          <section aria-labelledby="admin-profile-heading" class="bg-surface-container-lowest border border-outline p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline pb-gutter-md">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-12 h-12 bg-secondary text-on-secondary flex items-center justify-center font-headline text-title-lg">AA</div>
+                <div class="flex flex-col">
+                  <h2 id="admin-profile-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Admin Profile</h2>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">Store Administrator</span>
+                </div>
+              </div>
+              <span id="admin-prof-feedback" class="hidden font-body text-body-md text-primary">Saved</span>
+            </div>
+
+            <form id="admin-profile-form" class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="admin-name" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Full Name</label>
+                <input id="admin-name" type="text" value="Aulia Pratama" class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-0">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="admin-email" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Admin Email</label>
+                <input id="admin-email" type="email" value="admin@ateliervera.id" class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-0">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="admin-role" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Role</label>
+                <input id="admin-role" type="text" readonly value="Super Administrator · Operations &amp; Inventory" class="border border-outline bg-surface text-on-surface-variant font-body text-body-md px-gutter-md py-gutter-sm">
+              </div>
+              <button type="submit" class="inline-flex items-center justify-center bg-primary text-on-primary px-gutter-xl py-gutter-sm font-label text-label-lg uppercase tracking-wider hover:bg-secondary transition-colors duration-state-change self-start">
+                Save Admin Profile
+              </button>
+            </form>
+          </section>
+
+          <!-- 2. Change Password -->
+          <section aria-labelledby="admin-pw-heading" class="bg-surface-container-lowest border border-outline p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline pb-gutter-md">
+              <h2 id="admin-pw-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Change Password</h2>
+              <span id="admin-pw-feedback" class="hidden font-body text-body-md text-primary">Password updated</span>
+            </div>
+
+            <form id="admin-pw-form" class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="adm-cur-pw" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Current Password</label>
+                <input id="adm-cur-pw" type="password" placeholder="••••••••••••" class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-0">
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="adm-new-pw" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">New Password</label>
+                  <input id="adm-new-pw" type="password" placeholder="Minimum 8 chars" class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-0">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="adm-conf-pw" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Confirm Password</label>
+                  <input id="adm-conf-pw" type="password" placeholder="Re-enter password" class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-0">
+                </div>
+              </div>
+              <button type="submit" class="inline-flex items-center justify-center border border-on-surface bg-secondary text-on-secondary px-gutter-xl py-gutter-sm font-label text-label-lg uppercase tracking-wider hover:bg-primary hover:border-primary transition-colors duration-state-change self-start">
+                Update Password
+              </button>
+            </form>
+          </section>
+
+        </div>
+
+        <!-- Right Column: Store Information & Logout -->
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+
+          <!-- 3. Store Information -->
+          <section aria-labelledby="store-info-heading" class="bg-surface-container-lowest border border-outline p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline pb-gutter-md">
+              <h2 id="store-info-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Store Information</h2>
+              <span id="store-info-feedback" class="hidden font-body text-body-md text-primary">Store info saved</span>
+            </div>
+
+            <form id="store-info-form" class="flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="store-name" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Store Name</label>
+                  <input id="store-name" type="text" value="BLANC — Atelier Véra" class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-0">
+                </div>
+                <div class="flex flex-col gap-gutter-xs">
+                  <label for="store-currency" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Primary Currency</label>
+                  <input id="store-currency" type="text" value="IDR (Rp)" class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-0">
+                </div>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="store-support" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Support Email &amp; WhatsApp</label>
+                <input id="store-support" type="text" value="concierge@ateliervera.id · +62 21-555-0198" class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-0">
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <label for="store-address" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Flagship &amp; Dispatch Address</label>
+                <textarea id="store-address" rows="2" class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-0">Plaza Indonesia Level 2, Jl. M.H. Thamrin Kav. 28-30, Jakarta Pusat 10350</textarea>
+              </div>
+              <button type="submit" class="inline-flex items-center justify-center bg-primary text-on-primary px-gutter-xl py-gutter-sm font-label text-label-lg uppercase tracking-wider hover:bg-secondary transition-colors duration-state-change self-start">
+                Save Store Information
+              </button>
+            </form>
+          </section>
+
+          <!-- 4. Admin Logout -->
+          <section aria-labelledby="admin-logout-heading" class="bg-surface-container-lowest border border-outline p-gutter-lg md:p-gutter-xl flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="admin-logout-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Admin Session</h2>
+              <p id="admin-session-status" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                Logged in as admin@ateliervera.id
+              </p>
+            </div>
+            <button id="admin-logout-btn" type="button" class="inline-flex items-center justify-center gap-gutter-xs border border-error text-error bg-surface-container-lowest px-gutter-xl py-gutter-sm font-label text-label-lg uppercase tracking-wider hover:bg-error hover:text-on-error transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+              <span id="admin-logout-label" data-design-text-token="label-lg">Logout</span>
+            </button>
+          </section>
+
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      function bindSaved(formId, fbId, reset) {
+        var f = document.getElementById(formId);
+        var fb = document.getElementById(fbId);
+        if (f && fb) {
+          f.addEventListener('submit', function (e) {
+            e.preventDefault();
+            fb.classList.remove('hidden');
+            if (reset) f.reset();
+            setTimeout(function () { fb.classList.add('hidden'); }, 2500);
+          });
+        }
+      }
+      bindSaved('admin-profile-form', 'admin-prof-feedback', false);
+      bindSaved('admin-pw-form', 'admin-pw-feedback', true);
+      bindSaved('store-info-form', 'store-info-feedback', false);
+
+      var logoutBtn = document.getElementById('admin-logout-btn');
+      var logoutLabel = document.getElementById('admin-logout-label');
+      var statusEl = document.getElementById('admin-session-status');
+      var out = false;
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function () {
+          out = !out;
+          logoutLabel.textContent = out ? 'Sign Back In' : 'Logout';
+          statusEl.textContent = out ? 'Admin session ended.' : 'Logged in as admin@ateliervera.id';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

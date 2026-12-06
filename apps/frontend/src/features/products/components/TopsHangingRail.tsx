@@ -1,0 +1,555 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import type { ProductItem } from '@/types/product.types';
+import { formatIDR } from '@/utils/currency';
+import { resolveAssetUrl } from '@/utils/media';
+
+interface TopsHangingRailProps {
+  products: ProductItem[];
+  onQuickView: (product: ProductItem) => void;
+}
+
+interface RailGarmentStyle {
+  cutoutSrc: string;
+  /** Height in px when centered on desktop */
+  heightPx: number;
+  /** Pulls garment top upward to nestle naturally onto the wooden hanger shoulders */
+  collarPullPx: number;
+  /** Hanger width proportional to shoulder span */
+  hangerWidthPx: number;
+}
+
+const RAIL_CUTOUT_MAP: Record<string, RailGarmentStyle> = {
+  'navy-wool-blazer': {
+    cutoutSrc: '/images/rail/tops/navy-wool-blazer.png',
+    heightPx: 300,
+    collarPullPx: 14,
+    hangerWidthPx: 108,
+  },
+  'raw-silk-shirt': {
+    cutoutSrc: '/images/rail/tops/raw-silk-shirt.png',
+    heightPx: 295,
+    collarPullPx: 14,
+    hangerWidthPx: 104,
+  },
+  'espresso-cardigan': {
+    cutoutSrc: '/images/rail/tops/espresso-cardigan.png',
+    heightPx: 295,
+    collarPullPx: 16,
+    hangerWidthPx: 106,
+  },
+  'houndstooth-off-shoulder-dress': {
+    cutoutSrc: '/images/rail/tops/houndstooth-off-shoulder-dress.png',
+    heightPx: 332,
+    collarPullPx: 12,
+    hangerWidthPx: 112,
+  },
+  'tailored-black-wool-overcoat': {
+    cutoutSrc: '/images/rail/tops/tailored-black-wool-overcoat.png',
+    heightPx: 356,
+    collarPullPx: 14,
+    hangerWidthPx: 108,
+  },
+  'ivory-ribbed-turtleneck': {
+    cutoutSrc: '/images/rail/tops/ivory-ribbed-turtleneck.png',
+    heightPx: 274,
+    collarPullPx: 16,
+    hangerWidthPx: 94,
+  },
+  'asymmetric-tie-waist-top': {
+    cutoutSrc: '/images/rail/tops/asymmetric-tie-waist-top.png',
+    heightPx: 310,
+    collarPullPx: 12,
+    hangerWidthPx: 98,
+  },
+  'washed-charcoal-zip-blouson': {
+    cutoutSrc: '/images/rail/tops/washed-charcoal-zip-blouson.png',
+    heightPx: 288,
+    collarPullPx: 14,
+    hangerWidthPx: 114,
+  },
+  'off-shoulder-cream-knit-top': {
+    cutoutSrc: '/images/rail/tops/off-shoulder-cream-knit-top.png',
+    heightPx: 266,
+    collarPullPx: 12,
+    hangerWidthPx: 104,
+  },
+  'navy-half-zip-knit-polo': {
+    cutoutSrc: '/images/rail/tops/navy-half-zip-knit-polo.png',
+    heightPx: 286,
+    collarPullPx: 14,
+    hangerWidthPx: 108,
+  },
+};
+
+function BoutiqueHanger({
+  widthPx,
+  isCentered,
+}: {
+  widthPx: number;
+  isCentered: boolean;
+}) {
+  return (
+    <svg
+      width={widthPx}
+      height={54}
+      viewBox="0 0 120 54"
+      fill="none"
+      aria-hidden="true"
+      className="pointer-events-none relative z-20 shrink-0 overflow-visible"
+    >
+      <defs>
+        <linearGradient id="rail-wood-grad" x1="0" y1="24" x2="0" y2="52" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#6D4B34" />
+          <stop offset="48%" stopColor="#4F3422" />
+          <stop offset="100%" stopColor="#321F13" />
+        </linearGradient>
+        <linearGradient id="rail-hook-grad" x1="52" y1="0" x2="68" y2="26" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#E4E7EC" />
+          <stop offset="45%" stopColor="#9DA4B0" />
+          <stop offset="100%" stopColor="#5D6470" />
+        </linearGradient>
+      </defs>
+
+      {/* Brushed Chrome Hook Looping Directly Over the Rail Bar */}
+      <path
+        d="M60 27 L60 20 C60 15.5 67.5 14 67.5 8.5 C67.5 4.2 64.2 1.8 60 1.8 C55.9 1.8 53 4.3 53 7.6"
+        stroke="url(#rail-hook-grad)"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+      />
+      {/* Metallic Hook Collar Ferrule */}
+      <rect x="57.8" y="22.5" width="4.4" height="5.5" rx="1.5" fill="#8B929E" />
+
+      {/* Sculpted Dark Walnut Wooden Hanger Arms */}
+      <path
+        d="M60 27 C52 27.5 22 40.5 7 47 C4.2 48.2 4.6 52 8 52 L112 52 C115.4 52 115.8 48.2 113 47 C98 40.5 68 27.5 60 27 Z"
+        fill="url(#rail-wood-grad)"
+        opacity={isCentered ? 1 : 0.94}
+      />
+      {/* Subtle Top Specular Edge on Wood */}
+      <path
+        d="M60 28.4 C52 29 24 41.2 9.5 47.4"
+        stroke="rgba(255,244,230,0.28)"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M60 28.4 C68 29 96 41.2 110.5 47.4"
+        stroke="rgba(255,244,230,0.18)"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function TopsHangingRail({
+  products,
+  onQuickView,
+}: TopsHangingRailProps) {
+  const initialIndex = useMemo(() => {
+    if (products.length <= 1) return 0;
+    return Math.floor(products.length / 2);
+  }, [products.length]);
+
+  const [activeIndex, setActiveIndex] = useState(initialIndex);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [dragOffsetPx, setDragOffsetPx] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const dragStateRef = useRef<{
+    pointerId: number | null;
+    startX: number;
+    lastX: number;
+    moved: boolean;
+  }>({ pointerId: null, startX: 0, lastX: 0, moved: false });
+  const wheelCooldownRef = useRef<number>(0);
+
+  // Clamp activeIndex cleanly when category/gender filters narrow products
+  useEffect(() => {
+    setActiveIndex((prev) => {
+      if (products.length === 0) return 0;
+      if (prev >= products.length) {
+        return Math.floor(products.length / 2);
+      }
+      return prev;
+    });
+  }, [products.length]);
+
+  const stepBy = useCallback(
+    (delta: number) => {
+      if (products.length === 0) return;
+      setActiveIndex((prev) =>
+        Math.max(0, Math.min(products.length - 1, prev + delta)),
+      );
+    },
+    [products.length],
+  );
+
+  // Keyboard arrow navigation
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (
+        event.target instanceof HTMLInputElement ||
+        event.target instanceof HTMLTextAreaElement ||
+        event.target instanceof HTMLSelectElement
+      ) {
+        return;
+      }
+      if (event.key === 'ArrowRight') {
+        stepBy(1);
+      } else if (event.key === 'ArrowLeft') {
+        stepBy(-1);
+      }
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [stepBy]);
+
+  if (products.length === 0) {
+    return null;
+  }
+
+  const clampedActive = Math.min(activeIndex, products.length - 1);
+  const activeProduct = products[clampedActive];
+  // Continuous virtual index while dragging so garments rotate smoothly into 0deg as they pass center
+  const dragSlotDelta = -dragOffsetPx / 130;
+  const virtualIndex = Math.max(
+    -0.45,
+    Math.min(products.length - 0.55, clampedActive + dragSlotDelta),
+  );
+
+  function handlePointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    if ((event.target as HTMLElement).closest('a, button[data-rail-ui="true"]')) {
+      return;
+    }
+    dragStateRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      lastX: event.clientX,
+      moved: false,
+    };
+    setIsDragging(true);
+    event.currentTarget.setPointerCapture(event.pointerId);
+  }
+
+  function handlePointerMove(event: React.PointerEvent<HTMLDivElement>) {
+    if (!isDragging || dragStateRef.current.pointerId !== event.pointerId) {
+      return;
+    }
+    const dx = event.clientX - dragStateRef.current.startX;
+    dragStateRef.current.lastX = event.clientX;
+    if (Math.abs(dx) > 6) {
+      dragStateRef.current.moved = true;
+    }
+    setDragOffsetPx(dx);
+  }
+
+  function finishDrag(event: React.PointerEvent<HTMLDivElement>) {
+    if (!isDragging || dragStateRef.current.pointerId !== event.pointerId) {
+      return;
+    }
+    const dx = dragStateRef.current.lastX - dragStateRef.current.startX;
+    dragStateRef.current.pointerId = null;
+    setIsDragging(false);
+
+    if (Math.abs(dx) > 36) {
+      const steps = Math.round(-dx / 120) || (dx < 0 ? 1 : -1);
+      setActiveIndex((prev) =>
+        Math.max(0, Math.min(products.length - 1, prev + steps)),
+      );
+    }
+    setDragOffsetPx(0);
+  }
+
+  function handleWheel(event: React.WheelEvent<HTMLDivElement>) {
+    // Respond to horizontal trackpad swipe or Shift+Wheel
+    const horizontalDelta =
+      Math.abs(event.deltaX) > Math.abs(event.deltaY)
+        ? event.deltaX
+        : event.shiftKey
+          ? event.deltaY
+          : 0;
+    if (Math.abs(horizontalDelta) < 18) return;
+
+    event.preventDefault();
+    const now = Date.now();
+    if (now - wheelCooldownRef.current < 220) return;
+    wheelCooldownRef.current = now;
+    stepBy(horizontalDelta > 0 ? 1 : -1);
+  }
+
+  const progressRatio =
+    products.length > 1 ? clampedActive / (products.length - 1) : 1;
+
+  return (
+    <div className="relative w-full">
+      {/* Interactive 3D Boutique Clothing Rail Stage */}
+      <div
+        ref={stageRef}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={finishDrag}
+        onPointerCancel={finishDrag}
+        onWheel={handleWheel}
+        role="region"
+        aria-label="Interactive 3D hanging tops rail. Drag horizontally or click any piece to inspect."
+        className={`relative mx-auto w-full overflow-hidden rounded-[28px] bg-gradient-to-b from-[#FAF9F7] via-[#FFFFFF] to-[#F7F6F4] pt-10 pb-8 select-none touch-pan-y sm:pt-12 sm:pb-10 ${
+          isDragging ? 'cursor-grabbing' : 'cursor-grab'
+        }`}
+      >
+        {/* Subtle Studio Edge Fade for Infinite-Feel Rail Horizons */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 z-40 w-10 bg-gradient-to-r from-[#FAF9F7] to-transparent sm:w-20"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 z-40 w-10 bg-gradient-to-l from-[#FAF9F7] to-transparent sm:w-20"
+        />
+
+        {/* Cylindrical 3D Brushed Metallic Clothing Rod with Machined End-Caps */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none relative z-10 mx-auto flex max-w-[1340px] items-center px-3 sm:px-8"
+        >
+          <div className="h-6 w-3.5 shrink-0 rounded-full bg-gradient-to-b from-[#ECEEF2] via-[#B4BBC6] to-[#747B87] shadow-[0_3px_8px_rgba(20,20,24,0.22)]" />
+          <div className="rail-rod-3d h-[9px] flex-1" />
+          <div className="h-6 w-3.5 shrink-0 rounded-full bg-gradient-to-b from-[#ECEEF2] via-[#B4BBC6] to-[#747B87] shadow-[0_3px_8px_rgba(20,20,24,0.22)]" />
+        </div>
+
+        {/* 3D Perspective Hanging Garment Arena */}
+        <div
+          className="relative mx-auto -mt-[11px] h-[390px] w-full max-w-[1380px] sm:h-[430px]"
+          style={{ perspective: '1350px' }}
+        >
+          {/* Grounded Soft Studio Floor Shadow Below Active Garment */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-3 left-1/2 h-7 w-[220px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(20,20,24,0.12)_0%,transparent_72%)] sm:w-[270px]"
+          />
+
+          {products.map((product, index) => {
+            const d = index - virtualIndex;
+            const absD = Math.abs(d);
+            // Hide garments far off-stage for silky 60fps compositing
+            if (absD > 5.4) return null;
+
+            const isCentered = index === clampedActive && !isDragging;
+            const isHovered = hoveredIndex === index && !isDragging;
+
+            // Symmetrical boutique rack packing: wide showcase gap around center piece, tighter hanging rows on left & right
+            const sign = d < 0 ? -1 : 1;
+            const spreadT = Math.min(absD, 1);
+            const extraSlots = Math.max(0, absD - 1);
+            const translateX = sign * (spreadT * 192 + extraSlots * 104);
+
+            // 3D sideways angle: center faces front (0deg), left angles +52deg, right angles -52deg
+            const baseRotateY = Math.max(-54, Math.min(54, -d * 52));
+            const rotateY =
+              isHovered && !isCentered ? baseRotateY * 0.42 : baseRotateY;
+
+            // Subtle physical pendulum sway on hover
+            const swayDeg = isHovered && !isCentered ? (d > 0 ? -1.4 : 1.4) : 0;
+
+            const scale = isCentered
+              ? 1.05
+              : Math.max(0.84, 0.94 - absD * 0.025) + (isHovered ? 0.035 : 0);
+
+            const opacity = Math.max(0.32, 1 - Math.max(0, absD - 3.2) * 0.34);
+            const zIndex = isCentered
+              ? 35
+              : isHovered
+                ? 32
+                : Math.max(1, 28 - Math.round(absD * 4));
+
+            const styleMeta = RAIL_CUTOUT_MAP[product.slug];
+            const fallbackUrl = resolveAssetUrl(
+              (product.images.find((i) => i.isPrimary) ?? product.images[0])
+                ?.url,
+            );
+            const garmentSrc = styleMeta?.cutoutSrc ?? fallbackUrl;
+            const garmentHeight = styleMeta?.heightPx ?? 295;
+            const collarPull = styleMeta?.collarPullPx ?? 14;
+            const hangerWidth = styleMeta?.hangerWidthPx ?? 106;
+
+            return (
+              <div
+                key={product.id}
+                onMouseEnter={() => setHoveredIndex(index)}
+                onMouseLeave={() =>
+                  setHoveredIndex((curr) => (curr === index ? null : curr))
+                }
+                style={{
+                  zIndex,
+                  opacity,
+                  transformOrigin: '50% 6px',
+                  transform: `translate3d(calc(-50% + ${translateX}px), 0px, 0px) rotateY(${rotateY}deg) rotateZ(${swayDeg}deg) scale(${scale})`,
+                  transition: isDragging
+                    ? 'none'
+                    : 'transform 520ms cubic-bezier(0.22, 1, 0.36, 1), opacity 320ms ease-out',
+                }}
+                className="rail-3d-slot absolute top-0 left-1/2 flex flex-col items-center"
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (dragStateRef.current.moved) return;
+                    if (index === clampedActive) {
+                      onQuickView(product);
+                    } else {
+                      setActiveIndex(index);
+                    }
+                  }}
+                  aria-label={
+                    isCentered
+                      ? `Quick view ${product.name}`
+                      : `Slide ${product.name} to center`
+                  }
+                  aria-pressed={isCentered}
+                  className="group relative flex flex-col items-center bg-transparent focus:outline-none"
+                >
+                  {/* Realistic Wooden Hanger & Curved Brushed-Chrome Hook */}
+                  <BoutiqueHanger
+                    widthPx={hangerWidth}
+                    isCentered={isCentered}
+                  />
+
+                  {/* Minimalist Floating Paper Price Hangtag (Maison Verrel Touch) */}
+                  <span
+                    className={`pointer-events-none absolute top-[44px] right-[-6px] z-30 rounded-[4px] border border-[#E6E4DF] bg-white/95 px-2 py-0.5 text-[10px] font-semibold tracking-[0.02em] tabular-nums text-[#141416] shadow-[0_4px_12px_rgba(20,20,24,0.1)] transition-[opacity,transform] duration-300 ${
+                      isCentered || isHovered
+                        ? 'translate-y-0 opacity-100'
+                        : 'translate-y-1 opacity-0'
+                    }`}
+                  >
+                    {formatIDR(product.price)}
+                  </span>
+
+                  {/* 100% Background-Free 3D Floating Garment Cutout */}
+                  {garmentSrc ? (
+                    <img
+                      src={garmentSrc}
+                      alt={product.name}
+                      draggable={false}
+                      loading={absD <= 2.5 ? 'eager' : 'lazy'}
+                      style={{
+                        height: `${garmentHeight}px`,
+                        marginTop: `-${collarPull}px`,
+                      }}
+                      className={`pointer-events-none relative z-10 w-auto max-w-[270px] object-contain transition-[filter] duration-500 ${
+                        isCentered
+                          ? 'rail-garment-shadow-active'
+                          : 'rail-garment-shadow-side'
+                      }`}
+                    />
+                  ) : (
+                    <div className="flex h-[260px] w-[180px] items-center justify-center rounded-xl bg-surface-container-low text-[12px] text-on-surface-variant">
+                      {product.name}
+                    </div>
+                  )}
+                </button>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Focused Garment Minimal Editorial Details & Controls */}
+        <div className="relative z-40 mx-auto mt-1 flex max-w-[540px] flex-col items-center px-4 text-center">
+          <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-on-surface-variant">
+            {activeProduct.category.name} ·{' '}
+            {String(clampedActive + 1).padStart(2, '0')} /{' '}
+            {String(products.length).padStart(2, '0')}
+          </span>
+
+          <h2 className="mt-1 font-headline text-[21px] font-semibold tracking-[-0.02em] text-on-surface sm:text-[24px]">
+            {activeProduct.name}
+          </h2>
+
+          <p className="mt-0.5 text-[15px] font-medium tabular-nums text-on-surface-variant">
+            {formatIDR(activeProduct.price)}
+          </p>
+
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+            <button
+              type="button"
+              data-rail-ui="true"
+              onClick={() => onQuickView(activeProduct)}
+              className="press-scale inline-flex min-h-10 items-center gap-1.5 rounded-full bg-primary px-6 py-2 text-[12px] font-medium text-on-primary hover:bg-secondary"
+            >
+              <span>Quick View</span>
+              <span
+                className="material-symbols-outlined text-[16px]"
+                aria-hidden="true"
+              >
+                add
+              </span>
+            </button>
+
+            <Link
+              to={`/products/${activeProduct.slug}`}
+              data-rail-ui="true"
+              className="press-scale inline-flex min-h-10 items-center gap-1.5 rounded-full border border-outline bg-surface-container-lowest px-5 py-2 text-[12px] font-medium text-on-surface hover:border-on-surface"
+            >
+              <span>View Details</span>
+              <span
+                className="material-symbols-outlined text-[16px]"
+                aria-hidden="true"
+              >
+                arrow_forward
+              </span>
+            </Link>
+          </div>
+
+          {/* Minimal Hairline Scrubber Bar & Interactive Hint (Maison Verrel Inspired) */}
+          <div className="mt-6 flex w-full max-w-[260px] flex-col items-center gap-2">
+            <div className="relative h-[2px] w-full overflow-hidden rounded-full bg-outline">
+              <div
+                className="absolute inset-y-0 left-0 rounded-full bg-on-surface transition-[width] duration-300 ease-out"
+                style={{
+                  width: `${Math.max(12, Math.round(progressRatio * 100))}%`,
+                }}
+              />
+            </div>
+
+            <div className="flex items-center gap-3 text-[11px] text-on-surface-variant">
+              <button
+                type="button"
+                data-rail-ui="true"
+                disabled={clampedActive === 0}
+                onClick={() => stepBy(-1)}
+                aria-label="Slide rail left"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full text-on-surface transition-colors hover:bg-surface-container-low disabled:opacity-30"
+              >
+                <span
+                  className="material-symbols-outlined text-[16px]"
+                  aria-hidden="true"
+                >
+                  chevron_left
+                </span>
+              </button>
+              <span>Drag rail or click a piece</span>
+              <button
+                type="button"
+                data-rail-ui="true"
+                disabled={clampedActive === products.length - 1}
+                onClick={() => stepBy(1)}
+                aria-label="Slide rail right"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-full text-on-surface transition-colors hover:bg-surface-container-low disabled:opacity-30"
+              >
+                <span
+                  className="material-symbols-outlined text-[16px]"
+                  aria-hidden="true"
+                >
+                  chevron_right
+                </span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

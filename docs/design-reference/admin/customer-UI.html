@@ -1,0 +1,407 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLANC Admin — Customer Management</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F7F5F0',
+        'secondary-background': '#EAE7E0',
+        'pure-white': '#FFFFFF',
+        'dark-charcoal': '#252525',
+        'muted-olive': '#68745E',
+        'neutral-border': '#DDD9D1',
+        'primary': '#68745E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F5DA',
+        'on-primary-container': '#141E0E',
+        'secondary': '#252525',
+        'on-secondary': '#FFFFFF',
+        'surface': '#F7F5F0',
+        'on-surface': '#252525',
+        'on-surface-variant': '#5F5E5B',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EAE7E0',
+        'surface-container': '#E4E2DD',
+        'outline': '#DDD9D1',
+        'outline-variant': '#C8C6C2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'garment-flip': '420ms',
+        'drawer-enter': '320ms',
+        'drawer-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'garment-flip': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'garment-flip': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Admin Sidebar Navigation -->
+    <aside class="w-full lg:w-64 bg-surface-container-lowest border-b lg:border-b-0 lg:border-r border-outline flex flex-col justify-between shrink-0">
+      <div>
+        <div class="px-gutter-lg py-gutter-lg border-b border-outline flex items-center justify-between lg:block">
+          <a href="../home/AtelierVeraHomepage.html" class="font-headline text-headline-md text-on-surface tracking-widest uppercase block">
+            <span data-design-text-token="headline-md">BLANC</span>
+          </a>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary tracking-widest block">Admin Console</span>
+        </div>
+
+        <nav aria-label="Admin navigation" class="p-gutter-md flex lg:flex-col gap-gutter-xs overflow-x-auto">
+          <a href="../admin/AdminDashboard.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg uppercase tracking-wider whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="../admin/AdminProducts.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg uppercase tracking-wider whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">checkroom</span>
+            <span data-design-text-token="label-lg">Products</span>
+          </a>
+          <a href="../admin/AdminInventory.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg uppercase tracking-wider whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span>
+            <span data-design-text-token="label-lg">Inventory</span>
+          </a>
+          <a href="../admin/AdminOrders.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg uppercase tracking-wider whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Orders</span>
+          </a>
+          <a href="../admin/AdminCustomers.html" aria-current="page" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm bg-primary text-on-primary font-label text-label-lg uppercase tracking-wider whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg">Customers</span>
+          </a>
+          <a href="../admin/AdminCategories.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm text-on-surface hover:bg-surface-container-low font-label text-label-lg uppercase tracking-wider whitespace-nowrap transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">category</span>
+            <span data-design-text-token="label-lg">Categories</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-gutter-sm p-gutter-lg border-t border-outline">
+        <div class="flex flex-col">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Signed in as</span>
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Atelier Admin · Jakarta</span>
+        </div>
+        <a href="../home/AtelierVeraHomepage.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase tracking-wider text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+          <span>View Storefront</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Customer Management Content -->
+    <main class="flex-1 bg-surface p-gutter-md md:p-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Top Header -->
+      <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md border-b border-outline pb-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary tracking-widest">Clientele Directory</span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Customer Management</h1>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <input id="customer-search" type="search" placeholder="Search name, email, or city..." class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-xs focus:border-primary focus:ring-0">
+        </div>
+      </header>
+
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+        <!-- Registered Customers List -->
+        <section aria-label="Registered customers" class="xl:col-span-7 bg-surface-container-lowest border border-outline p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-outline pb-gutter-sm">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Registered Customers</h2>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant tabular-nums">1,280 Total</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline text-on-surface-variant font-label text-label-sm uppercase">
+                  <th class="py-gutter-sm pr-gutter-sm font-medium">Customer</th>
+                  <th class="py-gutter-sm pr-gutter-sm font-medium">Orders</th>
+                  <th class="py-gutter-sm pr-gutter-sm font-medium">Total Spend</th>
+                  <th class="py-gutter-sm font-medium text-right">Profile</th>
+                </tr>
+              </thead>
+              <tbody id="customers-tbody" class="divide-y divide-outline font-body text-body-md">
+
+                <tr class="customer-row bg-surface/60" data-cust-id="cust-nadia">
+                  <td class="py-gutter-md pr-gutter-sm">
+                    <div class="flex flex-col">
+                      <span class="font-medium text-on-surface">Nadia Kusuma</span>
+                      <span class="text-on-surface-variant font-label text-label-sm">nadia.kusuma@ateliervera.id · Jakarta Selatan</span>
+                    </div>
+                  </td>
+                  <td class="py-gutter-md pr-gutter-sm tabular-nums">4</td>
+                  <td class="py-gutter-md pr-gutter-sm tabular-nums font-medium whitespace-nowrap">Rp 24.490.000</td>
+                  <td class="py-gutter-md text-right whitespace-nowrap">
+                    <button type="button" class="select-cust-btn px-gutter-sm py-gutter-xs border border-primary bg-primary text-on-primary font-label text-label-sm uppercase">Viewing</button>
+                  </td>
+                </tr>
+
+                <tr class="customer-row" data-cust-id="cust-raka">
+                  <td class="py-gutter-md pr-gutter-sm">
+                    <div class="flex flex-col">
+                      <span class="font-medium text-on-surface">Raka Pratama</span>
+                      <span class="text-on-surface-variant font-label text-label-sm">raka.pratama@gmail.com · Bandung</span>
+                    </div>
+                  </td>
+                  <td class="py-gutter-md pr-gutter-sm tabular-nums">2</td>
+                  <td class="py-gutter-md pr-gutter-sm tabular-nums font-medium whitespace-nowrap">Rp 11.090.000</td>
+                  <td class="py-gutter-md text-right whitespace-nowrap">
+                    <button type="button" class="select-cust-btn px-gutter-sm py-gutter-xs border border-on-surface bg-surface-container-lowest text-on-surface font-label text-label-sm uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change">Inspect</button>
+                  </td>
+                </tr>
+
+                <tr class="customer-row" data-cust-id="cust-siti">
+                  <td class="py-gutter-md pr-gutter-sm">
+                    <div class="flex flex-col">
+                      <span class="font-medium text-on-surface">Siti Rahmawati</span>
+                      <span class="text-on-surface-variant font-label text-label-sm">siti.rahma@outlook.com · Surabaya</span>
+                    </div>
+                  </td>
+                  <td class="py-gutter-md pr-gutter-sm tabular-nums">3</td>
+                  <td class="py-gutter-md pr-gutter-sm tabular-nums font-medium whitespace-nowrap">Rp 15.650.000</td>
+                  <td class="py-gutter-md text-right whitespace-nowrap">
+                    <button type="button" class="select-cust-btn px-gutter-sm py-gutter-xs border border-on-surface bg-surface-container-lowest text-on-surface font-label text-label-sm uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change">Inspect</button>
+                  </td>
+                </tr>
+
+                <tr class="customer-row" data-cust-id="cust-dimas">
+                  <td class="py-gutter-md pr-gutter-sm">
+                    <div class="flex flex-col">
+                      <span class="font-medium text-on-surface">Dimas Wijaya</span>
+                      <span class="text-on-surface-variant font-label text-label-sm">dimas.wijaya@studio.id · Jakarta Pusat</span>
+                    </div>
+                  </td>
+                  <td class="py-gutter-md pr-gutter-sm tabular-nums">1</td>
+                  <td class="py-gutter-md pr-gutter-sm tabular-nums font-medium whitespace-nowrap">Rp 4.200.000</td>
+                  <td class="py-gutter-md text-right whitespace-nowrap">
+                    <button type="button" class="select-cust-btn px-gutter-sm py-gutter-xs border border-on-surface bg-surface-container-lowest text-on-surface font-label text-label-sm uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change">Inspect</button>
+                  </td>
+                </tr>
+
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Customer Details & Order History Panel -->
+        <section aria-label="Customer details and order history" class="xl:col-span-5 bg-surface-container-lowest border border-outline p-gutter-lg flex flex-col gap-gutter-lg">
+          <div class="flex items-center gap-gutter-md border-b border-outline pb-gutter-md">
+            <div id="cust-avatar" class="w-12 h-12 bg-secondary text-on-secondary flex items-center justify-center font-headline text-title-lg shrink-0">NK</div>
+            <div class="flex flex-col">
+              <h2 id="cust-detail-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Nadia Kusuma</h2>
+              <span id="cust-detail-tier" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary">Private Client · Joined Mar 2025</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-gutter-sm font-body text-body-md border-b border-outline pb-gutter-md">
+            <div>
+              <span class="font-label text-label-sm uppercase text-on-surface-variant block">Email &amp; Phone</span>
+              <span id="cust-detail-contact" class="text-on-surface">nadia.kusuma@ateliervera.id · +62 812-8840-2910</span>
+            </div>
+            <div>
+              <span class="font-label text-label-sm uppercase text-on-surface-variant block">Primary Shipping Address</span>
+              <span id="cust-detail-address" class="text-on-surface">Jl. Senopati No. 48, Kebayoran Baru, Jakarta Selatan 12190</span>
+            </div>
+          </div>
+
+          <!-- Customer Order History -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Customer Order History</span>
+            <div id="cust-order-history" class="flex flex-col gap-gutter-xs">
+              <div class="border border-outline p-gutter-sm flex items-center justify-between">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md font-medium tabular-nums">#BLC-2026-0842</span>
+                  <span class="font-label text-label-sm text-on-surface-variant">29 Nov 2026 · Pending</span>
+                </div>
+                <span class="font-body text-body-md tabular-nums">Rp 7.450.000</span>
+              </div>
+              <div class="border border-outline p-gutter-sm flex items-center justify-between">
+                <div class="flex flex-col">
+                  <span class="font-body text-body-md font-medium tabular-nums">#BLC-2026-0731</span>
+                  <span class="font-label text-label-sm text-on-surface-variant">14 Oct 2026 · Delivered</span>
+                </div>
+                <span class="font-body text-body-md tabular-nums">Rp 4.200.000</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var customersData = {
+        'cust-nadia': {
+          initials: 'NK',
+          name: 'Nadia Kusuma',
+          tier: 'Private Client · Joined Mar 2025',
+          contact: 'nadia.kusuma@ateliervera.id · +62 812-8840-2910',
+          address: 'Jl. Senopati No. 48, Kebayoran Baru, Jakarta Selatan 12190',
+          orders: [
+            { id: '#BLC-2026-0842', meta: '29 Nov 2026 · Pending', total: 'Rp 7.450.000' },
+            { id: '#BLC-2026-0731', meta: '14 Oct 2026 · Delivered', total: 'Rp 4.200.000' }
+          ]
+        },
+        'cust-raka': {
+          initials: 'RP',
+          name: 'Raka Pratama',
+          tier: 'Registered Client · Joined Aug 2025',
+          contact: 'raka.pratama@gmail.com · +62 811-2204-7712',
+          address: 'Jl. Dago Pakar Barat No. 14, Bandung 40198',
+          orders: [
+            { id: '#BLC-2026-0819', meta: '24 Nov 2026 · Shipped', total: 'Rp 6.890.000' },
+            { id: '#BLC-2026-0612', meta: '08 Sep 2026 · Delivered', total: 'Rp 4.200.000' }
+          ]
+        },
+        'cust-siti': {
+          initials: 'SR',
+          name: 'Siti Rahmawati',
+          tier: 'Private Client · Joined Jan 2026',
+          contact: 'siti.rahma@outlook.com · +62 813-3091-4450',
+          address: 'Jl. Dharmahusada Indah No. 9, Surabaya 60115',
+          orders: [
+            { id: '#BLC-2026-0795', meta: '20 Nov 2026 · Processing', total: 'Rp 5.950.000' }
+          ]
+        },
+        'cust-dimas': {
+          initials: 'DW',
+          name: 'Dimas Wijaya',
+          tier: 'Registered Client · Joined Oct 2026',
+          contact: 'dimas.wijaya@studio.id · +62 817-9002-1180',
+          address: 'Jl. Menteng Raya No. 22, Jakarta Pusat 10340',
+          orders: [
+            { id: '#BLC-2026-0731', meta: '14 Oct 2026 · Delivered', total: 'Rp 4.200.000' }
+          ]
+        }
+      };
+
+      var searchInput = document.getElementById('customer-search');
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          var q = searchInput.value.trim().toLowerCase();
+          document.querySelectorAll('.customer-row').forEach(function (row) {
+            if (!q || row.textContent.toLowerCase().indexOf(q) !== -1) row.classList.remove('hidden');
+            else row.classList.add('hidden');
+          });
+        });
+      }
+
+      document.querySelectorAll('.select-cust-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.select-cust-btn').forEach(function (b) {
+            b.textContent = 'Inspect';
+            b.className = 'select-cust-btn px-gutter-sm py-gutter-xs border border-on-surface bg-surface-container-lowest text-on-surface font-label text-label-sm uppercase hover:bg-secondary hover:text-on-secondary transition-colors duration-state-change';
+          });
+          document.querySelectorAll('.customer-row').forEach(function (r) { r.classList.remove('bg-surface/60'); });
+
+          btn.textContent = 'Viewing';
+          btn.className = 'select-cust-btn px-gutter-sm py-gutter-xs border border-primary bg-primary text-on-primary font-label text-label-sm uppercase';
+          var row = btn.closest('.customer-row');
+          row.classList.add('bg-surface/60');
+
+          var data = customersData[row.getAttribute('data-cust-id')];
+          if (!data) return;
+          document.getElementById('cust-avatar').textContent = data.initials;
+          document.getElementById('cust-detail-name').textContent = data.name;
+          document.getElementById('cust-detail-tier').textContent = data.tier;
+          document.getElementById('cust-detail-contact').textContent = data.contact;
+          document.getElementById('cust-detail-address').textContent = data.address;
+
+          var hist = document.getElementById('cust-order-history');
+          hist.innerHTML = '';
+          data.orders.forEach(function (ord) {
+            var div = document.createElement('div');
+            div.className = 'border border-outline p-gutter-sm flex items-center justify-between';
+            div.innerHTML = '<div class="flex flex-col"><span class="font-body text-body-md font-medium tabular-nums">' + ord.id + '</span><span class="font-label text-label-sm text-on-surface-variant">' + ord.meta + '</span></div><span class="font-body text-body-md tabular-nums">' + ord.total + '</span>';
+            hist.appendChild(div);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

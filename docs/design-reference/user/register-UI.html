@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLANC — Register</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-ivory': '#F7F5F0',
+        'secondary-background': '#EAE7E0',
+        'pure-white': '#FFFFFF',
+        'dark-charcoal': '#252525',
+        'muted-olive': '#68745E',
+        'neutral-border': '#DDD9D1',
+        'primary': '#68745E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#E8F5DA',
+        'on-primary-container': '#141E0E',
+        'secondary': '#252525',
+        'on-secondary': '#FFFFFF',
+        'surface': '#F7F5F0',
+        'on-surface': '#252525',
+        'on-surface-variant': '#5F5E5B',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#EAE7E0',
+        'surface-container': '#E4E2DD',
+        'outline': '#DDD9D1',
+        'outline-variant': '#C8C6C2',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '2px',
+        'DEFAULT': '4px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Cormorant Garamond"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['72px', { lineHeight: '76px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['52px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '500' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '1.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'garment-flip': '420ms',
+        'drawer-enter': '320ms',
+        'drawer-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'garment-flip': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'garment-flip': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-[1024px] flex flex-col justify-between" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Minimal Auth Header -->
+    <header class="w-full bg-surface-container-lowest border-b border-outline">
+      <div class="max-w-[1440px] mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between">
+        <a href="../home/AtelierVeraHomepage.html" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface tracking-widest uppercase whitespace-nowrap">
+          <span data-design-text-token="headline-lg">BLANC</span>
+        </a>
+        <a href="../home/AtelierVeraHomepage.html" class="inline-flex items-center gap-gutter-xs font-label text-label-sm uppercase tracking-wider text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Return to Store</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Centered Editorial Register Card -->
+    <main class="flex-1 flex items-center justify-center px-gutter-md py-section">
+      <section aria-labelledby="register-heading" class="w-full max-w-md bg-surface-container-lowest border border-outline p-gutter-xl flex flex-col gap-gutter-lg">
+
+        <div class="flex flex-col gap-gutter-xs border-b border-outline pb-gutter-md">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-primary tracking-widest">Private Membership</span>
+          <h1 id="register-heading" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Create BLANC Account</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Join Atelier Véra for curated wardrobe releases, faster Indonesian checkout, and order tracking.
+          </p>
+        </div>
+
+        <form id="register-form" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reg-name" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Name</label>
+            <input id="reg-name" type="text" required placeholder="Nadia Kusuma" class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-0" fdprocessedid="gaxg96">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reg-email" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Email</label>
+            <input id="reg-email" type="email" required placeholder="nadia.kusuma@ateliervera.id" class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-0" fdprocessedid="1r1oqh">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reg-password" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Password</label>
+            <input id="reg-password" type="password" required placeholder="Minimum 8 characters" class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-0" fdprocessedid="7yumxj">
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="reg-confirm-password" data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-on-surface-variant">Confirm Password</label>
+            <input id="reg-confirm-password" type="password" required placeholder="Re-enter password" class="border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md px-gutter-md py-gutter-sm focus:border-primary focus:ring-0" fdprocessedid="m8vtws">
+          </div>
+
+          <p id="register-error" class="hidden font-body text-body-md text-error">
+            Passwords do not match. Please verify and try again.
+          </p>
+
+          <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center bg-primary text-on-primary px-gutter-xl py-gutter-md font-label text-label-lg uppercase tracking-wider hover:bg-secondary transition-colors duration-state-change mt-gutter-xs" fdprocessedid="tr378">
+            <span data-design-text-token="label-lg">Register Account</span>
+          </button>
+
+          <p id="register-feedback" class="hidden font-body text-body-md text-primary text-center">
+            Account created. Welcome to BLANC — Atelier Véra.
+          </p>
+        </form>
+
+        <div class="border-t border-outline pt-gutter-md flex items-center justify-between gap-gutter-sm">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Already have an account?</span>
+          <a href="../auth/Login.html" class="font-label text-label-lg uppercase tracking-wider text-on-surface border-b border-on-surface hover:text-primary hover:border-primary transition-colors duration-state-change">
+            Sign In
+          </a>
+        </div>
+
+      </section>
+    </main>
+
+    <!-- Minimal Editorial Footer -->
+    
+
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('register-form');
+      var pw = document.getElementById('reg-password');
+      var confirmPw = document.getElementById('reg-confirm-password');
+      var errEl = document.getElementById('register-error');
+      var feedbackEl = document.getElementById('register-feedback');
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (pw.value !== confirmPw.value) {
+            errEl.classList.remove('hidden');
+            feedbackEl.classList.add('hidden');
+            return;
+          }
+          errEl.classList.add('hidden');
+          feedbackEl.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+<span id="PING_CONTENT_PUSH_NOTIFICATION" style="display: none;"></span><span id="PING_IFRAME_FORM_DETECTION" style="display: none;"></span></body></html>
