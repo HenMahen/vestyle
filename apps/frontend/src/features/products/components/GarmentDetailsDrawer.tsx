@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useNavigate } from 'react-router-dom';
+import { BoutiqueImage } from '@/components/shared/BoutiqueImage';
 import { useAuthStore } from '@/stores/auth.store';
 import { useCartStore } from '@/stores/cart.store';
+import { useMotionStore } from '@/stores/motion.store';
 import { useToastStore } from '@/stores/toast.store';
 import { useWishlistStore } from '@/stores/wishlist.store';
 import type { ProductItem } from '@/types/product.types';
@@ -24,6 +26,10 @@ export function GarmentDetailsDrawer({
   const addItemToCart = useCartStore((state) => state.addItem);
   const wishlistItems = useWishlistStore((state) => state.items);
   const toggleWishlist = useWishlistStore((state) => state.toggleItem);
+  const triggerFlyToBag = useMotionStore((state) => state.triggerFlyToBag);
+  const triggerWishlistLove = useMotionStore(
+    (state) => state.triggerWishlistLove,
+  );
   const pushToast = useToastStore((state) => state.pushToast);
 
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
@@ -129,11 +135,16 @@ export function GarmentDetailsDrawer({
           }`}
         >
           {imageUrl ? (
-            <img
+            <BoutiqueImage
               src={imageUrl}
               alt={product.name}
               width={560}
               height={680}
+              wrapperClassName={
+                isTransparentStudioItem
+                  ? 'relative flex h-full w-full items-center justify-center'
+                  : 'relative h-full w-full'
+              }
               className={
                 isTransparentStudioItem
                   ? 'shoe-item-3d max-h-[84%] w-auto max-w-[88%] object-contain'
@@ -368,7 +379,7 @@ export function GarmentDetailsDrawer({
               <button
                 type="button"
                 disabled={!activeVariant || availableStock <= 0}
-                onClick={() => {
+                onClick={(event) => {
                   if (!activeVariant) return;
                   if (!user) {
                     onClose();
@@ -393,7 +404,12 @@ export function GarmentDetailsDrawer({
                   if (!res.ok) {
                     pushToast(res.reason || 'Unable to add item.', 'error');
                   } else {
-                    pushToast(`Added "${product.name}" to bag.`, 'success');
+                    triggerFlyToBag({
+                      imageUrl,
+                      productName: product.name,
+                      price: activeVariant.price,
+                      sourceEl: event.currentTarget,
+                    });
                     onClose();
                   }
                 }}
@@ -416,7 +432,7 @@ export function GarmentDetailsDrawer({
                 type="button"
                 aria-label={isSaved ? 'Remove from wishlist' : 'Save to wishlist'}
                 aria-pressed={isSaved}
-                onClick={() => {
+                onClick={(event) => {
                   if (!user) {
                     onClose();
                     pushToast('Sign in to save items to your wishlist.', 'info');
@@ -428,14 +444,19 @@ export function GarmentDetailsDrawer({
                     return;
                   }
                   const r = toggleWishlist(product.id);
-                  pushToast(
-                    r.saved ? 'Saved to wishlist.' : 'Removed from wishlist.',
-                    r.saved ? 'success' : 'info',
-                  );
+                  if (r.saved) {
+                    triggerWishlistLove({
+                      imageUrl,
+                      productName: product.name,
+                      sourceEl: event.currentTarget,
+                    });
+                  } else {
+                    pushToast('Removed from wishlist.', 'info');
+                  }
                 }}
                 className={`press-scale inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border ${
                   isSaved
-                    ? 'border-accent bg-primary-container text-accent'
+                    ? 'border-[#D9385A]/45 bg-[#D9385A]/10 text-[#D9385A]'
                     : 'border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface'
                 }`}
               >

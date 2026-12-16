@@ -609,6 +609,210 @@
   transform: scale(0.97);
 }
 
+/* =========================================================================
+   VESTYLE EDITORIAL MOTION SYSTEM
+   Opening Curtain, Boutique Shimmer, Fly-to-Bag Catch & Floating Love Pop-up
+   ========================================================================= */
+@keyframes boutiqueShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.boutique-shimmer {
+  background: linear-gradient(
+    105deg,
+    #f1eee8 22%,
+    #faf8f4 48%,
+    #ede9e1 74%
+  );
+  background-size: 220% 100%;
+  animation: boutiqueShimmer 1.65s ease-in-out infinite;
+}
+
+.boutique-img-loading {
+  opacity: 0;
+  transform: scale(1.015);
+  filter: blur(6px);
+}
+
+.boutique-img-loaded {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+  transition:
+    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 360ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes routeProgressSweep {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+  65% {
+    transform: scaleX(0.84);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+.route-progress-bar {
+  transform-origin: left center;
+  animation: routeProgressSweep 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes openingWordmark {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.42em;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 0.24em;
+    transform: translateY(0);
+  }
+}
+
+.opening-wordmark-reveal {
+  animation: openingWordmark 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes openingHairline {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.opening-hairline-fill {
+  transform-origin: left center;
+  animation: openingHairline 920ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.opening-curtain {
+  transition:
+    transform 680ms cubic-bezier(0.76, 0, 0.24, 1),
+    opacity 420ms ease-out;
+  will-change: transform, opacity;
+}
+
+.opening-curtain.is-leaving {
+  transform: translate3d(0, -100%, 0);
+}
+
+@keyframes navBagCatch {
+  0% {
+    transform: scale(1);
+  }
+  32% {
+    transform: scale(1.24);
+  }
+  64% {
+    transform: scale(0.93);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.nav-bag-catch {
+  animation: navBagCatch 440ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes navHeartCatch {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.28);
+  }
+  68% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.nav-heart-catch {
+  animation: navHeartCatch 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes heartHaloExpand {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.05);
+    opacity: 0;
+  }
+}
+
+.heart-halo-ring {
+  animation: heartHaloExpand 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes lovePopupEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 18px, 0) scale(0.93);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+}
+
+.love-popup-enter {
+  animation: lovePopupEnter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes loveIconBeat {
+  0% {
+    transform: scale(0.7);
+  }
+  42% {
+    transform: scale(1.26);
+  }
+  72% {
+    transform: scale(0.96);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.love-icon-beat {
+  animation: loveIconBeat 520ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+@keyframes miniBagPillEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.mini-bag-pill-enter {
+  animation: miniBagPillEnter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

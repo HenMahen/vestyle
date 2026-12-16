@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { StorefrontMotionOverlay } from '@/components/shared/StorefrontMotionOverlay';
 import { ToastContainer } from '@/components/shared/ToastContainer';
 import { useAuthStore } from '@/stores/auth.store';
 import { useCartStore } from '@/stores/cart.store';
+import { useMotionStore } from '@/stores/motion.store';
 import { useToastStore } from '@/stores/toast.store';
 import { useWishlistStore } from '@/stores/wishlist.store';
 
@@ -31,13 +33,31 @@ export function StorefrontLayout({
   const logout = useAuthStore((state) => state.logout);
   const cartItems = useCartStore((state) => state.items);
   const wishlistItems = useWishlistStore((state) => state.items);
+  const bagCatchNonce = useMotionStore((state) => state.bagCatchNonce);
+  const heartCatchNonce = useMotionStore((state) => state.heartCatchNonce);
   const pushToast = useToastStore((state) => state.pushToast);
 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
+  const [bagBouncing, setBagBouncing] = useState(false);
+  const [heartBouncing, setHeartBouncing] = useState(false);
   const accountMenuRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (bagCatchNonce === 0) return;
+    setBagBouncing(true);
+    const t = window.setTimeout(() => setBagBouncing(false), 460);
+    return () => window.clearTimeout(t);
+  }, [bagCatchNonce]);
+
+  useEffect(() => {
+    if (heartCatchNonce === 0) return;
+    setHeartBouncing(true);
+    const t = window.setTimeout(() => setHeartBouncing(false), 460);
+    return () => window.clearTimeout(t);
+  }, [heartCatchNonce]);
 
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
   const isHome = location.pathname === '/' && !location.search;
@@ -113,6 +133,13 @@ export function StorefrontLayout({
         surfaceTone === 'ivory' ? 'bg-surface' : 'bg-surface-container-lowest'
       }`}
     >
+      {/* Top 2px Hairline Route Transition Progress Bar */}
+      <div
+        key={`route-bar-${location.pathname}-${location.search}`}
+        aria-hidden="true"
+        className="route-progress-bar pointer-events-none fixed top-0 inset-x-0 z-[120] h-[2px] bg-[#141416]"
+      />
+
       <header
         className={`sticky top-0 z-50 w-full bg-surface-container-lowest/95 backdrop-blur-md ${
           isHome ? '' : 'border-b border-outline/80'
@@ -222,19 +249,22 @@ export function StorefrontLayout({
 
                     <Link
                       to="/wishlist"
+                      data-nav-wishlist-target="true"
                       aria-label={`Wishlist (${wishlistItems.length} saved)`}
                       aria-current={isWishlist ? 'page' : undefined}
-                      className={`inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-150 ${
+                      className={`relative inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-150 ${
                         isWishlist
-                          ? 'bg-surface-container text-accent'
-                          : 'text-on-surface hover:bg-surface-container-low'
-                      }`}
+                          ? 'bg-surface-container text-[#D9385A]'
+                          : heartBouncing
+                            ? 'bg-[#D9385A]/10 text-[#D9385A]'
+                            : 'text-on-surface hover:bg-surface-container-low'
+                      } ${heartBouncing ? 'nav-heart-catch' : ''}`}
                     >
                       <span
                         className="material-symbols-outlined text-[20px]"
                         aria-hidden="true"
                         style={
-                          isWishlist
+                          isWishlist || heartBouncing
                             ? { fontVariationSettings: "'FILL' 1" }
                             : undefined
                         }
@@ -245,13 +275,16 @@ export function StorefrontLayout({
 
                     <Link
                       to="/cart"
+                      data-nav-cart-target="true"
                       aria-label={`Shopping Bag (${cartCount} items)`}
                       aria-current={isCart ? 'page' : undefined}
-                      className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium transition-colors duration-150 ${
+                      className={`relative inline-flex min-h-11 items-center gap-1.5 rounded-full px-3.5 text-[13px] font-medium transition-colors duration-150 ${
                         isCart
                           ? 'bg-primary text-on-primary'
-                          : 'text-on-surface hover:bg-surface-container-low'
-                      }`}
+                          : bagBouncing
+                            ? 'bg-primary text-on-primary'
+                            : 'text-on-surface hover:bg-surface-container-low'
+                      } ${bagBouncing ? 'nav-bag-catch' : ''}`}
                     >
                       <span
                         className="material-symbols-outlined text-[20px]"
@@ -405,6 +438,7 @@ export function StorefrontLayout({
               <>
                 <Link
                   to="/wishlist"
+                  data-nav-wishlist-target="true"
                   aria-label="Wishlist"
                   className="inline-flex h-11 w-11 items-center justify-center rounded-full text-on-surface transition-colors duration-150 hover:bg-surface-container-low"
                 >
@@ -418,6 +452,7 @@ export function StorefrontLayout({
 
                 <Link
                   to="/cart"
+                  data-nav-cart-target="true"
                   aria-label="Bag (0)"
                   className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-on-surface transition-colors duration-150 hover:bg-surface-container-low"
                 >
@@ -496,6 +531,7 @@ export function StorefrontLayout({
         {children}
       </main>
 
+      <StorefrontMotionOverlay />
       <ToastContainer />
     </div>
   );

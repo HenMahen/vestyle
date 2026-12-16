@@ -1,9 +1,17 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type MouseEvent as ReactMouseEvent,
+} from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { fetchPublicOutfits } from '@/services/outfits.service';
 import { useAuthStore } from '@/stores/auth.store';
 import { useCartStore } from '@/stores/cart.store';
+import { useMotionStore } from '@/stores/motion.store';
 import { useToastStore } from '@/stores/toast.store';
 import type { GenderTag, OutfitDetail } from '@/types/admin-analytics.types';
 import { formatIDR } from '@/utils/currency';
@@ -100,6 +108,7 @@ export function OutfitsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const user = useAuthStore((state) => state.user);
   const addItemToCart = useCartStore((state) => state.addItem);
+  const triggerFlyToBag = useMotionStore((state) => state.triggerFlyToBag);
   const pushToast = useToastStore((state) => state.pushToast);
 
   const [genderFilter, setGenderFilter] = useState<'ALL' | GenderTag>('ALL');
@@ -299,7 +308,10 @@ export function OutfitsPage() {
     }, 60);
   }
 
-  function handleAddSinglePiece(productId: string) {
+  function handleAddSinglePiece(
+    productId: string,
+    event?: ReactMouseEvent<HTMLButtonElement>,
+  ) {
     if (!activeOutfit) return;
     if (!user) {
       pushToast('Sign in as a customer to add items to your bag.', 'info');
@@ -331,13 +343,18 @@ export function OutfitsPage() {
     });
 
     if (res.ok) {
-      pushToast(`Added "${product.name}" to your bag.`, 'success');
+      triggerFlyToBag({
+        imageUrl: resolveAssetUrl(product.primaryImageUrl),
+        productName: product.name,
+        price: variant.price,
+        sourceEl: event?.currentTarget ?? null,
+      });
     } else {
       pushToast(res.reason || 'Unable to add item.', 'info');
     }
   }
 
-  function handleAddLookToCart() {
+  function handleAddLookToCart(event: ReactMouseEvent<HTMLButtonElement>) {
     if (!activeOutfit) return;
     if (!user) {
       pushToast('Sign in as a customer to add look pieces to your bag.', 'info');
@@ -378,10 +395,14 @@ export function OutfitsPage() {
     }
 
     if (addedCount > 0) {
-      pushToast(
-        `Added ${addedCount} piece${addedCount === 1 ? '' : 's'} from "${activeOutfit.name}" to your bag.`,
-        'success',
-      );
+      triggerFlyToBag({
+        imageUrl:
+          resolveAssetUrl(activeOutfit.coverImageUrl) ??
+          resolveAssetUrl(chosenProducts[0]?.primaryImageUrl),
+        productName: `${activeOutfit.name} (${addedCount} pieces)`,
+        price: selectedTotal,
+        sourceEl: event.currentTarget,
+      });
     } else {
       pushToast(
         'Selected variants are already at maximum stock in your bag.',
@@ -395,9 +416,30 @@ export function OutfitsPage() {
       {outfitsQuery.isLoading ? (
         <div
           role="status"
-          className="mx-auto max-w-[1440px] px-4 py-20 text-[14px] text-on-surface-variant sm:px-8 lg:px-12"
+          aria-label="Loading curated looks"
+          className="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 px-4 py-10 sm:px-8 lg:grid-cols-12 lg:px-12"
         >
-          Loading curated looks...
+          <div className="flex flex-col gap-5 lg:col-span-8">
+            <div className="boutique-shimmer h-10 w-52 rounded-xl" />
+            <div className="flex h-[480px] items-end justify-center gap-8 rounded-[28px] bg-[#FAF9F7] p-8">
+              <div className="boutique-shimmer hidden h-[330px] w-[140px] rounded-3xl sm:block" />
+              <div className="boutique-shimmer h-[410px] w-[190px] rounded-3xl" />
+              <div className="boutique-shimmer hidden h-[330px] w-[140px] rounded-3xl sm:block" />
+            </div>
+          </div>
+          <div className="flex flex-col gap-4 rounded-2xl border border-outline/80 p-6 lg:col-span-4">
+            <div className="boutique-shimmer h-5 w-32 rounded-full" />
+            {[0, 1, 2, 3].map((i) => (
+              <div key={i} className="flex items-center gap-3">
+                <div className="boutique-shimmer h-16 w-14 rounded-xl" />
+                <div className="flex-1 space-y-2">
+                  <div className="boutique-shimmer h-3.5 w-3/4 rounded-full" />
+                  <div className="boutique-shimmer h-3 w-1/3 rounded-full" />
+                </div>
+              </div>
+            ))}
+            <div className="boutique-shimmer mt-auto h-12 w-full rounded-full" />
+          </div>
         </div>
       ) : outfitsQuery.isError ? (
         <div className="mx-auto max-w-xl px-4 py-16">
@@ -786,9 +828,9 @@ export function OutfitsPage() {
                         <button
                           type="button"
                           disabled={!product.inStock}
-                          onClick={() => handleAddSinglePiece(product.id)}
+                          onClick={(e) => handleAddSinglePiece(product.id, e)}
                           aria-label={`Add ${product.name} to bag`}
-                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-on-surface-variant transition-colors duration-150 hover:bg-surface-container-low hover:text-on-surface disabled:opacity-35"
+                          className="press-scale inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-on-surface-variant transition-colors duration-150 hover:bg-surface-container-low hover:text-on-surface disabled:opacity-35"
                         >
                           <span
                             className="material-symbols-outlined text-[20px]"

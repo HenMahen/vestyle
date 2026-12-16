@@ -70,9 +70,17 @@ function AdminLoadingFallback() {
   return (
     <div
       role="status"
-      className="flex min-h-screen items-center justify-center bg-surface px-4 text-[13px] uppercase tracking-[0.12em] text-on-surface-variant"
+      className="flex min-h-screen flex-col items-center justify-center gap-4 bg-surface px-4 text-center"
     >
-      Loading VESTYLE Admin Console...
+      <span className="font-headline text-[22px] font-bold uppercase tracking-[0.22em] text-on-surface">
+        VESTYLE
+      </span>
+      <div className="h-[2px] w-40 overflow-hidden rounded-full bg-outline">
+        <div className="boutique-shimmer h-full w-full bg-primary" />
+      </div>
+      <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-on-surface-variant">
+        Loading Admin Studio...
+      </span>
     </div>
   );
 }

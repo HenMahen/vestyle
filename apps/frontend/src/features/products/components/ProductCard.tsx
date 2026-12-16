@@ -1,5 +1,8 @@
+import type { MouseEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { BoutiqueImage } from '@/components/shared/BoutiqueImage';
 import { useAuthStore } from '@/stores/auth.store';
+import { useMotionStore } from '@/stores/motion.store';
 import { useToastStore } from '@/stores/toast.store';
 import { useWishlistStore } from '@/stores/wishlist.store';
 import type { ProductItem } from '@/types/product.types';
@@ -19,6 +22,9 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
   const user = useAuthStore((state) => state.user);
   const wishlistItems = useWishlistStore((state) => state.items);
   const toggleWishlist = useWishlistStore((state) => state.toggleItem);
+  const triggerWishlistLove = useMotionStore(
+    (state) => state.triggerWishlistLove,
+  );
   const pushToast = useToastStore((state) => state.pushToast);
 
   const isSaved = wishlistItems.some((item) => item.productId === product.id);
@@ -34,7 +40,7 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
     ),
   ).slice(0, 4);
 
-  function handleWishlistToggle() {
+  function handleWishlistToggle(event: MouseEvent<HTMLButtonElement>) {
     if (!user) {
       pushToast('Sign in to save items to your wishlist.', 'info');
       navigate('/login');
@@ -45,12 +51,15 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
       return;
     }
     const result = toggleWishlist(product.id);
-    pushToast(
-      result.saved
-        ? `Saved "${product.name}" to wishlist.`
-        : 'Removed from wishlist.',
-      result.saved ? 'success' : 'info',
-    );
+    if (result.saved) {
+      triggerWishlistLove({
+        imageUrl,
+        productName: product.name,
+        sourceEl: event.currentTarget,
+      });
+    } else {
+      pushToast('Removed from wishlist.', 'info');
+    }
   }
 
   const isTransparentStudioItem =
@@ -73,12 +82,17 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
           }`}
         >
           {imageUrl ? (
-            <img
+            <BoutiqueImage
               src={imageUrl}
               alt={product.name}
               width={600}
               height={800}
               loading="lazy"
+              wrapperClassName={
+                isTransparentStudioItem
+                  ? 'relative flex h-full w-full items-center justify-center'
+                  : 'relative h-full w-full'
+              }
               className={
                 isTransparentStudioItem
                   ? 'shoe-item-3d max-h-[82%] w-auto max-w-[88%] object-contain transition-transform duration-300 group-hover:scale-[1.05]'
@@ -112,9 +126,9 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
               : `Save ${product.name} to wishlist`
           }
           aria-pressed={isSaved}
-          className={`absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface-container-lowest/90 shadow-sm backdrop-blur-sm transition-opacity duration-150 hover:bg-surface-container-lowest focus-visible:opacity-100 ${
+          className={`press-scale absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface-container-lowest/90 shadow-sm backdrop-blur-sm transition-opacity duration-150 hover:bg-surface-container-lowest focus-visible:opacity-100 ${
             isSaved
-              ? 'text-accent opacity-100'
+              ? 'text-[#D9385A] opacity-100'
               : 'text-on-surface opacity-0 group-hover:opacity-100'
           }`}
         >

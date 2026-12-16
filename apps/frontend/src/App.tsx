@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter } from 'react-router-dom';
+import { OpeningCurtain } from '@/components/shared/OpeningCurtain';
 import { AppRoutes } from '@/routes/AppRoutes';
 import { useAuthStore } from '@/stores/auth.store';
 import { useCartStore } from '@/stores/cart.store';
@@ -40,6 +41,7 @@ export function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
+        <OpeningCurtain />
         <AppRoutes />
       </BrowserRouter>
     </QueryClientProvider>

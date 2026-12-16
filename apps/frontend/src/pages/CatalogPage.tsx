@@ -1,6 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { useInfiniteQuery, useQuery } from '@tanstack/react-query';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { BoutiqueImage } from '@/components/shared/BoutiqueImage';
+import {
+  AccessoriesAlcovesSkeleton,
+  CatalogGridSkeleton,
+  HangingRailSkeleton,
+  ShoesWallSkeleton,
+} from '@/components/shared/CatalogSkeletons';
 import { ScrollReveal } from '@/components/shared/ScrollReveal';
 import { AccessoriesShowcase } from '@/features/products/components/AccessoriesShowcase';
 import { BottomsHangingRail } from '@/features/products/components/BottomsHangingRail';
@@ -361,7 +368,7 @@ export function CatalogPage() {
                         >
                           <div className="aspect-[3/4] overflow-hidden rounded-2xl bg-[#F7F8FA] pt-2 pb-1 transition-shadow duration-200 group-hover:shadow-[0_14px_34px_rgba(20,20,22,0.07)]">
                             {coverUrl ? (
-                              <img
+                              <BoutiqueImage
                                 src={coverUrl}
                                 alt={outfit.name}
                                 width={600}
@@ -820,21 +827,15 @@ export function CatalogPage() {
 
           {/* Loading / Error / Empty States */}
           {isLoading ? (
-            <div
-              role="status"
-              aria-label="Loading products"
-              className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4"
-            >
-              {Array.from({ length: 8 }).map((_, idx) => (
-                <div key={idx} className="flex flex-col gap-3">
-                  <div className="aspect-[3/4] w-full rounded-2xl bg-surface-container-low" />
-                  <div className="space-y-2 px-0.5">
-                    <div className="h-4 w-2/3 rounded-full bg-surface-container-low" />
-                    <div className="h-3.5 w-1/3 rounded-full bg-surface-container-low" />
-                  </div>
-                </div>
-              ))}
-            </div>
+            activeSubcategory === 'tops' || activeSubcategory === 'bottoms' ? (
+              <HangingRailSkeleton />
+            ) : activeSubcategory === 'shoes' ? (
+              <ShoesWallSkeleton />
+            ) : activeSubcategory === 'accessories' ? (
+              <AccessoriesAlcovesSkeleton />
+            ) : (
+              <CatalogGridSkeleton count={8} />
+            )
           ) : error ? (
             <div
               role="alert"

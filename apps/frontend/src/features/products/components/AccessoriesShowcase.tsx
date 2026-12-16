@@ -1,8 +1,15 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  type MouseEvent as ReactMouseEvent,
+} from 'react';
 import { createPortal } from 'react-dom';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '@/stores/auth.store';
 import { useCartStore } from '@/stores/cart.store';
+import { useMotionStore } from '@/stores/motion.store';
 import { useToastStore } from '@/stores/toast.store';
 import { useWishlistStore } from '@/stores/wishlist.store';
 import type { ProductItem } from '@/types/product.types';
@@ -219,6 +226,10 @@ export function AccessoriesShowcase({
   const addItemToCart = useCartStore((state) => state.addItem);
   const wishlistItems = useWishlistStore((state) => state.items);
   const toggleWishlist = useWishlistStore((state) => state.toggleItem);
+  const triggerFlyToBag = useMotionStore((state) => state.triggerFlyToBag);
+  const triggerWishlistLove = useMotionStore(
+    (state) => state.triggerWishlistLove,
+  );
   const pushToast = useToastStore((state) => state.pushToast);
 
   const [activeGroup, setActiveGroup] = useState<AccessoryGroup>('all');
@@ -369,7 +380,10 @@ export function AccessoriesShowcase({
     );
   }, [focusedProduct, selectedColor, selectedSize]);
 
-  function handleWishlistToggle(product: ProductItem) {
+  function handleWishlistToggle(
+    product: ProductItem,
+    event?: ReactMouseEvent<HTMLButtonElement>,
+  ) {
     if (!user) {
       pushToast('Sign in to save items to your wishlist.', 'info');
       navigate('/login');
@@ -380,15 +394,19 @@ export function AccessoriesShowcase({
       return;
     }
     const result = toggleWishlist(product.id);
-    pushToast(
-      result.saved
-        ? `Saved "${product.name}" to wishlist.`
-        : 'Removed from wishlist.',
-      result.saved ? 'success' : 'info',
-    );
+    if (result.saved) {
+      const pImg = product.images.find((i) => i.isPrimary) ?? product.images[0];
+      triggerWishlistLove({
+        imageUrl: resolveAssetUrl(pImg?.url),
+        productName: product.name,
+        sourceEl: event?.currentTarget ?? null,
+      });
+    } else {
+      pushToast('Removed from wishlist.', 'info');
+    }
   }
 
-  function handleAddFocusedToBag() {
+  function handleAddFocusedToBag(event: ReactMouseEvent<HTMLButtonElement>) {
     if (!focusedProduct || !activeVariant) return;
     if (!user) {
       setFocusedIndex(null);
@@ -410,7 +428,12 @@ export function AccessoriesShowcase({
     if (!res.ok) {
       pushToast(res.reason || 'Unable to add item.', 'error');
     } else {
-      pushToast(`Added "${focusedProduct.name}" to bag.`, 'success');
+      triggerFlyToBag({
+        imageUrl: focusedImageUrl,
+        productName: focusedProduct.name,
+        price: activeVariant.price,
+        sourceEl: event.currentTarget,
+      });
     }
   }
 
@@ -740,14 +763,14 @@ export function AccessoriesShowcase({
 
                 <button
                   type="button"
-                  onClick={() => handleWishlistToggle(focusedProduct)}
+                  onClick={(e) => handleWishlistToggle(focusedProduct, e)}
                   aria-label={
                     focusedIsSaved ? 'Remove from wishlist' : 'Save to wishlist'
                   }
                   aria-pressed={focusedIsSaved}
                   className={`press-scale inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border ${
                     focusedIsSaved
-                      ? 'border-accent bg-primary-container text-accent'
+                      ? 'border-[#D9385A]/45 bg-[#D9385A]/10 text-[#D9385A]'
                       : 'border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface'
                   }`}
                 >
@@ -882,16 +905,16 @@ export function AccessoriesShowcase({
                     {/* Top-Left Subtle Wishlist Heart */}
                     <button
                       type="button"
-                      onClick={() => handleWishlistToggle(product)}
+                      onClick={(e) => handleWishlistToggle(product, e)}
                       aria-label={
                         isSaved
                           ? `Remove ${product.name} from wishlist`
                           : `Save ${product.name} to wishlist`
                       }
                       aria-pressed={isSaved}
-                      className={`absolute top-2.5 left-2.5 z-20 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#D8D3C9] bg-white/90 shadow-xs transition-opacity duration-150 hover:border-on-surface focus-visible:opacity-100 ${
+                      className={`press-scale absolute top-2.5 left-2.5 z-20 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#D8D3C9] bg-white/90 shadow-xs transition-opacity duration-150 hover:border-on-surface focus-visible:opacity-100 ${
                         isSaved
-                          ? 'text-accent opacity-100'
+                          ? 'text-[#D9385A] opacity-100'
                           : 'text-on-surface opacity-0 group-hover:opacity-100'
                       }`}
                     >

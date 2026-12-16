@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+import { BoutiqueImage } from '@/components/shared/BoutiqueImage';
+import { ProductDetailSkeleton } from '@/components/shared/CatalogSkeletons';
 import { ProductReviewsSection } from '@/features/reviews/components/ProductReviewsSection';
 import { ApiClientError } from '@/services/api-client';
 import {
@@ -9,6 +11,7 @@ import {
 } from '@/services/products.service';
 import { useAuthStore } from '@/stores/auth.store';
 import { useCartStore } from '@/stores/cart.store';
+import { useMotionStore } from '@/stores/motion.store';
 import { useToastStore } from '@/stores/toast.store';
 import { useWishlistStore } from '@/stores/wishlist.store';
 import { resolveColorHex } from '@/utils/color-swatch';
@@ -29,6 +32,10 @@ export function ProductDetailPage() {
   const addItemToCart = useCartStore((state) => state.addItem);
   const wishlistItems = useWishlistStore((state) => state.items);
   const toggleWishlist = useWishlistStore((state) => state.toggleItem);
+  const triggerFlyToBag = useMotionStore((state) => state.triggerFlyToBag);
+  const triggerWishlistLove = useMotionStore(
+    (state) => state.triggerWishlistLove,
+  );
   const pushToast = useToastStore((state) => state.pushToast);
 
   const {
@@ -100,14 +107,7 @@ export function ProductDetailPage() {
   }, [product, relatedQuery.data]);
 
   if (isLoading) {
-    return (
-      <div
-        role="status"
-        className="mx-auto max-w-[1440px] px-4 py-16 text-[14px] text-on-surface-variant sm:px-8 lg:px-12"
-      >
-        Loading product specification...
-      </div>
-    );
+    return <ProductDetailSkeleton />;
   }
 
   if (error || !product) {
@@ -266,12 +266,18 @@ export function ProductDetailPage() {
                 }`}
               >
                 {currentImageUrl ? (
-                  <img
+                  <BoutiqueImage
                     src={currentImageUrl}
                     alt={product.name}
                     width={900}
                     height={1200}
                     fetchPriority="high"
+                    wrapperClassName={
+                      product.subcategory.slug === 'shoes' ||
+                      product.subcategory.slug === 'accessories'
+                        ? 'relative flex h-full w-full items-center justify-center'
+                        : 'relative h-full w-full'
+                    }
                     className={
                       product.subcategory.slug === 'shoes' ||
                       product.subcategory.slug === 'accessories'
@@ -522,7 +528,7 @@ export function ProductDetailPage() {
               <button
                 type="button"
                 disabled={!activeVariant || availableStock <= 0}
-                onClick={() => {
+                onClick={(event) => {
                   if (!activeVariant) return;
                   if (!user) {
                     pushToast('Sign in to add items to your cart.', 'info');
@@ -548,13 +554,18 @@ export function ProductDetailPage() {
                   if (!res.ok) {
                     pushToast(res.reason || 'Unable to add item.', 'error');
                   } else {
-                    pushToast(
-                      `Added ${quantity} × "${product.name}" to your bag.`,
-                      'success',
-                    );
+                    triggerFlyToBag({
+                      imageUrl: currentImageUrl,
+                      productName:
+                        quantity > 1
+                          ? `${quantity} × ${product.name}`
+                          : product.name,
+                      price: activeVariant.price * quantity,
+                      sourceEl: event.currentTarget,
+                    });
                   }
                 }}
-                className="inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-[13px] font-medium text-on-primary transition-colors duration-150 hover:bg-secondary disabled:opacity-40"
+                className="press-scale inline-flex min-h-12 flex-1 items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-[13px] font-medium text-on-primary hover:bg-secondary disabled:opacity-40"
               >
                 <span
                   className="material-symbols-outlined text-[18px]"
@@ -573,7 +584,7 @@ export function ProductDetailPage() {
                 type="button"
                 aria-label={isSaved ? 'Remove from wishlist' : 'Save to wishlist'}
                 aria-pressed={isSaved}
-                onClick={() => {
+                onClick={(event) => {
                   if (!user) {
                     pushToast(
                       'Sign in to save items to your wishlist.',
@@ -592,14 +603,19 @@ export function ProductDetailPage() {
                     return;
                   }
                   const r = toggleWishlist(product.id);
-                  pushToast(
-                    r.saved ? 'Saved to wishlist.' : 'Removed from wishlist.',
-                    r.saved ? 'success' : 'info',
-                  );
+                  if (r.saved) {
+                    triggerWishlistLove({
+                      imageUrl: currentImageUrl,
+                      productName: product.name,
+                      sourceEl: event.currentTarget,
+                    });
+                  } else {
+                    pushToast('Removed from wishlist.', 'info');
+                  }
                 }}
-                className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border bg-surface-container-lowest transition-colors duration-150 ${
+                className={`press-scale inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border bg-surface-container-lowest ${
                   isSaved
-                    ? 'border-accent bg-primary-container text-accent'
+                    ? 'border-[#D9385A]/45 bg-[#D9385A]/10 text-[#D9385A]'
                     : 'border-outline text-on-surface hover:border-on-surface hover:bg-surface-container-low'
                 }`}
               >
