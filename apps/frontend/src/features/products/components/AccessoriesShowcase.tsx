@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '@/stores/auth.store';
 import { useCartStore } from '@/stores/cart.store';
@@ -23,12 +24,7 @@ interface AccessoryClassification {
 }
 
 const SLUG_CLASSIFICATION: Record<string, AccessoryClassification> = {
-  // Head & Neck Worn (Displayed on Sculpted Matte-White Mannequin Bust)
-  'acetate-frames': {
-    group: 'eyewear',
-    eyebrow: 'Eyewear',
-    isMannequin: true,
-  },
+  'acetate-frames': { group: 'eyewear', eyebrow: 'Eyewear', isMannequin: true },
   'optical-and-scarf': {
     group: 'eyewear',
     eyebrow: 'Eyewear & Silk',
@@ -39,11 +35,12 @@ const SLUG_CLASSIFICATION: Record<string, AccessoryClassification> = {
     eyebrow: 'Eyewear',
     isMannequin: true,
   },
-  'sand-wool-cap': {
-    group: 'headwear',
-    eyebrow: 'Headwear',
+  'round-wire-optical-frames': {
+    group: 'eyewear',
+    eyebrow: 'Eyewear',
     isMannequin: true,
   },
+  'sand-wool-cap': { group: 'headwear', eyebrow: 'Headwear', isMannequin: true },
   'espresso-beanie': {
     group: 'headwear',
     eyebrow: 'Headwear',
@@ -69,7 +66,6 @@ const SLUG_CLASSIFICATION: Record<string, AccessoryClassification> = {
     eyebrow: 'Neckwear',
     isMannequin: true,
   },
-  // Non-Head Worn (Direct Minimal Studio Display)
   'atelier-steel-watch': {
     group: 'watches',
     eyebrow: 'Watches',
@@ -95,21 +91,9 @@ const SLUG_CLASSIFICATION: Record<string, AccessoryClassification> = {
     eyebrow: 'Watches',
     isMannequin: false,
   },
-  'espresso-calf-tote': {
-    group: 'bags',
-    eyebrow: 'Bags',
-    isMannequin: false,
-  },
-  'olive-leather-tote': {
-    group: 'bags',
-    eyebrow: 'Bags',
-    isMannequin: false,
-  },
-  'navy-crossbody-bag': {
-    group: 'bags',
-    eyebrow: 'Bags',
-    isMannequin: false,
-  },
+  'espresso-calf-tote': { group: 'bags', eyebrow: 'Bags', isMannequin: false },
+  'olive-leather-tote': { group: 'bags', eyebrow: 'Bags', isMannequin: false },
+  'navy-crossbody-bag': { group: 'bags', eyebrow: 'Bags', isMannequin: false },
   'sand-canvas-weekender': {
     group: 'bags',
     eyebrow: 'Bags',
@@ -134,11 +118,6 @@ const SLUG_CLASSIFICATION: Record<string, AccessoryClassification> = {
     group: 'bags',
     eyebrow: 'Bags',
     isMannequin: false,
-  },
-  'round-wire-optical-frames': {
-    group: 'eyewear',
-    eyebrow: 'Eyewear',
-    isMannequin: true,
   },
   'mini-black-flap-crossbody': {
     group: 'bags',
@@ -248,8 +227,6 @@ export function AccessoriesShowcase({
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
 
-  const stageTopRef = useRef<HTMLDivElement | null>(null);
-
   const sortedItems = useMemo(() => {
     const orderMap = new Map(PREFERRED_ORDER.map((slug, idx) => [slug, idx]));
     return [...products]
@@ -317,8 +294,12 @@ export function AccessoriesShowcase({
     [filteredItems.length],
   );
 
+  // Lock page scroll + handle Escape/Arrow navigation inside viewport-centered modal
   useEffect(() => {
     if (focusedIndex === null) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     function onKeyDown(event: KeyboardEvent) {
       if (
         event.target instanceof HTMLInputElement ||
@@ -336,7 +317,10 @@ export function AccessoriesShowcase({
       }
     }
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [focusedIndex, stepFocus]);
 
   const focusedImages = useMemo(() => {
@@ -407,6 +391,7 @@ export function AccessoriesShowcase({
   function handleAddFocusedToBag() {
     if (!focusedProduct || !activeVariant) return;
     if (!user) {
+      setFocusedIndex(null);
       pushToast('Sign in to add items to your bag.', 'info');
       navigate('/login');
       return;
@@ -429,11 +414,6 @@ export function AccessoriesShowcase({
     }
   }
 
-  function openFocusAt(index: number) {
-    setFocusedIndex(index);
-    stageTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-
   const tabs: Array<{ key: AccessoryGroup; label: string }> = [
     { key: 'all', label: `All Pieces (${counts.all})` },
     { key: 'eyewear', label: `Eyewear (${counts.eyewear})` },
@@ -453,9 +433,373 @@ export function AccessoriesShowcase({
     ? wishlistItems.some((item) => item.productId === focusedProduct.id)
     : false;
 
+  const focusModal =
+    focusedProduct && focusedMeta && focusedIndex !== null ? (
+      <div
+        role="presentation"
+        onClick={() => setFocusedIndex(null)}
+        className="motion-backdrop-in fixed inset-0 z-[100] flex items-center justify-center bg-black/48 p-3 backdrop-blur-[4px] sm:p-6"
+      >
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="accessory-focus-title"
+          onClick={(e) => e.stopPropagation()}
+          className="stage-focus-enter relative grid max-h-[90vh] w-full max-w-[940px] grid-cols-1 overflow-hidden rounded-[26px] border border-outline bg-surface-container-lowest shadow-[0_28px_80px_rgba(16,16,20,0.3)] lg:grid-cols-12"
+        >
+          {/* Left: Enlarged 3D Architectural Recessed Plaster Alcove */}
+          <div className="boutique-wall-stage relative flex flex-col justify-between p-5 sm:p-7 lg:col-span-7">
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <span className="rounded-full border border-[#D8D3CA] bg-white/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-on-surface">
+                  {focusedMeta.eyebrow}
+                  {focusedMeta.isMannequin ? ' · Mannequin' : ' · Studio'}
+                </span>
+                <span className="text-[11px] font-medium tabular-nums text-on-surface-variant">
+                  {String(focusedIndex + 1).padStart(2, '0')} /{' '}
+                  {String(filteredItems.length).padStart(2, '0')}
+                </span>
+              </div>
+
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => stepFocus(-1)}
+                  aria-label="Previous accessory"
+                  className="press-scale inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D8D3CA] bg-white/90 text-on-surface shadow-xs hover:border-on-surface"
+                >
+                  <span
+                    className="material-symbols-outlined text-[18px]"
+                    aria-hidden="true"
+                  >
+                    arrow_back
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => stepFocus(1)}
+                  aria-label="Next accessory"
+                  className="press-scale inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D8D3CA] bg-white/90 text-on-surface shadow-xs hover:border-on-surface"
+                >
+                  <span
+                    className="material-symbols-outlined text-[18px]"
+                    aria-hidden="true"
+                  >
+                    arrow_forward
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setFocusedIndex(null)}
+                  aria-label="Close accessory view"
+                  className="press-scale inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D8D3CA] bg-white/90 text-on-surface shadow-xs hover:border-on-surface lg:hidden"
+                >
+                  <span
+                    className="material-symbols-outlined text-[18px]"
+                    aria-hidden="true"
+                  >
+                    close
+                  </span>
+                </button>
+              </div>
+            </div>
+
+            {/* Hero 3D Carved Alcove Frame */}
+            <div className="my-auto flex flex-col items-center justify-center py-4">
+              <div className="alcove-hero-3d mannequin-slot relative flex h-[280px] w-full max-w-[360px] flex-col justify-between overflow-hidden rounded-[22px] border border-[#D2CCC0] sm:h-[340px]">
+                {/* Overhead Warm Downlight Strip */}
+                <div
+                  aria-hidden="true"
+                  className="mx-auto h-1 w-28 rounded-b-full bg-gradient-to-r from-transparent via-white to-transparent shadow-[0_6px_22px_5px_rgba(255,248,232,0.9)]"
+                />
+
+                <div className="relative z-10 flex flex-1 items-end justify-center px-6 pt-4 pb-1">
+                  {/* Grounded Contact Shadow on Stone Plinth */}
+                  <div
+                    aria-hidden="true"
+                    className="shoe-sole-shadow pointer-events-none absolute bottom-1 left-1/2 h-4 w-[58%] -translate-x-1/2 rounded-full"
+                  />
+                  {focusedImageUrl ? (
+                    <img
+                      key={`${focusedProduct.id}-${activeAngleIdx}`}
+                      src={focusedImageUrl}
+                      alt={focusedProduct.name}
+                      className="mannequin-bust relative z-10 max-h-[225px] w-auto max-w-[84%] object-contain object-bottom sm:max-h-[280px]"
+                    />
+                  ) : null}
+                </div>
+
+                {/* 3D Projecting Travertine Plinth */}
+                <div aria-hidden="true" className="w-full shrink-0">
+                  <div className="alcove-plinth-top" />
+                  <div className="alcove-plinth-front" />
+                </div>
+              </div>
+            </div>
+
+            <div className="flex min-h-8 items-center justify-center">
+              {focusedImages.length >= 2 ? (
+                <div
+                  role="tablist"
+                  aria-label="Accessory viewing angle"
+                  className="inline-flex items-center rounded-full border border-[#D8D3CA] bg-white/90 p-0.5 shadow-xs"
+                >
+                  {focusedImages.slice(0, 4).map((img, idx) => (
+                    <button
+                      key={img.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeAngleIdx === idx}
+                      onClick={() => setActiveAngleIdx(idx)}
+                      className={`min-h-7 rounded-full px-3.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors ${
+                        activeAngleIdx === idx
+                          ? 'bg-primary text-on-primary'
+                          : 'text-on-surface-variant hover:text-on-surface'
+                      }`}
+                    >
+                      {idx === 0 ? 'Front' : idx === 1 ? 'Detail' : `View ${idx + 1}`}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <span className="text-[11px] text-on-surface-variant">
+                  Hover piece for 3D depth · Use ← / → to browse
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* Right: Clean Single-Screen Specs & Purchase Card */}
+          <div className="flex max-h-[50vh] flex-col justify-between overflow-y-auto p-5 sm:p-6 lg:col-span-5 lg:max-h-[90vh]">
+            <div className="flex flex-col gap-3.5">
+              <div className="hidden items-center justify-between border-b border-outline/80 pb-3 lg:flex">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-on-surface-variant">
+                  VESTYLE {focusedMeta.eyebrow}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setFocusedIndex(null)}
+                  aria-label="Close accessory view"
+                  className="press-scale inline-flex h-8 w-8 items-center justify-center rounded-full text-on-surface hover:bg-surface-container-low"
+                >
+                  <span
+                    className="material-symbols-outlined text-[19px]"
+                    aria-hidden="true"
+                  >
+                    close
+                  </span>
+                </button>
+              </div>
+
+              <div>
+                <h2
+                  id="accessory-focus-title"
+                  className="font-headline text-[21px] font-semibold leading-[1.2] tracking-[-0.02em] text-on-surface sm:text-[24px]"
+                >
+                  {focusedProduct.name}
+                </h2>
+                <p className="mt-1 text-[17px] font-semibold tabular-nums text-on-surface">
+                  {formatIDR(focusedDisplayPrice)}
+                </p>
+                <p className="mt-2 line-clamp-3 text-[13px] leading-[1.55] text-on-surface-variant">
+                  {focusedProduct.description}
+                </p>
+              </div>
+
+              {/* Color Information (Read-Only when 1 color; selectable only when >= 2 real colors exist) */}
+              {focusedColors.length > 0 ? (
+                <div className="flex flex-col gap-2 border-t border-outline/80 pt-3">
+                  <div className="flex items-center justify-between text-[12px]">
+                    <span className="font-medium text-on-surface-variant">
+                      Color
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 font-medium text-on-surface">
+                      <span
+                        style={{
+                          backgroundColor: resolveColorHex(
+                            selectedColor ?? focusedColors[0],
+                          ),
+                        }}
+                        className="h-3 w-3 rounded-full border border-black/15"
+                        aria-hidden="true"
+                      />
+                      <span>{selectedColor ?? focusedColors[0]}</span>
+                    </span>
+                  </div>
+
+                  {focusedColors.length > 1 ? (
+                    <div
+                      className="flex flex-wrap items-center gap-2"
+                      role="radiogroup"
+                      aria-label="Color selection"
+                    >
+                      {focusedColors.map((color) => {
+                        const active = color === selectedColor;
+                        return (
+                          <button
+                            key={color}
+                            type="button"
+                            role="radio"
+                            aria-checked={active}
+                            onClick={() => {
+                              setSelectedColor(color);
+                              const match = focusedProduct.variants.find(
+                                (v) => v.color === color && v.size === selectedSize,
+                              );
+                              if (!match) {
+                                const first = focusedProduct.variants.find(
+                                  (v) => v.color === color,
+                                );
+                                setSelectedSize(first?.size ?? null);
+                              }
+                            }}
+                            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium transition-colors ${
+                              active
+                                ? 'border-on-surface bg-surface-container-low text-on-surface'
+                                : 'border-outline bg-white text-on-surface-variant hover:border-on-surface'
+                            }`}
+                          >
+                            <span
+                              style={{ backgroundColor: resolveColorHex(color) }}
+                              className="h-2.5 w-2.5 rounded-full border border-black/15"
+                              aria-hidden="true"
+                            />
+                            <span>{color}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
+
+              {/* Size Selector */}
+              {focusedSizes.length > 0 ? (
+                <div className="flex flex-col gap-2 border-t border-outline/80 pt-3">
+                  <div className="flex items-center justify-between text-[12px]">
+                    <span className="font-medium text-on-surface-variant">
+                      Size
+                    </span>
+                    <span className="font-medium tabular-nums text-on-surface">
+                      {focusedAvailableStock <= 0
+                        ? 'Sold Out'
+                        : focusedAvailableStock < 5
+                          ? `Low Stock (${focusedAvailableStock} left)`
+                          : `In Stock (${focusedAvailableStock} ready)`}
+                    </span>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {focusedSizes.map((size) => {
+                      const variantForSize = focusedProduct.variants.find(
+                        (v) =>
+                          (v.color ?? null) === (selectedColor ?? null) &&
+                          v.size === size,
+                      );
+                      const isSelected = size === selectedSize;
+                      const out = (variantForSize?.availableStock ?? 0) === 0;
+                      return (
+                        <button
+                          key={size}
+                          type="button"
+                          onClick={() => setSelectedSize(size)}
+                          className={`min-h-9 rounded-xl border px-3.5 py-1.5 text-[12px] font-medium transition-colors ${
+                            isSelected
+                              ? 'border-on-surface bg-primary text-on-primary'
+                              : 'border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface'
+                          } ${out ? 'bg-surface-container-low text-on-surface-variant line-through' : ''}`}
+                        >
+                          {size}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : null}
+            </div>
+
+            {/* Bottom Actions */}
+            <div className="mt-5 flex flex-col gap-2 border-t border-outline/80 pt-4">
+              <div className="flex items-stretch gap-2">
+                <button
+                  type="button"
+                  disabled={!activeVariant || focusedAvailableStock <= 0}
+                  onClick={handleAddFocusedToBag}
+                  className="press-scale inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-on-primary hover:bg-secondary disabled:opacity-40"
+                >
+                  <span
+                    className="material-symbols-outlined text-[17px]"
+                    aria-hidden="true"
+                  >
+                    shopping_bag
+                  </span>
+                  <span>
+                    {focusedAvailableStock <= 0 ? 'Sold Out' : 'Add to Bag'}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => handleWishlistToggle(focusedProduct)}
+                  aria-label={
+                    focusedIsSaved ? 'Remove from wishlist' : 'Save to wishlist'
+                  }
+                  aria-pressed={focusedIsSaved}
+                  className={`press-scale inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border ${
+                    focusedIsSaved
+                      ? 'border-accent bg-primary-container text-accent'
+                      : 'border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface'
+                  }`}
+                >
+                  <span
+                    className="material-symbols-outlined text-[19px]"
+                    aria-hidden="true"
+                    style={
+                      focusedIsSaved
+                        ? { fontVariationSettings: "'FILL' 1" }
+                        : undefined
+                    }
+                  >
+                    favorite
+                  </span>
+                </button>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const p = focusedProduct;
+                    setFocusedIndex(null);
+                    onQuickView(p);
+                  }}
+                  className="inline-flex min-h-9 flex-1 items-center justify-center rounded-full border border-outline bg-surface-container-lowest px-3.5 py-1.5 text-[11px] font-medium text-on-surface hover:border-on-surface"
+                >
+                  Quick View
+                </button>
+                <Link
+                  to={`/products/${focusedProduct.slug}`}
+                  onClick={() => setFocusedIndex(null)}
+                  className="inline-flex min-h-9 flex-1 items-center justify-center gap-1 rounded-full border border-outline bg-surface-container-lowest px-3.5 py-1.5 text-[11px] font-medium text-on-surface hover:border-on-surface"
+                >
+                  <span>Full Details</span>
+                  <span
+                    className="material-symbols-outlined text-[14px]"
+                    aria-hidden="true"
+                  >
+                    arrow_forward
+                  </span>
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    ) : null;
+
   return (
     <div className="flex flex-col gap-6">
-      {/* Accessory Type Filter Pills Above Dark Stage */}
+      {/* Accessory Type Filter Pills */}
       <div
         role="tablist"
         aria-label="Filter accessories by type"
@@ -483,7 +827,7 @@ export function AccessoriesShowcase({
       </div>
 
       {/* =====================================================================
-          DARK ARCHITECTURAL SPOTLIGHT ALCOVES STAGE (#0E0E11)
+          COHESIVE WARM LIMESTONE 3D RECESSED ARCHITECTURAL ALCOVES WALL
          ===================================================================== */}
       {filteredItems.length === 0 ? (
         <div className="rounded-2xl bg-surface p-12 text-center">
@@ -499,35 +843,26 @@ export function AccessoriesShowcase({
           </button>
         </div>
       ) : (
-        <div
-          ref={stageTopRef}
-          className="dark-stage-wall relative min-h-[620px] overflow-hidden rounded-[28px] border border-white/10 px-4 py-7 text-white shadow-[0_24px_64px_rgba(10,10,14,0.28)] sm:px-8 sm:py-9 lg:px-10 lg:py-10"
-        >
-          {/* Subtle Architectural Top Gallery Strip */}
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-4">
+        <div className="boutique-wall-stage relative overflow-hidden rounded-[28px] border border-[#E5E1D8] px-4 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
+          {/* Top Gallery Header */}
+          <div className="mb-8 flex flex-wrap items-center justify-between gap-2 border-b border-[#DED9CE] pb-4">
             <div className="flex items-center gap-2.5">
               <span
                 aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-[#FFF0D4] shadow-[0_0_10px_#FFF0D4]"
+                className="h-2 w-2 rounded-full bg-[#5C412E]"
               />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-white/80">
-                VESTYLE Atelier Alcoves · Overhead Spotlight
+              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-on-surface">
+                VESTYLE Atelier Alcoves · Recessed Gallery Display
               </span>
             </div>
-            <span className="text-[11px] tracking-[0.06em] text-white/50">
-              {filteredItems.length} {filteredItems.length === 1 ? 'piece' : 'pieces'} · Click any alcove to zoom in
+            <span className="text-[11px] tracking-[0.04em] text-on-surface-variant">
+              {filteredItems.length}{' '}
+              {filteredItems.length === 1 ? 'piece' : 'pieces'} · Click any alcove to inspect
             </span>
           </div>
 
-          {/* Recessed Dark Stone Alcove Gallery Grid */}
-          <div
-            aria-hidden={focusedProduct !== null}
-            className={`grid grid-cols-2 gap-4 transition-[filter,opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:grid-cols-3 sm:gap-5 lg:grid-cols-5 lg:gap-6 ${
-              focusedProduct !== null
-                ? 'pointer-events-none scale-[0.96] opacity-15 blur-[10px]'
-                : 'scale-100 opacity-100 blur-0'
-            }`}
-          >
+          {/* 3D Recessed Plaster Alcove Gallery Grid */}
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5 lg:gap-6">
             {filteredItems.map(({ product, meta }, index) => {
               const primaryImage =
                 product.images.find((i) => i.isPrimary) ?? product.images[0];
@@ -535,18 +870,18 @@ export function AccessoriesShowcase({
               const isSaved = wishlistItems.some(
                 (item) => item.productId === product.id,
               );
+              const primaryColor = product.variants[0]?.color ?? null;
 
               return (
                 <article
                   key={product.id}
                   className="mannequin-slot group flex flex-col"
                 >
-                  {/* Recessed Architectural Stone Niche with Overhead Pinpoint Spotlight */}
-                  <div className="alcove-niche relative flex aspect-[4/5] w-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 transition-colors duration-300 group-hover:border-white/25">
+                  {/* Carved 3D Architectural Shadowbox Niche with Stone Plinth */}
+                  <div className="alcove-niche-3d relative flex aspect-[4/5] w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#D4CFC4] transition-colors duration-300 group-hover:border-[#AEA79A]">
                     {/* Top-Left Subtle Wishlist Heart */}
                     <button
                       type="button"
-                      tabIndex={focusedProduct ? -1 : 0}
                       onClick={() => handleWishlistToggle(product)}
                       aria-label={
                         isSaved
@@ -554,10 +889,10 @@ export function AccessoriesShowcase({
                           : `Save ${product.name} to wishlist`
                       }
                       aria-pressed={isSaved}
-                      className={`absolute top-2.5 left-2.5 z-20 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/55 backdrop-blur-sm transition-opacity duration-150 hover:border-white/45 focus-visible:opacity-100 ${
+                      className={`absolute top-2.5 left-2.5 z-20 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#D8D3C9] bg-white/90 shadow-xs transition-opacity duration-150 hover:border-on-surface focus-visible:opacity-100 ${
                         isSaved
-                          ? 'text-[#FF8585] opacity-100'
-                          : 'text-white/80 opacity-0 group-hover:opacity-100'
+                          ? 'text-accent opacity-100'
+                          : 'text-on-surface opacity-0 group-hover:opacity-100'
                       }`}
                     >
                       <span
@@ -573,19 +908,23 @@ export function AccessoriesShowcase({
                       </span>
                     </button>
 
-                    {/* Top-Right Subtle Eyebrow Badge */}
-                    <span className="pointer-events-none absolute top-3 right-3 z-10 rounded-full border border-white/12 bg-black/45 px-2 py-0.5 text-[9px] font-medium uppercase tracking-[0.12em] text-white/65">
+                    {/* Top-Right Subtle Category Eyebrow */}
+                    <span className="pointer-events-none absolute top-3 right-3 z-10 rounded-full border border-[#D4CFC4] bg-white/80 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.11em] text-on-surface-variant">
                       {meta.eyebrow}
                     </span>
 
-                    {/* Clickable Spotlight Display Area */}
+                    {/* Clickable Spotlight Display Interior */}
                     <button
                       type="button"
-                      tabIndex={focusedProduct ? -1 : 0}
-                      onClick={() => openFocusAt(index)}
-                      aria-label={`Inspect ${product.name} in spotlight alcove`}
-                      className="relative z-10 flex flex-1 w-full items-end justify-center bg-transparent px-4 pt-9 pb-2 focus:outline-none"
+                      onClick={() => setFocusedIndex(index)}
+                      aria-label={`Inspect ${product.name} in alcove`}
+                      className="relative z-10 flex flex-1 w-full items-end justify-center bg-transparent px-4 pt-9 pb-1 focus:outline-none"
                     >
+                      {/* Grounded Contact Shadow on Plinth Surface */}
+                      <div
+                        aria-hidden="true"
+                        className="shoe-sole-shadow pointer-events-none absolute bottom-0.5 left-1/2 h-3.5 w-[60%] -translate-x-1/2 rounded-full"
+                      />
                       {imageUrl ? (
                         <img
                           src={imageUrl}
@@ -593,354 +932,60 @@ export function AccessoriesShowcase({
                           width={460}
                           height={460}
                           loading="lazy"
-                          className={`mannequin-bust alcove-item-shadow max-h-[88%] w-auto max-w-[92%] object-contain object-bottom ${
-                            meta.isMannequin ? 'scale-[1.03]' : 'scale-[0.93]'
+                          className={`mannequin-bust relative z-10 max-h-[88%] w-auto max-w-[90%] object-contain object-bottom ${
+                            meta.isMannequin ? 'scale-[1.02]' : 'scale-[0.92]'
                           }`}
                         />
                       ) : (
-                        <span className="font-headline text-[14px] font-semibold tracking-[0.16em] text-white/45">
+                        <span className="font-headline text-[14px] font-semibold tracking-[0.16em] text-on-surface-variant">
                           VESTYLE
                         </span>
                       )}
                     </button>
 
-                    {/* Recessed Dark Stone Pedestal Plinth */}
-                    <div
-                      aria-hidden="true"
-                      className="alcove-plinth h-4 w-full shrink-0 border-t border-white/10"
-                    />
+                    {/* 3D Projecting Travertine Pedestal Plinth */}
+                    <div aria-hidden="true" className="w-full shrink-0">
+                      <div className="alcove-plinth-top" />
+                      <div className="alcove-plinth-front" />
+                    </div>
                   </div>
 
-                  {/* Minimalist Caption Below Alcove */}
-                  <div className="mt-3 flex flex-col gap-0.5 px-1 text-center">
-                    <h3 className="truncate font-title text-[13px] font-medium text-white/95 sm:text-[14px]">
-                      <button
-                        type="button"
-                        tabIndex={focusedProduct ? -1 : 0}
-                        onClick={() => openFocusAt(index)}
-                        className="max-w-full truncate transition-colors duration-150 hover:text-[#FFE2B5]"
-                      >
-                        {product.name}
-                      </button>
-                    </h3>
-                    <p className="text-[12px] font-medium tabular-nums text-white/55">
-                      {formatIDR(product.price)}
-                    </p>
+                  {/* Clean Editorial Caption Underneath Alcove */}
+                  <div className="mt-3 flex items-start justify-between gap-2 px-1">
+                    <div className="min-w-0">
+                      <h3 className="truncate font-title text-[13px] font-semibold text-on-surface sm:text-[14px]">
+                        <button
+                          type="button"
+                          onClick={() => setFocusedIndex(index)}
+                          className="max-w-full truncate text-left transition-colors duration-150 hover:text-accent"
+                        >
+                          {product.name}
+                        </button>
+                      </h3>
+                      <p className="mt-0.5 text-[12px] font-medium tabular-nums text-on-surface-variant">
+                        {formatIDR(product.price)}
+                      </p>
+                    </div>
+
+                    {primaryColor ? (
+                      <span
+                        title={primaryColor}
+                        aria-label={`Color: ${primaryColor}`}
+                        style={{ backgroundColor: resolveColorHex(primaryColor) }}
+                        className="mt-1 h-2.5 w-2.5 shrink-0 rounded-full border border-black/20"
+                      />
+                    ) : null}
                   </div>
                 </article>
               );
             })}
           </div>
-
-          {/* =================================================================
-              ZOOM FOCUS MODE OVERLAY (Hero Backlit Alcove + Purchase Panel)
-             ================================================================= */}
-          {focusedProduct && focusedMeta && focusedIndex !== null ? (
-            <div
-              role="dialog"
-              aria-modal="false"
-              aria-label={`Spotlight alcove inspection: ${focusedProduct.name}`}
-              className="stage-focus-enter absolute inset-0 z-30 flex flex-col justify-between overflow-y-auto bg-[#0E0E11]/84 p-5 backdrop-blur-[5px] sm:p-8 lg:p-10"
-            >
-              {/* Focus Top Bar */}
-              <div className="flex items-center justify-between gap-3">
-                <div className="flex items-center gap-2.5">
-                  <span className="rounded-full border border-[#FFF0D4]/30 bg-[#FFF0D4]/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#FFF0D4]">
-                    {focusedMeta.eyebrow}
-                    {focusedMeta.isMannequin ? ' · Mannequin' : ' · Studio'}
-                  </span>
-                  <span className="text-[11px] font-medium tabular-nums text-white/55">
-                    {String(focusedIndex + 1).padStart(2, '0')} /{' '}
-                    {String(filteredItems.length).padStart(2, '0')}
-                  </span>
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => stepFocus(-1)}
-                    aria-label="Previous accessory"
-                    className="press-scale inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white hover:border-white/45 hover:bg-white/10"
-                  >
-                    <span
-                      className="material-symbols-outlined text-[18px]"
-                      aria-hidden="true"
-                    >
-                      arrow_back
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => stepFocus(1)}
-                    aria-label="Next accessory"
-                    className="press-scale inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white hover:border-white/45 hover:bg-white/10"
-                  >
-                    <span
-                      className="material-symbols-outlined text-[18px]"
-                      aria-hidden="true"
-                    >
-                      arrow_forward
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setFocusedIndex(null)}
-                    aria-label="Close accessory spotlight"
-                    className="press-scale inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-white hover:border-white/50 hover:bg-white/15"
-                  >
-                    <span>Close</span>
-                    <span
-                      className="material-symbols-outlined text-[16px]"
-                      aria-hidden="true"
-                    >
-                      close
-                    </span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Split Focus View: Left Hero Backlit Alcove + Right Variant/Bag Card */}
-              <div className="my-auto grid grid-cols-1 items-center gap-8 py-6 lg:grid-cols-12">
-                {/* Left: Enlarged Backlit Spotlight Alcove */}
-                <div className="flex flex-col items-center justify-center lg:col-span-7">
-                  <div className="alcove-hero-niche relative flex h-[320px] w-full max-w-[440px] flex-col justify-between overflow-hidden rounded-[24px] border border-white/15 sm:h-[380px]">
-                    {/* Overhead Pinpoint Fixture Strip */}
-                    <div
-                      aria-hidden="true"
-                      className="mx-auto h-1 w-32 rounded-b-full bg-gradient-to-r from-transparent via-[#FFF4DC] to-transparent shadow-[0_6px_28px_6px_rgba(255,236,204,0.42)]"
-                    />
-
-                    <div className="relative z-10 flex flex-1 items-end justify-center px-6 pt-5 pb-3">
-                      {focusedImageUrl ? (
-                        <img
-                          key={`${focusedProduct.id}-${activeAngleIdx}`}
-                          src={focusedImageUrl}
-                          alt={focusedProduct.name}
-                          className="alcove-item-shadow max-h-[260px] w-auto max-w-[88%] object-contain object-bottom sm:max-h-[310px]"
-                        />
-                      ) : null}
-                    </div>
-
-                    <div
-                      aria-hidden="true"
-                      className="alcove-plinth h-6 w-full shrink-0 border-t border-white/15"
-                    />
-                  </div>
-
-                  {/* Angle Toggle (Shown Only When Accessory Has >= 2 Photos) */}
-                  {focusedImages.length >= 2 ? (
-                    <div
-                      role="tablist"
-                      aria-label="Accessory viewing angle"
-                      className="mt-4 inline-flex items-center rounded-full border border-white/15 bg-black/50 p-0.5"
-                    >
-                      {focusedImages.slice(0, 4).map((img, idx) => (
-                        <button
-                          key={img.id}
-                          type="button"
-                          role="tab"
-                          aria-selected={activeAngleIdx === idx}
-                          onClick={() => setActiveAngleIdx(idx)}
-                          className={`min-h-8 rounded-full px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors ${
-                            activeAngleIdx === idx
-                              ? 'bg-white text-[#141416]'
-                              : 'text-white/65 hover:text-white'
-                          }`}
-                        >
-                          {idx === 0 ? 'Front' : idx === 1 ? 'Detail' : `View ${idx + 1}`}
-                        </button>
-                      ))}
-                    </div>
-                  ) : null}
-                </div>
-
-                {/* Right: Dark Translucent Specs & Purchase Panel */}
-                <div className="flex flex-col gap-4 rounded-2xl border border-white/12 bg-[#16161B]/92 p-5 shadow-2xl sm:p-6 lg:col-span-5">
-                  <div>
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#FFF0D4]">
-                      VESTYLE · {focusedMeta.eyebrow}
-                    </span>
-                    <h2 className="mt-1 font-headline text-[22px] font-semibold leading-[1.2] tracking-[-0.02em] text-white sm:text-[26px]">
-                      {focusedProduct.name}
-                    </h2>
-                    <p className="mt-1.5 text-[18px] font-semibold tabular-nums text-white/95">
-                      {formatIDR(focusedDisplayPrice)}
-                    </p>
-                    <p className="mt-2.5 line-clamp-3 text-[13px] leading-[1.6] text-white/65">
-                      {focusedProduct.description}
-                    </p>
-                  </div>
-
-                  {/* Color Selection */}
-                  {focusedColors.length > 0 ? (
-                    <div className="flex flex-col gap-2 border-t border-white/10 pt-3.5">
-                      <div className="flex items-center justify-between text-[11px]">
-                        <span className="uppercase tracking-[0.12em] text-white/55">
-                          Finish / Color
-                        </span>
-                        <span className="font-medium text-white">
-                          {selectedColor}
-                        </span>
-                      </div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        {focusedColors.map((color) => {
-                          const active = color === selectedColor;
-                          return (
-                            <button
-                              key={color}
-                              type="button"
-                              onClick={() => {
-                                setSelectedColor(color);
-                                const match = focusedProduct.variants.find(
-                                  (v) => v.color === color && v.size === selectedSize,
-                                );
-                                if (!match) {
-                                  const first = focusedProduct.variants.find(
-                                    (v) => v.color === color,
-                                  );
-                                  setSelectedSize(first?.size ?? null);
-                                }
-                              }}
-                              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium transition-colors ${
-                                active
-                                  ? 'border-white bg-white/15 text-white'
-                                  : 'border-white/15 bg-transparent text-white/70 hover:border-white/40'
-                              }`}
-                            >
-                              <span
-                                style={{ backgroundColor: resolveColorHex(color) }}
-                                className="h-2.5 w-2.5 rounded-full border border-white/30"
-                                aria-hidden="true"
-                              />
-                              <span>{color}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  ) : null}
-
-                  {/* Size Selector Chips */}
-                  {focusedSizes.length > 0 ? (
-                    <div className="flex flex-col gap-2 border-t border-white/10 pt-3.5">
-                      <div className="flex items-center justify-between text-[11px]">
-                        <span className="uppercase tracking-[0.12em] text-white/55">
-                          Size
-                        </span>
-                        <span className="font-medium tabular-nums text-white/80">
-                          {focusedAvailableStock <= 0
-                            ? 'Sold Out'
-                            : focusedAvailableStock < 5
-                              ? `Low Stock (${focusedAvailableStock} left)`
-                              : `In Stock (${focusedAvailableStock} ready)`}
-                        </span>
-                      </div>
-
-                      <div className="flex flex-wrap gap-2">
-                        {focusedSizes.map((size) => {
-                          const variantForSize = focusedProduct.variants.find(
-                            (v) =>
-                              (v.color ?? null) === (selectedColor ?? null) &&
-                              v.size === size,
-                          );
-                          const isSelected = size === selectedSize;
-                          const out = (variantForSize?.availableStock ?? 0) === 0;
-                          return (
-                            <button
-                              key={size}
-                              type="button"
-                              onClick={() => setSelectedSize(size)}
-                              className={`min-h-9 rounded-lg border px-3.5 py-1.5 text-[12px] font-medium transition-colors ${
-                                isSelected
-                                  ? 'border-white bg-white text-[#141416]'
-                                  : 'border-white/15 bg-white/5 text-white/85 hover:border-white/45'
-                              } ${out ? 'opacity-45 line-through' : ''}`}
-                            >
-                              {size}
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  ) : null}
-
-                  {/* Actions */}
-                  <div className="mt-1 flex flex-col gap-2.5 border-t border-white/10 pt-4">
-                    <div className="flex items-stretch gap-2">
-                      <button
-                        type="button"
-                        disabled={!activeVariant || focusedAvailableStock <= 0}
-                        onClick={handleAddFocusedToBag}
-                        className="press-scale inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-white px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-[#141416] hover:bg-[#EAECEF] disabled:opacity-40"
-                      >
-                        <span
-                          className="material-symbols-outlined text-[17px]"
-                          aria-hidden="true"
-                        >
-                          shopping_bag
-                        </span>
-                        <span>
-                          {focusedAvailableStock <= 0 ? 'Sold Out' : 'Add to Bag'}
-                        </span>
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={() => handleWishlistToggle(focusedProduct)}
-                        aria-label={
-                          focusedIsSaved
-                            ? 'Remove from wishlist'
-                            : 'Save to wishlist'
-                        }
-                        aria-pressed={focusedIsSaved}
-                        className={`press-scale inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border ${
-                          focusedIsSaved
-                            ? 'border-[#FF8585]/60 bg-[#FF8585]/15 text-[#FF8585]'
-                            : 'border-white/20 bg-white/5 text-white hover:border-white/50'
-                        }`}
-                      >
-                        <span
-                          className="material-symbols-outlined text-[19px]"
-                          aria-hidden="true"
-                          style={
-                            focusedIsSaved
-                              ? { fontVariationSettings: "'FILL' 1" }
-                              : undefined
-                          }
-                        >
-                          favorite
-                        </span>
-                      </button>
-                    </div>
-
-                    <div className="flex items-center justify-between gap-2">
-                      <button
-                        type="button"
-                        onClick={() => onQuickView(focusedProduct)}
-                        className="inline-flex min-h-9 flex-1 items-center justify-center rounded-full border border-white/15 bg-transparent px-4 py-1.5 text-[11px] font-medium text-white/80 transition-colors hover:border-white/45 hover:text-white"
-                      >
-                        Quick View Modal
-                      </button>
-                      <Link
-                        to={`/products/${focusedProduct.slug}`}
-                        className="inline-flex min-h-9 flex-1 items-center justify-center gap-1 rounded-full border border-white/15 bg-transparent px-4 py-1.5 text-[11px] font-medium text-white/80 transition-colors hover:border-white/45 hover:text-white"
-                      >
-                        <span>Full Product Page</span>
-                        <span
-                          className="material-symbols-outlined text-[14px]"
-                          aria-hidden="true"
-                        >
-                          arrow_forward
-                        </span>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ) : null}
         </div>
       )}
+
+      {focusModal && typeof document !== 'undefined'
+        ? createPortal(focusModal, document.body)
+        : focusModal}
     </div>
   );
 }

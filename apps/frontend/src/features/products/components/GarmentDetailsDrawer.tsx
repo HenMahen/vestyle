@@ -122,10 +122,10 @@ export function GarmentDetailsDrawer({
         onClick={(e) => e.stopPropagation()}
         className="motion-modal-pop relative grid max-h-[88vh] w-full max-w-[820px] grid-cols-1 overflow-hidden rounded-[24px] border border-outline/80 bg-surface-container-lowest shadow-[0_24px_70px_rgba(0,0,0,0.28)] md:grid-cols-12"
       >
-        {/* Left: Square/Editorial Product Photo (Supports Dark Spotlight for Transparent Shoes/Accessories + Multi-Angle Toggle) */}
+        {/* Left: Square/Editorial Product Photo (Cohesive Warm Limestone Gallery Stage for Transparent Shoes/Accessories) */}
         <div
           className={`relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden sm:aspect-[16/10] md:col-span-6 md:aspect-auto md:h-full md:min-h-[470px] md:max-h-[560px] ${
-            isTransparentStudioItem ? 'dark-stage-wall p-8' : 'bg-surface-container-low'
+            isTransparentStudioItem ? 'boutique-wall-stage p-8' : 'bg-surface-container-low'
           }`}
         >
           {imageUrl ? (
@@ -136,7 +136,7 @@ export function GarmentDetailsDrawer({
               height={680}
               className={
                 isTransparentStudioItem
-                  ? 'shoe-stage-shadow max-h-[86%] w-auto max-w-[88%] object-contain'
+                  ? 'shoe-item-3d max-h-[84%] w-auto max-w-[88%] object-contain'
                   : 'h-full w-full object-cover'
               }
             />
@@ -152,7 +152,7 @@ export function GarmentDetailsDrawer({
             <div
               role="tablist"
               aria-label="Product photo angle"
-              className="absolute bottom-3.5 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/15 bg-black/65 p-1 backdrop-blur-md"
+              className="absolute bottom-3.5 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-1 rounded-full border border-outline bg-white/92 p-1 shadow-sm backdrop-blur-md"
             >
               {orderedImages.slice(0, 4).map((img, idx) => (
                 <button
@@ -163,8 +163,8 @@ export function GarmentDetailsDrawer({
                   onClick={() => setActiveImageIdx(idx)}
                   className={`min-h-7 rounded-full px-3 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors ${
                     activeImageIdx === idx
-                      ? 'bg-white text-[#141416]'
-                      : 'text-white/75 hover:text-white'
+                      ? 'bg-primary text-on-primary'
+                      : 'text-on-surface-variant hover:text-on-surface'
                   }`}
                 >
                   {idx === 0 ? 'Front' : idx === 1 ? 'View 2' : `View ${idx + 1}`}
@@ -234,47 +234,59 @@ export function GarmentDetailsDrawer({
                     <span className="text-[12px] font-medium text-on-surface-variant">
                       Color
                     </span>
-                    <span className="text-[12px] font-medium text-on-surface">
-                      {selectedColor}
+                    <span className="inline-flex items-center gap-1.5 text-[12px] font-medium text-on-surface">
+                      <span
+                        style={{
+                          backgroundColor: resolveColorHex(
+                            selectedColor ?? colors[0],
+                          ),
+                        }}
+                        className="h-3 w-3 rounded-full border border-black/15"
+                        aria-hidden="true"
+                      />
+                      <span>{selectedColor ?? colors[0]}</span>
                     </span>
                   </div>
-                  <div
-                    className="flex flex-wrap items-center gap-2.5"
-                    role="radiogroup"
-                    aria-label="Color selection"
-                  >
-                    {colors.map((color) => {
-                      const isSelected = color === selectedColor;
-                      return (
-                        <button
-                          key={color}
-                          type="button"
-                          role="radio"
-                          aria-checked={isSelected}
-                          aria-label={color}
-                          title={color}
-                          onClick={() => {
-                            setSelectedColor(color);
-                            const matchingSize = product.variants.find(
-                              (v) => v.color === color && v.size === selectedSize,
-                            );
-                            if (!matchingSize) {
-                              const firstForColor = product.variants.find(
-                                (v) => v.color === color,
+                  {colors.length > 1 ? (
+                    <div
+                      className="flex flex-wrap items-center gap-2.5"
+                      role="radiogroup"
+                      aria-label="Color selection"
+                    >
+                      {colors.map((color) => {
+                        const isSelected = color === selectedColor;
+                        return (
+                          <button
+                            key={color}
+                            type="button"
+                            role="radio"
+                            aria-checked={isSelected}
+                            aria-label={color}
+                            title={color}
+                            onClick={() => {
+                              setSelectedColor(color);
+                              const matchingSize = product.variants.find(
+                                (v) =>
+                                  v.color === color && v.size === selectedSize,
                               );
-                              setSelectedSize(firstForColor?.size ?? null);
-                            }
-                          }}
-                          style={{ backgroundColor: resolveColorHex(color) }}
-                          className={`h-7 w-7 rounded-full border border-black/15 transition-transform duration-150 ${
-                            isSelected
-                              ? 'ring-2 ring-on-surface ring-offset-2'
-                              : 'hover:ring-1 hover:ring-on-surface-variant hover:ring-offset-2'
-                          }`}
-                        />
-                      );
-                    })}
-                  </div>
+                              if (!matchingSize) {
+                                const firstForColor = product.variants.find(
+                                  (v) => v.color === color,
+                                );
+                                setSelectedSize(firstForColor?.size ?? null);
+                              }
+                            }}
+                            style={{ backgroundColor: resolveColorHex(color) }}
+                            className={`h-7 w-7 rounded-full border border-black/15 transition-transform duration-150 ${
+                              isSelected
+                                ? 'ring-2 ring-on-surface ring-offset-2'
+                                : 'hover:ring-1 hover:ring-on-surface-variant hover:ring-offset-2'
+                            }`}
+                          />
+                        );
+                      })}
+                    </div>
+                  ) : null}
                 </div>
               ) : null}
 

@@ -90,7 +90,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       { sku: 'VST-BLZ-NVY-S', size: 'S', color: 'Navy', stockOnHand: 8 },
       { sku: 'VST-BLZ-NVY-M', size: 'M', color: 'Navy', stockOnHand: 14 },
       { sku: 'VST-BLZ-NVY-L', size: 'L', color: 'Navy', stockOnHand: 10 },
-      { sku: 'VST-BLZ-CHR-M', size: 'M', color: 'Charcoal', stockOnHand: 6 },
     ],
   },
   {
@@ -112,7 +111,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       { sku: 'VST-SLK-IVR-S', size: 'S', color: 'Ivory', stockOnHand: 12 },
       { sku: 'VST-SLK-IVR-M', size: 'M', color: 'Ivory', stockOnHand: 16 },
       { sku: 'VST-SLK-IVR-L', size: 'L', color: 'Ivory', stockOnHand: 9 },
-      { sku: 'VST-SLK-SND-M', size: 'M', color: 'Sand', stockOnHand: 5 },
     ],
   },
   {
@@ -134,7 +132,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       { sku: 'VST-CRD-ESP-S', size: 'S', color: 'Espresso', stockOnHand: 9 },
       { sku: 'VST-CRD-ESP-M', size: 'M', color: 'Espresso', stockOnHand: 13 },
       { sku: 'VST-CRD-ESP-L', size: 'L', color: 'Espresso', stockOnHand: 7 },
-      { sku: 'VST-CRD-IVR-M', size: 'M', color: 'Ivory', stockOnHand: 4 },
     ],
   },
   {
@@ -156,7 +153,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       { sku: 'VST-WTR-BLK-S', size: 'S', color: 'Black', stockOnHand: 10 },
       { sku: 'VST-WTR-BLK-M', size: 'M', color: 'Black', stockOnHand: 15 },
       { sku: 'VST-WTR-BLK-L', size: 'L', color: 'Black', stockOnHand: 11 },
-      { sku: 'VST-WTR-CHR-M', size: 'M', color: 'Charcoal', stockOnHand: 6 },
     ],
   },
   {
@@ -178,7 +174,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       { sku: 'VST-LOF-ESP-41', size: 'EU 41', color: 'Espresso', stockOnHand: 8 },
       { sku: 'VST-LOF-ESP-42', size: 'EU 42', color: 'Espresso', stockOnHand: 10 },
       { sku: 'VST-LOF-ESP-43', size: 'EU 43', color: 'Espresso', stockOnHand: 6 },
-      { sku: 'VST-LOF-BLK-42', size: 'EU 42', color: 'Black', stockOnHand: 7 },
     ],
   },
   {
@@ -224,7 +219,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     ],
     variants: [
       { sku: 'VST-TOT-ESP-OS', size: 'One Size', color: 'Espresso', stockOnHand: 12 },
-      { sku: 'VST-TOT-BLK-OS', size: 'One Size', color: 'Black', stockOnHand: 6 },
     ],
   },
   {
@@ -244,7 +238,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     ],
     variants: [
       { sku: 'VST-SCF-NVY-OS', size: 'One Size', color: 'Navy', stockOnHand: 18 },
-      { sku: 'VST-SCF-IVR-OS', size: 'One Size', color: 'Ivory', stockOnHand: 10 },
     ],
   },
   // --- Hero Light Model Extracted Items ---
@@ -267,7 +260,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       { sku: 'VST-HTD-BLK-XS', size: 'XS', color: 'Black', stockOnHand: 7 },
       { sku: 'VST-HTD-BLK-S', size: 'S', color: 'Black', stockOnHand: 12 },
       { sku: 'VST-HTD-BLK-M', size: 'M', color: 'Black', stockOnHand: 10 },
-      { sku: 'VST-HTD-CHR-S', size: 'S', color: 'Charcoal', stockOnHand: 5 },
     ],
   },
   {
@@ -312,7 +304,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       { sku: 'VST-BWC-BLK-S', size: 'S', color: 'Black', stockOnHand: 9 },
       { sku: 'VST-BWC-BLK-M', size: 'M', color: 'Black', stockOnHand: 12 },
       { sku: 'VST-BWC-BLK-L', size: 'L', color: 'Black', stockOnHand: 6 },
-      { sku: 'VST-BWC-CHR-M', size: 'M', color: 'Charcoal', stockOnHand: 5 },
     ],
   },
   {
@@ -334,7 +325,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       { sku: 'VST-IRT-IVR-S', size: 'S', color: 'Ivory', stockOnHand: 14 },
       { sku: 'VST-IRT-IVR-M', size: 'M', color: 'Ivory', stockOnHand: 18 },
       { sku: 'VST-IRT-IVR-L', size: 'L', color: 'Ivory', stockOnHand: 10 },
-      { sku: 'VST-IRT-BLK-M', size: 'M', color: 'Black', stockOnHand: 8 },
     ],
   },
   {
@@ -356,7 +346,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       { sku: 'VST-BMS-BLK-XS', size: 'XS', color: 'Black', stockOnHand: 8 },
       { sku: 'VST-BMS-BLK-S', size: 'S', color: 'Black', stockOnHand: 14 },
       { sku: 'VST-BMS-BLK-M', size: 'M', color: 'Black', stockOnHand: 11 },
-      { sku: 'VST-BMS-CHR-S', size: 'S', color: 'Charcoal', stockOnHand: 6 },
     ],
   },
   {
@@ -376,7 +365,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     ],
     variants: [
       { sku: 'VST-QCB-BLK-OS', size: 'One Size', color: 'Black', stockOnHand: 11 },
-      { sku: 'VST-QCB-IVR-OS', size: 'One Size', color: 'Ivory', stockOnHand: 5 },
     ],
   },
   {
@@ -420,7 +408,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       { sku: 'VST-ATW-BLK-S', size: 'S', color: 'Black', stockOnHand: 13 },
       { sku: 'VST-ATW-BLK-M', size: 'M', color: 'Black', stockOnHand: 15 },
       { sku: 'VST-ATW-BLK-L', size: 'L', color: 'Black', stockOnHand: 8 },
-      { sku: 'VST-ATW-IVR-S', size: 'S', color: 'Ivory', stockOnHand: 6 },
     ],
   },
   {
@@ -442,7 +429,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       { sku: 'VST-CEW-CRM-XS', size: 'XS', color: 'Cream', stockOnHand: 7 },
       { sku: 'VST-CEW-CRM-S', size: 'S', color: 'Cream', stockOnHand: 12 },
       { sku: 'VST-CEW-CRM-M', size: 'M', color: 'Cream', stockOnHand: 10 },
-      { sku: 'VST-CEW-BEG-S', size: 'S', color: 'Beige', stockOnHand: 6 },
     ],
   },
   {
@@ -462,7 +448,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     ],
     variants: [
       { sku: 'VST-MLT-ESP-OS', size: 'One Size', color: 'Espresso', stockOnHand: 9 },
-      { sku: 'VST-MLT-BRN-OS', size: 'One Size', color: 'Brown', stockOnHand: 7 },
     ],
   },
   {
@@ -506,7 +491,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       { sku: 'VST-WCB-CHR-S', size: 'S', color: 'Charcoal', stockOnHand: 9 },
       { sku: 'VST-WCB-CHR-M', size: 'M', color: 'Charcoal', stockOnHand: 14 },
       { sku: 'VST-WCB-CHR-L', size: 'L', color: 'Charcoal', stockOnHand: 11 },
-      { sku: 'VST-WCB-BLK-M', size: 'M', color: 'Black', stockOnHand: 7 },
     ],
   },
   {
@@ -528,7 +512,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       { sku: 'VST-RBT-BLK-S', size: 'S', color: 'Black', stockOnHand: 11 },
       { sku: 'VST-RBT-BLK-M', size: 'M', color: 'Black', stockOnHand: 16 },
       { sku: 'VST-RBT-BLK-L', size: 'L', color: 'Black', stockOnHand: 12 },
-      { sku: 'VST-RBT-CHR-M', size: 'M', color: 'Charcoal', stockOnHand: 8 },
     ],
   },
   {
@@ -548,7 +531,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     ],
     variants: [
       { sku: 'VST-MBS-BLK-OS', size: 'One Size', color: 'Black', stockOnHand: 15 },
-      { sku: 'VST-MBS-CHR-OS', size: 'One Size', color: 'Charcoal', stockOnHand: 8 },
     ],
   },
   {
@@ -591,7 +573,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     variants: [
       { sku: 'VST-OCK-CRM-S', size: 'S', color: 'Cream', stockOnHand: 13 },
       { sku: 'VST-OCK-CRM-M', size: 'M', color: 'Cream', stockOnHand: 14 },
-      { sku: 'VST-OCK-IVR-S', size: 'S', color: 'Ivory', stockOnHand: 8 },
     ],
   },
   {
@@ -632,7 +613,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     ],
     variants: [
       { sku: 'VST-CMB-CRM-OS', size: 'One Size', color: 'Cream', stockOnHand: 12 },
-      { sku: 'VST-CMB-IVR-OS', size: 'One Size', color: 'Ivory', stockOnHand: 7 },
     ],
   },
   {
@@ -676,7 +656,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       { sku: 'VST-NHZ-NVY-S', size: 'S', color: 'Navy', stockOnHand: 11 },
       { sku: 'VST-NHZ-NVY-M', size: 'M', color: 'Navy', stockOnHand: 16 },
       { sku: 'VST-NHZ-NVY-L', size: 'L', color: 'Navy', stockOnHand: 12 },
-      { sku: 'VST-NHZ-BLK-M', size: 'M', color: 'Black', stockOnHand: 7 },
     ],
   },
   {
@@ -717,7 +696,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     ],
     variants: [
       { sku: 'VST-SCW-SLV-OS', size: 'One Size', color: 'Silver', stockOnHand: 9 },
-      { sku: 'VST-SCW-BLK-OS', size: 'One Size', color: 'Black', stockOnHand: 5 },
     ],
   },
   {
@@ -761,7 +739,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       { sku: 'VST-BTT-BLK-XS', size: 'XS', color: 'Black', stockOnHand: 8 },
       { sku: 'VST-BTT-BLK-S', size: 'S', color: 'Black', stockOnHand: 13 },
       { sku: 'VST-BTT-BLK-M', size: 'M', color: 'Black', stockOnHand: 11 },
-      { sku: 'VST-BTT-CHR-S', size: 'S', color: 'Charcoal', stockOnHand: 6 },
     ],
   },
   {
@@ -783,7 +760,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       { sku: 'VST-BLT-BEG-S', size: 'S', color: 'Beige', stockOnHand: 10 },
       { sku: 'VST-BLT-BEG-M', size: 'M', color: 'Beige', stockOnHand: 15 },
       { sku: 'VST-BLT-BEG-L', size: 'L', color: 'Beige', stockOnHand: 9 },
-      { sku: 'VST-BLT-SND-M', size: 'M', color: 'Sand', stockOnHand: 6 },
     ],
   },
   {
@@ -805,7 +781,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       { sku: 'VST-IMS-IVR-XS', size: 'XS', color: 'Ivory', stockOnHand: 8 },
       { sku: 'VST-IMS-IVR-S', size: 'S', color: 'Ivory', stockOnHand: 14 },
       { sku: 'VST-IMS-IVR-M', size: 'M', color: 'Ivory', stockOnHand: 11 },
-      { sku: 'VST-IMS-CRM-S', size: 'S', color: 'Cream', stockOnHand: 5 },
     ],
   },
   {
@@ -827,7 +802,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       { sku: 'VST-NSD-NVY-S', size: 'S', color: 'Navy', stockOnHand: 10 },
       { sku: 'VST-NSD-NVY-M', size: 'M', color: 'Navy', stockOnHand: 16 },
       { sku: 'VST-NSD-NVY-L', size: 'L', color: 'Navy', stockOnHand: 12 },
-      { sku: 'VST-NSD-IND-M', size: 'M', color: 'Indigo', stockOnHand: 7 },
     ],
   },
   {
@@ -849,7 +823,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       { sku: 'VST-GWF-GRY-XS', size: 'XS', color: 'Grey', stockOnHand: 7 },
       { sku: 'VST-GWF-GRY-S', size: 'S', color: 'Grey', stockOnHand: 12 },
       { sku: 'VST-GWF-GRY-M', size: 'M', color: 'Grey', stockOnHand: 10 },
-      { sku: 'VST-GWF-CHR-S', size: 'S', color: 'Charcoal', stockOnHand: 5 },
     ],
   },
   {
@@ -871,7 +844,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       { sku: 'VST-ECC-ESP-S', size: 'S', color: 'Espresso', stockOnHand: 11 },
       { sku: 'VST-ECC-ESP-M', size: 'M', color: 'Espresso', stockOnHand: 15 },
       { sku: 'VST-ECC-ESP-L', size: 'L', color: 'Espresso', stockOnHand: 10 },
-      { sku: 'VST-ECC-BRN-M', size: 'M', color: 'Brown', stockOnHand: 6 },
     ],
   },
   // --- Curated Accessories Display Cabinet Additions (Mannequin Head/Neck + Direct Studio Display) ---
@@ -892,7 +864,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     ],
     variants: [
       { sku: 'VST-ACF-BLK-OS', size: 'One Size', color: 'Black', stockOnHand: 14 },
-      { sku: 'VST-ACF-TRT-OS', size: 'One Size', color: 'Tortoise', stockOnHand: 8 },
     ],
   },
   {
@@ -912,7 +883,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     ],
     variants: [
       { sku: 'VST-SWC-SND-OS', size: 'One Size', color: 'Sand', stockOnHand: 16 },
-      { sku: 'VST-SWC-BEG-OS', size: 'One Size', color: 'Beige', stockOnHand: 10 },
     ],
   },
   {
@@ -932,7 +902,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     ],
     variants: [
       { sku: 'VST-EBN-ESP-OS', size: 'One Size', color: 'Espresso', stockOnHand: 18 },
-      { sku: 'VST-EBN-BLK-OS', size: 'One Size', color: 'Black', stockOnHand: 12 },
     ],
   },
   {
@@ -952,7 +921,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     ],
     variants: [
       { sku: 'VST-OAS-NVY-OS', size: 'One Size', color: 'Navy', stockOnHand: 11 },
-      { sku: 'VST-OAS-TRT-OS', size: 'One Size', color: 'Tortoise', stockOnHand: 7 },
     ],
   },
   {
@@ -972,7 +940,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     ],
     variants: [
       { sku: 'VST-TAV-TRT-OS', size: 'One Size', color: 'Tortoise', stockOnHand: 13 },
-      { sku: 'VST-TAV-BLK-OS', size: 'One Size', color: 'Black', stockOnHand: 9 },
     ],
   },
   {
@@ -992,7 +959,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     ],
     variants: [
       { sku: 'VST-NTH-NVY-OS', size: 'One Size', color: 'Navy', stockOnHand: 15 },
-      { sku: 'VST-NTH-BLK-OS', size: 'One Size', color: 'Black', stockOnHand: 9 },
     ],
   },
   {
@@ -1012,7 +978,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     ],
     variants: [
       { sku: 'VST-BWB-BLK-OS', size: 'One Size', color: 'Black', stockOnHand: 14 },
-      { sku: 'VST-BWB-CHR-OS', size: 'One Size', color: 'Charcoal', stockOnHand: 8 },
     ],
   },
   {
@@ -1032,7 +997,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     ],
     variants: [
       { sku: 'VST-ISC-IVR-OS', size: 'One Size', color: 'Ivory', stockOnHand: 16 },
-      { sku: 'VST-ISC-CRM-OS', size: 'One Size', color: 'Cream', stockOnHand: 10 },
     ],
   },
   {
@@ -1128,7 +1092,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     ],
     variants: [
       { sku: 'VST-OLT-OLV-OS', size: 'One Size', color: 'Olive', stockOnHand: 11 },
-      { sku: 'VST-OLT-BLK-OS', size: 'One Size', color: 'Black', stockOnHand: 6 },
     ],
   },
   {
@@ -1148,7 +1111,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     ],
     variants: [
       { sku: 'VST-NCB-NVY-OS', size: 'One Size', color: 'Navy', stockOnHand: 12 },
-      { sku: 'VST-NCB-BLK-OS', size: 'One Size', color: 'Black', stockOnHand: 8 },
     ],
   },
   {
@@ -1168,7 +1130,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     ],
     variants: [
       { sku: 'VST-SCW-SND-OS', size: 'One Size', color: 'Sand', stockOnHand: 8 },
-      { sku: 'VST-SCW-ESP-OS', size: 'One Size', color: 'Espresso', stockOnHand: 5 },
     ],
   },
   // --- Extracted Pieces from the 4 Primary Try-the-Look & Popular Outfits Models ---
@@ -1357,7 +1318,6 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     ],
     variants: [
       { sku: 'VST-RWO-GNM-OS', size: 'One Size', color: 'Gunmetal', stockOnHand: 14 },
-      { sku: 'VST-RWO-SLV-OS', size: 'One Size', color: 'Silver', stockOnHand: 9 },
     ],
   },
   {
@@ -1662,6 +1622,24 @@ async function main() {
           },
         });
       }
+    }
+
+    // Remove unreferenced phantom secondary-color variants so each single-color product stays 1-color in DB
+    const desiredSkus = new Set(item.variants.map((v) => v.sku));
+    const existingVariants = await prisma.productVariant.findMany({
+      where: { productId },
+      select: { id: true, sku: true, _count: { select: { orderItems: true } } },
+    });
+    const staleVariantIds = existingVariants
+      .filter((v) => !desiredSkus.has(v.sku) && v._count.orderItems === 0)
+      .map((v) => v.id);
+    if (staleVariantIds.length > 0) {
+      await prisma.inventoryMovement.deleteMany({
+        where: { variantId: { in: staleVariantIds } },
+      });
+      await prisma.productVariant.deleteMany({
+        where: { id: { in: staleVariantIds } },
+      });
     }
 
     syncedProductCount += 1;

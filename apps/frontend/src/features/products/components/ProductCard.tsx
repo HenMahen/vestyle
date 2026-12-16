@@ -53,12 +53,24 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
     );
   }
 
+  const isTransparentStudioItem =
+    product.subcategory.slug === 'shoes' ||
+    product.subcategory.slug === 'accessories';
+
   return (
     <article className="group flex h-full flex-col gap-3.5 transition-transform duration-200 hover:-translate-y-1">
-      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-surface-container-low transition-shadow duration-200 group-hover:shadow-[0_14px_34px_rgba(20,20,22,0.07)]">
+      <div
+        className={`relative aspect-[3/4] w-full overflow-hidden rounded-2xl transition-shadow duration-200 group-hover:shadow-[0_14px_34px_rgba(20,20,22,0.07)] ${
+          isTransparentStudioItem
+            ? 'boutique-wall-stage border border-[#E7E3DC]'
+            : 'bg-surface-container-low'
+        }`}
+      >
         <Link
           to={`/products/${product.slug}`}
-          className="block h-full w-full"
+          className={`flex h-full w-full items-center justify-center ${
+            isTransparentStudioItem ? 'p-6' : ''
+          }`}
         >
           {imageUrl ? (
             <img
@@ -67,7 +79,11 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
               width={600}
               height={800}
               loading="lazy"
-              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              className={
+                isTransparentStudioItem
+                  ? 'shoe-item-3d max-h-[82%] w-auto max-w-[88%] object-contain transition-transform duration-300 group-hover:scale-[1.05]'
+                  : 'h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]'
+              }
             />
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center px-6 text-center">
@@ -148,7 +164,19 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
             {product.subcategory.name} · {product.category.name}
           </span>
 
-          {uniqueColors.length > 0 ? (
+          {uniqueColors.length === 1 ? (
+            <span
+              className="inline-flex items-center gap-1.5 text-[11px] font-medium text-on-surface-variant"
+              aria-label={`Color: ${uniqueColors[0]}`}
+            >
+              <span
+                style={{ backgroundColor: resolveColorHex(uniqueColors[0]) }}
+                className="h-2.5 w-2.5 rounded-full border border-black/15"
+                aria-hidden="true"
+              />
+              <span>{uniqueColors[0]}</span>
+            </span>
+          ) : uniqueColors.length > 1 ? (
             <div
               className="flex items-center gap-1.5"
               aria-label={`Available colors: ${uniqueColors.join(', ')}`}

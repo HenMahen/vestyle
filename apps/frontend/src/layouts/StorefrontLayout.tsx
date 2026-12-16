@@ -114,7 +114,7 @@ export function StorefrontLayout({
       }`}
     >
       <header
-        className={`sticky top-0 z-30 w-full bg-surface-container-lowest/95 backdrop-blur-md ${
+        className={`sticky top-0 z-50 w-full bg-surface-container-lowest/95 backdrop-blur-md ${
           isHome ? '' : 'border-b border-outline/80'
         }`}
       >

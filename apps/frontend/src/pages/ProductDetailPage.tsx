@@ -248,11 +248,23 @@ export function ProductDetailPage() {
             ) : null}
 
             <div
-              className={`order-1 overflow-hidden rounded-2xl bg-surface-container-low sm:order-2 ${
+              className={`order-1 overflow-hidden rounded-2xl sm:order-2 ${
+                product.subcategory.slug === 'shoes' ||
+                product.subcategory.slug === 'accessories'
+                  ? 'boutique-wall-stage border border-[#E5E1D8]'
+                  : 'bg-surface-container-low'
+              } ${
                 product.images.length > 1 ? 'sm:col-span-10' : 'sm:col-span-12'
               }`}
             >
-              <div className="aspect-[3/4] w-full overflow-hidden bg-surface-container-low">
+              <div
+                className={`flex aspect-[3/4] w-full items-center justify-center overflow-hidden ${
+                  product.subcategory.slug === 'shoes' ||
+                  product.subcategory.slug === 'accessories'
+                    ? 'p-10'
+                    : 'bg-surface-container-low'
+                }`}
+              >
                 {currentImageUrl ? (
                   <img
                     src={currentImageUrl}
@@ -260,7 +272,12 @@ export function ProductDetailPage() {
                     width={900}
                     height={1200}
                     fetchPriority="high"
-                    className="h-full w-full object-cover"
+                    className={
+                      product.subcategory.slug === 'shoes' ||
+                      product.subcategory.slug === 'accessories'
+                        ? 'shoe-item-3d max-h-[85%] w-auto max-w-[88%] object-contain'
+                        : 'h-full w-full object-cover'
+                    }
                   />
                 ) : (
                   <div className="flex h-full w-full flex-col items-center justify-center px-6 text-center">
@@ -311,51 +328,65 @@ export function ProductDetailPage() {
               {product.description}
             </p>
 
-            {/* Circular Color Swatches */}
+            {/* Color Information (Read-only badge when 1 color; selectable only when >= 2 real colors exist) */}
             {colors.length > 0 ? (
               <div className="flex flex-col gap-3 border-t border-outline pt-5">
                 <div className="flex items-center justify-between text-[11px] font-medium uppercase tracking-[1.1px]">
                   <span className="text-on-surface-variant">Color</span>
-                  <span className="text-on-surface">{selectedColor}</span>
+                  <span className="inline-flex items-center gap-2 text-on-surface">
+                    <span
+                      style={{
+                        backgroundColor: resolveColorHex(
+                          selectedColor ?? colors[0],
+                        ),
+                      }}
+                      className="h-3.5 w-3.5 rounded-full border border-black/15"
+                      aria-hidden="true"
+                    />
+                    <span>{selectedColor ?? colors[0]}</span>
+                  </span>
                 </div>
-                <div
-                  className="flex flex-wrap items-center gap-3.5"
-                  role="radiogroup"
-                  aria-label="Color selection"
-                >
-                  {colors.map((color) => {
-                    const selected = color === selectedColor;
-                    return (
-                      <button
-                        key={color}
-                        type="button"
-                        role="radio"
-                        aria-checked={selected}
-                        aria-label={color}
-                        title={color}
-                        onClick={() => {
-                          setSelectedColor(color);
-                          const match = product.variants.find(
-                            (v) => v.color === color && v.size === selectedSize,
-                          );
-                          if (!match) {
-                            const first = product.variants.find(
-                              (v) => v.color === color,
+                {colors.length > 1 ? (
+                  <div
+                    className="flex flex-wrap items-center gap-3.5"
+                    role="radiogroup"
+                    aria-label="Color selection"
+                  >
+                    {colors.map((color) => {
+                      const selected = color === selectedColor;
+                      return (
+                        <button
+                          key={color}
+                          type="button"
+                          role="radio"
+                          aria-checked={selected}
+                          aria-label={color}
+                          title={color}
+                          onClick={() => {
+                            setSelectedColor(color);
+                            const match = product.variants.find(
+                              (v) =>
+                                v.color === color && v.size === selectedSize,
                             );
-                            setSelectedSize(first?.size ?? null);
-                          }
-                          setQuantity(1);
-                        }}
-                        style={{ backgroundColor: resolveColorHex(color) }}
-                        className={`h-8 w-8 rounded-full border border-outline transition-transform duration-150 ${
-                          selected
-                            ? 'ring-2 ring-on-surface ring-offset-2'
-                            : 'hover:ring-1 hover:ring-on-surface-variant hover:ring-offset-2'
-                        }`}
-                      />
-                    );
-                  })}
-                </div>
+                            if (!match) {
+                              const first = product.variants.find(
+                                (v) => v.color === color,
+                              );
+                              setSelectedSize(first?.size ?? null);
+                            }
+                            setQuantity(1);
+                          }}
+                          style={{ backgroundColor: resolveColorHex(color) }}
+                          className={`h-8 w-8 rounded-full border border-outline transition-transform duration-150 ${
+                            selected
+                              ? 'ring-2 ring-on-surface ring-offset-2'
+                              : 'hover:ring-1 hover:ring-on-surface-variant hover:ring-offset-2'
+                          }`}
+                        />
+                      );
+                    })}
+                  </div>
+                ) : null}
               </div>
             ) : null}
 

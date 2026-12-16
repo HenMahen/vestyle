@@ -177,7 +177,10 @@
   transform: scale(1.03);
 }
 
-/* Shoes Architectural Display Rack & Dark 3D LED Shelf Stage */
+/* =========================================================================
+   COHESIVE ARCHITECTURAL 3D GALLERY WALLS (SHOES & ACCESSORIES)
+   Warm Limestone Plaster + Sculpted Walnut 3D Shelves + Recessed 3D Alcoves
+   ========================================================================= */
 .shoe-profile-img {
   transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -186,159 +189,206 @@
   transform: translateX(6px) scale(1.03);
 }
 
-.dark-stage-wall {
+/* Warm Architectural Plaster Boutique Wall (Harmonizes with #FFFFFF & #FAF9F7) */
+.boutique-wall-stage {
   background:
-    radial-gradient(ellipse 80% 45% at 50% 0%, rgba(255, 240, 214, 0.06) 0%, transparent 65%),
-    radial-gradient(ellipse 100% 70% at 50% 100%, rgba(0, 0, 0, 0.65) 0%, transparent 70%),
-    linear-gradient(180deg, #121216 0%, #0e0e11 52%, #0a0a0d 100%);
+    radial-gradient(ellipse 85% 38% at 50% 0%, rgba(255, 252, 245, 0.92) 0%, transparent 68%),
+    linear-gradient(180deg, #f6f4f0 0%, #efece6 52%, #e8e4dc 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -18px 36px rgba(42, 34, 24, 0.05);
 }
 
-.shoe-led-bay {
+/* 3D Perspective Continuous Walnut & Travertine Shoe Shelf Assembly */
+.shoe-shelf-row-3d {
   position: relative;
-  perspective: 900px;
+  perspective: 1100px;
 }
 
-.shoe-led-shelf {
+.shoe-shelf-plank-wrap {
   position: relative;
-  height: 16px;
-  border-radius: 3px;
+  width: 100%;
+  pointer-events: none;
+}
+
+/* Top Trapezoidal 3D Horizontal Shelf Surface Catching Gallery Light */
+.shoe-shelf-top-plane {
+  height: 22px;
+  width: 100%;
+  clip-path: polygon(1.6% 0%, 98.4% 0%, 100% 100%, 0% 100%);
   background: linear-gradient(
     180deg,
-    #4c3d30 0%,
-    #352a21 38%,
-    #231b15 78%,
-    #14100d 100%
+    #cfc5b6 0%,
+    #e0d7ca 48%,
+    #ebe4d9 100%
+  );
+  box-shadow: inset 0 2px 6px rgba(32, 24, 16, 0.14);
+}
+
+/* Thick 3D Sculpted Walnut Front Fascia Edge */
+.shoe-shelf-front-edge {
+  position: relative;
+  height: 15px;
+  width: 100%;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(
+    180deg,
+    #684c38 0%,
+    #4c3525 52%,
+    #322116 100%
   );
   box-shadow:
-    0 -1px 0 rgba(255, 224, 178, 0.48),
-    0 -6px 18px rgba(255, 206, 140, 0.22),
-    0 14px 24px rgba(0, 0, 0, 0.72),
-    inset 0 1px 1px rgba(255, 240, 216, 0.3);
+    inset 0 1px 0 rgba(255, 240, 220, 0.35),
+    0 14px 24px rgba(28, 22, 16, 0.24),
+    0 4px 8px rgba(28, 22, 16, 0.16);
 }
 
-.shoe-led-shelf::before {
+/* Warm Architectural Indirect LED Strip Under Shelf Lip */
+.shoe-shelf-front-edge::after {
   content: "";
   position: absolute;
-  left: 8%;
-  right: 8%;
-  top: -2px;
-  height: 2px;
-  border-radius: 9999px;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 220, 165, 0) 0%,
-    rgba(255, 232, 190, 0.85) 28%,
-    rgba(255, 242, 216, 0.95) 50%,
-    rgba(255, 232, 190, 0.85) 72%,
-    rgba(255, 220, 165, 0) 100%
-  );
-  box-shadow: 0 0 14px rgba(255, 216, 152, 0.55);
-}
-
-.shoe-led-shelf::after {
-  content: "";
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  bottom: -14px;
-  height: 14px;
+  left: 3%;
+  right: 3%;
+  bottom: -10px;
+  height: 10px;
   background: radial-gradient(
     ellipse at 50% 0%,
-    rgba(255, 208, 142, 0.14) 0%,
-    rgba(255, 208, 142, 0) 75%
+    rgba(255, 228, 186, 0.62) 0%,
+    rgba(255, 228, 186, 0) 78%
   );
   pointer-events: none;
 }
 
-.shoe-stage-shadow {
-  filter: drop-shadow(0 16px 14px rgba(0, 0, 0, 0.68))
-    drop-shadow(0 4px 6px rgba(0, 0, 0, 0.48));
-}
-
-.shoe-hero-pedestal {
-  background: linear-gradient(
-    180deg,
-    #4c3d30 0%,
-    #2f241b 32%,
-    #1a1511 100%
+/* Grounded Elliptical Contact Shadow Directly Under Every Shoe Sole */
+.shoe-sole-shadow {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(24, 19, 14, 0.36) 0%,
+    rgba(24, 19, 14, 0.16) 46%,
+    rgba(24, 19, 14, 0) 76%
   );
-  box-shadow:
-    0 -2px 0 rgba(255, 232, 192, 0.65),
-    0 -14px 36px rgba(255, 214, 154, 0.28),
-    0 24px 48px rgba(0, 0, 0, 0.8);
+  transition:
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Accessories Dark Architectural Spotlight Alcoves */
+.shoe-item-3d {
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 10px 10px rgba(24, 19, 14, 0.16));
+  transition:
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.shoe-bay-hover:hover .shoe-item-3d {
+  transform: perspective(850px) rotateY(-9deg) translateY(-10px) scale(1.06);
+  filter: drop-shadow(0 20px 18px rgba(24, 19, 14, 0.22));
+}
+
+.shoe-bay-hover:hover .shoe-sole-shadow {
+  transform: translateX(-50%) scaleX(0.86);
+  opacity: 0.55;
+}
+
+/* 3D Hero Travertine Pedestal Inside Shoe Focus Modal */
+.pedestal-3d-top {
+  height: 26px;
+  clip-path: polygon(6% 0%, 94% 0%, 100% 100%, 0% 100%);
+  background: linear-gradient(180deg, #dcd5c9 0%, #eae4da 60%, #f3efe7 100%);
+  box-shadow: inset 0 2px 5px rgba(24, 19, 14, 0.12);
+}
+
+.pedestal-3d-front {
+  height: 18px;
+  border-radius: 0 0 6px 6px;
+  background: linear-gradient(180deg, #684c38 0%, #4b3424 55%, #301f14 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 220, 0.35),
+    0 18px 34px rgba(24, 19, 14, 0.26);
+}
+
+/* =========================================================================
+   ACCESSORIES: TRUE 3D RECESSED ARCHITECTURAL PLASTER ALCOVES
+   Carved Shadowbox Depth + Recessed Side Walls + Overhead Gallery Downlight
+   ========================================================================= */
 .mannequin-bust {
-  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 12px 14px rgba(28, 24, 18, 0.18))
+    drop-shadow(0 3px 5px rgba(28, 24, 18, 0.1));
+  transition:
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .mannequin-slot:hover .mannequin-bust {
-  transform: translateY(-6px) scale(1.04);
+  transform: perspective(850px) rotateY(-7deg) translateY(-7px) scale(1.045);
+  filter: drop-shadow(0 20px 20px rgba(28, 24, 18, 0.24))
+    drop-shadow(0 4px 8px rgba(28, 24, 18, 0.12));
 }
 
-.alcove-niche {
+/* Carved 3D Architectural Recessed Niche in Warm Limestone Plaster */
+.alcove-niche-3d {
   position: relative;
   background:
-    radial-gradient(ellipse 68% 58% at 50% 6%, rgba(255, 244, 224, 0.22) 0%, rgba(255, 235, 205, 0.06) 44%, transparent 74%),
-    linear-gradient(180deg, #1b1b20 0%, #131317 55%, #0d0d10 100%);
+    radial-gradient(ellipse 72% 52% at 50% 0%, rgba(255, 250, 240, 0.95) 0%, rgba(255, 246, 232, 0.38) 44%, transparent 74%),
+    linear-gradient(90deg, rgba(44, 36, 26, 0.14) 0%, rgba(44, 36, 26, 0.02) 12%, rgba(44, 36, 26, 0) 50%, rgba(44, 36, 26, 0.02) 88%, rgba(44, 36, 26, 0.14) 100%),
+    linear-gradient(180deg, #d7d2c9 0%, #e4e0d8 32%, #eae7e0 72%, #ddd8ce 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.07),
-    inset 0 24px 36px rgba(0, 0, 0, 0.55),
-    inset 0 -22px 28px rgba(0, 0, 0, 0.72),
-    0 10px 26px rgba(0, 0, 0, 0.45);
+    inset 0 16px 24px -10px rgba(34, 28, 20, 0.28),
+    inset 10px 0 18px -10px rgba(34, 28, 20, 0.22),
+    inset -10px 0 18px -10px rgba(34, 28, 20, 0.22),
+    0 1px 0 rgba(255, 255, 255, 0.9);
 }
 
-.alcove-niche::before {
+/* Subtle Recessed Ceiling Track Light Bar */
+.alcove-niche-3d::before {
   content: "";
   position: absolute;
   top: 0;
   left: 50%;
-  width: 34%;
+  width: 36%;
   height: 3px;
   transform: translateX(-50%);
   border-radius: 0 0 9999px 9999px;
   background: linear-gradient(
     90deg,
-    rgba(255, 240, 212, 0) 0%,
-    rgba(255, 244, 222, 0.92) 50%,
-    rgba(255, 240, 212, 0) 100%
+    rgba(255, 248, 234, 0) 0%,
+    rgba(255, 252, 244, 0.98) 50%,
+    rgba(255, 248, 234, 0) 100%
   );
-  box-shadow: 0 4px 18px 4px rgba(255, 234, 198, 0.32);
+  box-shadow: 0 4px 16px 3px rgba(255, 244, 222, 0.85);
   pointer-events: none;
 }
 
-.alcove-plinth {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.08) 0%,
-    rgba(255, 255, 255, 0.02) 45%,
-    rgba(0, 0, 0, 0.4) 100%
-  );
-  box-shadow:
-    inset 0 1px 0 rgba(255, 244, 222, 0.18),
-    0 -8px 22px rgba(0, 0, 0, 0.65);
+/* 3D Projecting Travertine Stone Plinth Base Inside Each Alcove */
+.alcove-plinth-top {
+  height: 14px;
+  width: 100%;
+  clip-path: polygon(5% 0%, 95% 0%, 100% 100%, 0% 100%);
+  background: linear-gradient(180deg, #d5cfc4 0%, #e7e2d9 65%, #f0ece4 100%);
 }
 
-.alcove-hero-niche {
+.alcove-plinth-front {
+  height: 12px;
+  width: 100%;
+  background: linear-gradient(180deg, #cbc4b8 0%, #b8b0a3 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.alcove-hero-3d {
   background:
-    radial-gradient(ellipse 65% 56% at 50% 4%, rgba(255, 244, 224, 0.28) 0%, rgba(255, 236, 206, 0.08) 46%, transparent 76%),
-    linear-gradient(180deg, #1e1e24 0%, #131318 58%, #0b0b0e 100%);
+    radial-gradient(ellipse 72% 54% at 50% 0%, rgba(255, 252, 244, 0.96) 0%, rgba(255, 246, 232, 0.36) 46%, transparent 76%),
+    linear-gradient(90deg, rgba(44, 36, 26, 0.13) 0%, rgba(44, 36, 26, 0) 16%, rgba(44, 36, 26, 0) 84%, rgba(44, 36, 26, 0.13) 100%),
+    linear-gradient(180deg, #d6d1c8 0%, #e6e2da 36%, #eeebe5 76%, #ded9d0 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    inset 0 28px 44px rgba(0, 0, 0, 0.55),
-    0 24px 60px rgba(0, 0, 0, 0.72);
-}
-
-.alcove-item-shadow {
-  filter: drop-shadow(0 18px 18px rgba(0, 0, 0, 0.72))
-    drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+    inset 0 22px 34px -12px rgba(34, 28, 20, 0.28),
+    inset 14px 0 24px -12px rgba(34, 28, 20, 0.2),
+    inset -14px 0 24px -12px rgba(34, 28, 20, 0.2);
 }
 
 @keyframes stageFocusEnter {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.95);
+    transform: translateY(12px) scale(0.96);
   }
   to {
     opacity: 1;
@@ -347,7 +397,7 @@
 }
 
 .stage-focus-enter {
-  animation: stageFocusEnter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: stageFocusEnter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 /* Outfits Try-the-Look 3D Runway Depth Staging (Seamless White Gallery Lineup) */

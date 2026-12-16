@@ -76,8 +76,8 @@ function PreviewBottomClipHanger() {
 const KIND_BADGE: Record<StudioPreviewKind, string> = {
   tops: '3D Hanging Rail Preview',
   bottoms: '3D Clip Hanger Preview',
-  accessories: 'Dark Spotlight Alcove Preview',
-  shoes: 'Dark 3D LED Shelf Preview',
+  accessories: '3D Recessed Plaster Alcove Preview',
+  shoes: '3D Sculpted Walnut Shelf Preview',
   outfit: 'Try the Look 3D Stage Preview',
 };
 
@@ -123,7 +123,7 @@ export function AdminImageStudioPreview({
       <div
         className={`relative flex min-h-[260px] w-full flex-col items-center justify-center overflow-hidden p-4 ${
           kind === 'shoes' || kind === 'accessories'
-            ? 'dark-stage-wall text-white'
+            ? 'boutique-wall-stage text-on-surface'
             : kind === 'outfit'
               ? 'bg-white'
               : 'bg-[radial-gradient(circle_at_50%_20%,#FFFFFF_0%,#F6F6F7_100%)]'
@@ -140,11 +140,7 @@ export function AdminImageStudioPreview({
         {!imageUrl ? (
           <div className="flex flex-col items-center gap-2 text-center">
             <span
-              className={`material-symbols-outlined text-[30px] ${
-                kind === 'shoes' || kind === 'accessories'
-                  ? 'text-white/45'
-                  : 'text-on-surface-variant/60'
-              }`}
+              className="material-symbols-outlined text-[30px] text-on-surface-variant/60"
               aria-hidden="true"
             >
               {kind === 'outfit'
@@ -153,21 +149,9 @@ export function AdminImageStudioPreview({
                   ? 'footprint'
                   : 'checkroom'}
             </span>
-            <p
-              className={`max-w-[230px] text-[12px] ${
-                kind === 'shoes' || kind === 'accessories'
-                  ? 'text-white/65'
-                  : 'text-on-surface-variant'
-              }`}
-            >
+            <p className="max-w-[230px] text-[12px] text-on-surface-variant">
               Upload a photo above to preview it live in{' '}
-              <span
-                className={`font-medium ${
-                  kind === 'shoes' || kind === 'accessories'
-                    ? 'text-white'
-                    : 'text-on-surface'
-                }`}
-              >
+              <span className="font-medium text-on-surface">
                 {KIND_BADGE[kind]}
               </span>
               .
@@ -210,33 +194,40 @@ export function AdminImageStudioPreview({
                 />
               </div>
             ) : kind === 'shoes' ? (
-              <div className="relative flex w-full max-w-[250px] flex-col items-center pt-3 pb-2">
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-4 top-1 bottom-4 rounded-2xl bg-[radial-gradient(ellipse_at_50%_72%,rgba(255,222,172,0.18)_0%,transparent_72%)]"
-                />
-                <div className="relative z-10 flex h-[175px] w-full items-end justify-center pb-1">
+              <div className="shoe-bay-hover relative flex w-full max-w-[260px] flex-col items-center pt-2 pb-1">
+                <div className="relative z-10 -mb-[10px] flex h-[168px] w-full items-end justify-center pb-1">
+                  <div
+                    aria-hidden="true"
+                    className="shoe-sole-shadow pointer-events-none absolute bottom-1 left-1/2 h-3.5 w-[70%] -translate-x-1/2 rounded-full"
+                  />
                   <img
                     src={imageUrl}
-                    alt={label || 'Shoe dark LED shelf preview'}
-                    className="shoe-stage-shadow max-h-[165px] w-auto max-w-[210px] object-contain object-bottom"
+                    alt={label || 'Shoe 3D walnut shelf preview'}
+                    className="shoe-item-3d relative z-10 max-h-[155px] w-auto max-w-[210px] object-contain object-bottom"
                   />
                 </div>
-                <div aria-hidden="true" className="shoe-led-shelf w-full" />
+                <div aria-hidden="true" className="shoe-shelf-plank-wrap">
+                  <div className="shoe-shelf-top-plane" />
+                  <div className="shoe-shelf-front-edge" />
+                </div>
               </div>
             ) : kind === 'accessories' ? (
-              <div className="alcove-niche relative flex h-[230px] w-[195px] flex-col justify-between overflow-hidden rounded-2xl border border-white/15">
-                <div className="relative z-10 flex flex-1 items-end justify-center px-4 pt-6 pb-2">
+              <div className="alcove-niche-3d mannequin-slot relative flex h-[230px] w-[195px] flex-col justify-between overflow-hidden rounded-2xl border border-[#D4CFC4]">
+                <div className="relative z-10 flex flex-1 items-end justify-center px-4 pt-6 pb-1">
+                  <div
+                    aria-hidden="true"
+                    className="shoe-sole-shadow pointer-events-none absolute bottom-0.5 left-1/2 h-3 w-[60%] -translate-x-1/2 rounded-full"
+                  />
                   <img
                     src={imageUrl}
-                    alt={label || 'Accessory spotlight alcove preview'}
-                    className="alcove-item-shadow max-h-[168px] w-auto max-w-[160px] object-contain object-bottom"
+                    alt={label || 'Accessory 3D alcove preview'}
+                    className="mannequin-bust relative z-10 max-h-[168px] w-auto max-w-[160px] object-contain object-bottom"
                   />
                 </div>
-                <div
-                  aria-hidden="true"
-                  className="alcove-plinth h-4 w-full shrink-0 border-t border-white/10"
-                />
+                <div aria-hidden="true" className="w-full shrink-0">
+                  <div className="alcove-plinth-top" />
+                  <div className="alcove-plinth-front" />
+                </div>
               </div>
             ) : kind === 'outfit' ? (
               <div className="relative flex h-[285px] w-full flex-col items-center justify-end pb-3">

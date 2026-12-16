@@ -540,7 +540,7 @@ export function CatalogPage() {
           }`}
         >
           {!currentMeta ? (
-            <ScrollReveal className="relative z-30">
+            <ScrollReveal className="relative z-20">
               <div className="mb-6 flex flex-col justify-between gap-3 md:flex-row md:items-end">
                 <div>
                   <h2
