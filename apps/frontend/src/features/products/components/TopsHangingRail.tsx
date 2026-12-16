@@ -511,7 +511,7 @@ export function TopsHangingRail({
                         : `Slide ${product.name} to center`
                     }
                     aria-pressed={isCentered}
-                    className="group relative flex flex-col items-center bg-transparent focus:outline-none"
+                    className="group relative flex flex-col items-center rounded-xl bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"
                   >
                     <BoutiqueHanger
                       widthPx={hangerWidth}
@@ -532,6 +532,8 @@ export function TopsHangingRail({
                       <img
                         src={garmentSrc}
                         alt={product.name}
+                        width={480}
+                        height={600}
                         draggable={false}
                         loading={absD <= 2.5 ? 'eager' : 'lazy'}
                         style={{
@@ -733,6 +735,8 @@ export function TopsHangingRail({
                           key={`${activeProduct.id}-${activeAngleIdx}`}
                           src={focusedGarmentSrc}
                           alt={`${activeProduct.name}${activeAngleIdx === 1 ? ' back view' : ''}`}
+                          width={540}
+                          height={660}
                           draggable={false}
                           style={{
                             marginTop:

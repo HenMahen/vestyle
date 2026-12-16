@@ -40,12 +40,9 @@ export function ForgotPasswordPage() {
   return (
     <section aria-labelledby="forgot-heading" className="flex flex-col gap-6">
       <div className="flex flex-col gap-1.5 border-b border-outline pb-4">
-        <span className="text-[11px] font-medium uppercase tracking-[1.2px] text-primary">
-          Account Recovery
-        </span>
         <h1
           id="forgot-heading"
-          className="font-headline text-[34px] font-medium leading-[1.15] text-on-surface"
+          className="font-headline text-[32px] font-semibold leading-[1.15] tracking-[-0.02em] text-on-surface"
         >
           Reset Your Password
         </h1>
@@ -74,15 +71,15 @@ export function ForgotPasswordPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
-            className="min-h-11 w-full border border-outline bg-surface-container-lowest px-4 py-2.5 text-[14px] text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary"
+            placeholder="Enter your email address"
+            className="min-h-11 w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-2.5 text-[14px] text-on-surface placeholder:text-on-surface-variant focus:border-on-surface focus-visible:ring-2 focus-visible:ring-accent/30"
           />
         </div>
 
         {errorMessage ? (
           <div
             role="alert"
-            className="border border-error bg-surface px-4 py-2.5 text-[13px] leading-[1.5] text-error"
+            className="rounded-xl border border-error/40 bg-surface px-4 py-2.5 text-[13px] leading-[1.5] text-error"
           >
             {errorMessage}
           </div>
@@ -91,7 +88,7 @@ export function ForgotPasswordPage() {
         {statusMessage ? (
           <div
             role="status"
-            className="bg-primary-container px-4 py-3 text-[13px] leading-[1.5] text-on-primary-container"
+            className="rounded-xl bg-primary-container px-4 py-3 text-[13px] leading-[1.5] text-on-primary-container"
           >
             {statusMessage}
           </div>
@@ -100,7 +97,7 @@ export function ForgotPasswordPage() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="mt-1 inline-flex min-h-12 w-full items-center justify-center bg-primary px-6 py-3 text-[13px] font-medium uppercase tracking-[0.08em] text-on-primary transition-colors duration-150 hover:bg-secondary disabled:opacity-50"
+          className="mt-1 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-primary px-6 py-3 text-[13px] font-medium text-on-primary transition-colors duration-150 hover:bg-secondary disabled:opacity-50"
         >
           {isSubmitting ? 'Sending Link...' : 'Send Reset Link'}
         </button>

@@ -168,6 +168,8 @@ export function AdminImageStudioPreview({
                 <img
                   src={imageUrl}
                   alt={label || 'Top 3D preview'}
+                  width={210}
+                  height={210}
                   style={{
                     transform: angled3d
                       ? 'rotateY(-30deg) scale(0.95)'
@@ -185,6 +187,8 @@ export function AdminImageStudioPreview({
                 <img
                   src={imageUrl}
                   alt={label || 'Bottom 3D preview'}
+                  width={190}
+                  height={215}
                   style={{
                     transform: angled3d
                       ? 'rotateY(-22deg) scale(0.95)'
@@ -203,6 +207,8 @@ export function AdminImageStudioPreview({
                   <img
                     src={imageUrl}
                     alt={label || 'Shoe 3D walnut shelf preview'}
+                    width={210}
+                    height={155}
                     className="shoe-item-3d relative z-10 max-h-[155px] w-auto max-w-[210px] object-contain object-bottom"
                   />
                 </div>
@@ -221,6 +227,8 @@ export function AdminImageStudioPreview({
                   <img
                     src={imageUrl}
                     alt={label || 'Accessory 3D alcove preview'}
+                    width={160}
+                    height={168}
                     className="mannequin-bust relative z-10 max-h-[168px] w-auto max-w-[160px] object-contain object-bottom"
                   />
                 </div>
@@ -238,6 +246,8 @@ export function AdminImageStudioPreview({
                 <img
                   src={imageUrl}
                   alt={label || 'Outfit 3D stage preview'}
+                  width={220}
+                  height={268}
                   className="relative z-10 max-h-[268px] w-auto max-w-[220px] object-contain object-bottom"
                 />
               </div>
@@ -246,6 +256,8 @@ export function AdminImageStudioPreview({
                 <img
                   src={imageUrl}
                   alt={label || 'Product studio preview'}
+                  width={215}
+                  height={205}
                   className="max-h-[205px] w-auto max-w-[215px] object-contain"
                 />
               </div>
@@ -254,7 +266,7 @@ export function AdminImageStudioPreview({
         )}
 
         {isProcessing ? (
-          <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-2 bg-surface-container-lowest/85 px-6 text-center backdrop-blur-[2px]">
+          <div className="absolute inset-0 z-30 flex flex-col items-center justify-center gap-2 bg-surface-container-lowest/92 px-6 text-center">
             <span className="text-[12px] font-semibold uppercase tracking-[0.08em] text-on-surface">
               {aiProgress !== null
                 ? `AI Removing Background... ${aiProgress}%`

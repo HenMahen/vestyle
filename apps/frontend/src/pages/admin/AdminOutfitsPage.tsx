@@ -498,6 +498,8 @@ export function AdminOutfitsPage() {
                         <img
                           src={coverUrl}
                           alt={outfit.name}
+                          width={128}
+                          height={176}
                           className="h-full w-full object-contain object-bottom p-1"
                         />
                       ) : (
@@ -721,7 +723,7 @@ export function AdminOutfitsPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Minimal Seoul Monochrome"
-                  className="mt-1.5 min-h-11 w-full border border-outline bg-surface-container-lowest px-3.5 py-2 text-[14px] text-on-surface focus:border-primary focus:outline-none"
+                  className="mt-1.5 min-h-11 w-full border border-outline bg-surface-container-lowest px-3.5 py-2 text-[14px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
                 />
               </div>
 
@@ -738,7 +740,7 @@ export function AdminOutfitsPage() {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Relaxed tailoring paired with structured layers."
-                  className="mt-1.5 w-full border border-outline bg-surface-container-lowest p-3 text-[14px] text-on-surface focus:border-primary focus:outline-none"
+                  className="mt-1.5 w-full border border-outline bg-surface-container-lowest p-3 text-[14px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
                 />
               </div>
 
@@ -754,7 +756,7 @@ export function AdminOutfitsPage() {
                     id="outfit-gender"
                     value={genderTag}
                     onChange={(e) => setGenderTag(e.target.value as GenderTag)}
-                    className="mt-1.5 min-h-11 w-full border border-outline bg-surface-container-lowest px-3 py-2 text-[14px] text-on-surface focus:border-primary focus:outline-none"
+                    className="mt-1.5 min-h-11 w-full border border-outline bg-surface-container-lowest px-3 py-2 text-[14px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
                   >
                     <option value="WOMEN">Women</option>
                     <option value="MEN">Men</option>
@@ -772,7 +774,7 @@ export function AdminOutfitsPage() {
                     id="outfit-status"
                     value={status}
                     onChange={(e) => setStatus(e.target.value as ProductStatus)}
-                    className="mt-1.5 min-h-11 w-full border border-outline bg-surface-container-lowest px-3 py-2 text-[14px] text-on-surface focus:border-primary focus:outline-none"
+                    className="mt-1.5 min-h-11 w-full border border-outline bg-surface-container-lowest px-3 py-2 text-[14px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
                   >
                     <option value="ACTIVE">ACTIVE</option>
                     <option value="DRAFT">DRAFT</option>
@@ -816,7 +818,7 @@ export function AdminOutfitsPage() {
                 onChange={(e) => setProductSearch(e.target.value)}
                 placeholder={`Search ${catalogProducts.length} products...`}
                 aria-label="Search catalog products for outfit"
-                className="min-h-10 w-full border border-outline bg-surface-container-lowest px-3 py-1.5 text-[13px] text-on-surface focus:border-primary focus:outline-none"
+                className="min-h-10 w-full border border-outline bg-surface-container-lowest px-3 py-1.5 text-[13px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
               />
 
               <div className="flex flex-wrap gap-1.5">

@@ -80,12 +80,9 @@ export function RegisterPage() {
   return (
     <section aria-labelledby="register-heading" className="flex flex-col gap-6">
       <div className="flex flex-col gap-1.5 border-b border-outline pb-4">
-        <span className="text-[11px] font-medium uppercase tracking-[1.2px] text-primary">
-          Private Membership
-        </span>
         <h1
           id="register-heading"
-          className="font-headline text-[34px] font-medium leading-[1.15] text-on-surface"
+          className="font-headline text-[32px] font-semibold leading-[1.15] tracking-[-0.02em] text-on-surface"
         >
           Create VESTYLE Account
         </h1>
@@ -115,7 +112,7 @@ export function RegisterPage() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your full name"
-            className="min-h-11 w-full rounded-xl border border-outline bg-surface-container-lowest px-4 py-2.5 text-[14px] text-on-surface placeholder:text-on-surface-variant/70 focus:border-on-surface focus:outline-none"
+            className="min-h-11 w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-2.5 text-[14px] text-on-surface placeholder:text-on-surface-variant focus:border-on-surface focus-visible:ring-2 focus-visible:ring-accent/30"
           />
         </div>
 
@@ -133,8 +130,8 @@ export function RegisterPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
-            className="min-h-11 w-full rounded-xl border border-outline bg-surface-container-lowest px-4 py-2.5 text-[14px] text-on-surface placeholder:text-on-surface-variant/70 focus:border-on-surface focus:outline-none"
+            placeholder="Enter your email address"
+            className="min-h-11 w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-2.5 text-[14px] text-on-surface placeholder:text-on-surface-variant focus:border-on-surface focus-visible:ring-2 focus-visible:ring-accent/30"
           />
         </div>
 
@@ -155,7 +152,7 @@ export function RegisterPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Minimum 8 characters"
-              className="min-h-11 w-full rounded-xl border border-outline bg-surface-container-lowest px-4 py-2.5 pr-12 text-[14px] text-on-surface placeholder:text-on-surface-variant/70 focus:border-on-surface focus:outline-none"
+              className="min-h-11 w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-2.5 pr-12 text-[14px] text-on-surface placeholder:text-on-surface-variant focus:border-on-surface focus-visible:ring-2 focus-visible:ring-accent/30"
             />
             <button
               type="button"
@@ -189,7 +186,7 @@ export function RegisterPage() {
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             placeholder="Re-enter password"
-            className="min-h-11 w-full rounded-xl border border-outline bg-surface-container-lowest px-4 py-2.5 text-[14px] text-on-surface placeholder:text-on-surface-variant/70 focus:border-on-surface focus:outline-none"
+            className="min-h-11 w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-2.5 text-[14px] text-on-surface placeholder:text-on-surface-variant focus:border-on-surface focus-visible:ring-2 focus-visible:ring-accent/30"
           />
         </div>
 

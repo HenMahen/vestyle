@@ -20,6 +20,8 @@ interface BoutiqueImageProps
 export function BoutiqueImage({
   src,
   alt,
+  width = 600,
+  height = 800,
   className = '',
   wrapperClassName = 'relative h-full w-full',
   shimmerClassName = 'rounded-inherit',
@@ -53,6 +55,8 @@ export function BoutiqueImage({
         ref={imgRef}
         src={src}
         alt={alt}
+        width={width}
+        height={height}
         style={style}
         onLoad={(event) => {
           setLoaded(true);

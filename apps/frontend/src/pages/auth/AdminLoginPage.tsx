@@ -101,7 +101,7 @@ export function AdminLoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="admin@vestyle.local"
-            className="min-h-11 w-full rounded-xl border border-outline bg-surface-container-lowest px-4 py-2.5 text-[14px] text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:outline-none"
+            className="min-h-11 w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-2.5 text-[14px] text-on-surface placeholder:text-on-surface-variant focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
           />
         </div>
 
@@ -121,7 +121,7 @@ export function AdminLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter administrator password"
-              className="min-h-11 w-full rounded-xl border border-outline bg-surface-container-lowest py-2.5 pl-4 pr-12 text-[14px] text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:outline-none"
+              className="min-h-11 w-full rounded-xl border border-outline-variant bg-surface-container-lowest py-2.5 pl-4 pr-12 text-[14px] text-on-surface placeholder:text-on-surface-variant focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
             />
             <button
               type="button"

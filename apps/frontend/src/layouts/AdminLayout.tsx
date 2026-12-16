@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { ToastContainer } from '@/components/shared/ToastContainer';
 import { useAuthStore } from '@/stores/auth.store';
@@ -7,16 +7,31 @@ interface AdminLayoutProps {
   children: ReactNode;
 }
 
-const ADMIN_NAV_ITEMS = [
-  { label: 'Dashboard', to: '/admin/dashboard', icon: 'dashboard' },
-  { label: 'Products', to: '/admin/products', icon: 'checkroom' },
-  { label: 'Inventory', to: '/admin/inventory', icon: 'inventory_2' },
-  { label: 'Orders', to: '/admin/orders', icon: 'receipt_long' },
-  { label: 'Customers', to: '/admin/customers', icon: 'group' },
-  { label: 'Outfits', to: '/admin/outfits', icon: 'style' },
-  { label: 'Reviews', to: '/admin/reviews', icon: 'rate_review' },
-  { label: 'Sales & Reports', to: '/admin/reports', icon: 'bar_chart' },
-  { label: 'Settings', to: '/admin/settings', icon: 'settings' },
+const ADMIN_NAV_GROUPS = [
+  {
+    heading: 'Operations',
+    items: [
+      { label: 'Dashboard', to: '/admin/dashboard', icon: 'dashboard' },
+      { label: 'Orders', to: '/admin/orders', icon: 'receipt_long' },
+      { label: 'Sales & Reports', to: '/admin/reports', icon: 'bar_chart' },
+    ],
+  },
+  {
+    heading: 'Catalog',
+    items: [
+      { label: 'Products', to: '/admin/products', icon: 'checkroom' },
+      { label: 'Inventory', to: '/admin/inventory', icon: 'inventory_2' },
+      { label: 'Outfits', to: '/admin/outfits', icon: 'style' },
+      { label: 'Reviews', to: '/admin/reviews', icon: 'rate_review' },
+    ],
+  },
+  {
+    heading: 'Management',
+    items: [
+      { label: 'Customers', to: '/admin/customers', icon: 'group' },
+      { label: 'Settings', to: '/admin/settings', icon: 'settings' },
+    ],
+  },
 ];
 
 export function AdminLayout({ children }: AdminLayoutProps) {
@@ -24,12 +39,14 @@ export function AdminLayout({ children }: AdminLayoutProps) {
   const user = useAuthStore((state) => state.user);
   const logout = useAuthStore((state) => state.logout);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const mobileMenuTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') {
         setMobileMenuOpen(false);
+        mobileMenuTriggerRef.current?.focus();
       }
     }
     window.addEventListener('keydown', onKeyDown);
@@ -43,7 +60,14 @@ export function AdminLayout({ children }: AdminLayoutProps) {
 
   return (
     <div className="min-h-screen flex flex-col bg-surface text-on-surface lg:flex-row">
-      {/* Mobile Header */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[250] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-[13px] focus:font-medium focus:text-on-primary focus:shadow-lg"
+      >
+        Skip to content
+      </a>
+
+      {/* Mobile header */}
       <div className="flex h-16 items-center justify-between border-b border-outline bg-surface-container-lowest px-4 lg:hidden">
         <div>
           <Link
@@ -58,23 +82,27 @@ export function AdminLayout({ children }: AdminLayoutProps) {
         </div>
 
         <button
+          ref={mobileMenuTriggerRef}
           type="button"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           aria-expanded={mobileMenuOpen}
-          aria-label="Toggle admin navigation"
-          className="inline-flex h-11 w-11 items-center justify-center border border-outline bg-surface-container-lowest text-on-surface transition-colors duration-150 hover:border-on-surface"
+          aria-controls="admin-sidebar-nav"
+          aria-label={mobileMenuOpen ? 'Close admin navigation' : 'Open admin navigation'}
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 text-[12px] font-medium text-on-surface transition-colors duration-150 hover:border-on-surface"
         >
           <span
-            className="material-symbols-outlined text-[22px]"
+            className="material-symbols-outlined text-[20px]"
             aria-hidden="true"
           >
             {mobileMenuOpen ? 'close' : 'menu'}
           </span>
+          <span>{mobileMenuOpen ? 'Close' : 'Menu'}</span>
         </button>
       </div>
 
-      {/* Editorial Admin Sidebar matching docs/design-reference/admin/*.html */}
+      {/* Grouped admin sidebar navigation */}
       <aside
+        id="admin-sidebar-nav"
         aria-label="Admin navigation"
         className={`${
           mobileMenuOpen ? 'flex' : 'hidden'
@@ -93,28 +121,35 @@ export function AdminLayout({ children }: AdminLayoutProps) {
             </span>
           </div>
 
-          <nav className="flex flex-col gap-1 p-4">
-            {ADMIN_NAV_ITEMS.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                onClick={() => setMobileMenuOpen(false)}
-                className={({ isActive }) =>
-                  `inline-flex min-h-11 items-center gap-2.5 px-4 py-2.5 text-[13px] font-medium uppercase tracking-[0.06em] whitespace-nowrap transition-colors duration-150 ${
-                    isActive
-                      ? 'bg-primary text-on-primary'
-                      : 'text-on-surface hover:bg-surface-container-low'
-                  }`
-                }
-              >
-                <span
-                  className="material-symbols-outlined text-[18px]"
-                  aria-hidden="true"
-                >
-                  {item.icon}
+          <nav className="flex flex-col gap-5 p-4">
+            {ADMIN_NAV_GROUPS.map((group) => (
+              <div key={group.heading} className="flex flex-col gap-1">
+                <span className="px-4 pb-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-on-surface-variant">
+                  {group.heading}
                 </span>
-                <span>{item.label}</span>
-              </NavLink>
+                {group.items.map((item) => (
+                  <NavLink
+                    key={item.to}
+                    to={item.to}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={({ isActive }) =>
+                      `inline-flex min-h-11 items-center gap-2.5 rounded-lg px-4 py-2.5 text-[13px] whitespace-nowrap transition-colors duration-150 ${
+                        isActive
+                          ? 'bg-primary font-semibold text-on-primary'
+                          : 'font-medium text-on-surface hover:bg-surface-container-low'
+                      }`
+                    }
+                  >
+                    <span
+                      className="material-symbols-outlined text-[18px]"
+                      aria-hidden="true"
+                    >
+                      {item.icon}
+                    </span>
+                    <span>{item.label}</span>
+                  </NavLink>
+                ))}
+              </div>
             ))}
           </nav>
         </div>
@@ -161,7 +196,9 @@ export function AdminLayout({ children }: AdminLayoutProps) {
         </div>
       </aside>
 
-      <main className="min-w-0 flex-1 bg-surface">{children}</main>
+      <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 bg-surface focus:outline-none">
+        {children}
+      </main>
 
       <ToastContainer />
     </div>

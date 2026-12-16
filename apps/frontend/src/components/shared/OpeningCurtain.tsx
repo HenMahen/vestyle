@@ -21,7 +21,7 @@ export function OpeningCurtain() {
   useEffect(() => {
     if (phase === 'done') return;
 
-    // Pre-warm the primary hero image behind the curtain so first paint is instant HD
+    // Pre-warm the primary hero image behind the curtain so first paint is ready.
     const preloadImg = new Image();
     preloadImg.src = '/images/hero-model-light.webp?v=webp1';
 
@@ -32,17 +32,19 @@ export function OpeningCurtain() {
       } catch {
         // Ignore storage access restrictions
       }
-    }, 950);
+    }, 760);
 
     const doneTimer = window.setTimeout(() => {
       setPhase('done');
-    }, 1650);
+    }, 1420);
 
     return () => {
       window.clearTimeout(leaveTimer);
       window.clearTimeout(doneTimer);
     };
-  }, [phase]);
+    // Run once on mount so transitioning to 'leaving' never cancels doneTimer.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   if (phase === 'done') {
     return null;

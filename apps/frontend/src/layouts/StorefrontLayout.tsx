@@ -39,11 +39,13 @@ export function StorefrontLayout({
 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
+  const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
   const [bagBouncing, setBagBouncing] = useState(false);
   const [heartBouncing, setHeartBouncing] = useState(false);
   const accountMenuRef = useRef<HTMLDivElement | null>(null);
+  const mobileNavTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (bagCatchNonce === 0) return;
@@ -79,7 +81,20 @@ export function StorefrontLayout({
 
   useEffect(() => {
     setIsAccountMenuOpen(false);
+    setIsMobileNavOpen(false);
   }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    if (!isMobileNavOpen) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setIsMobileNavOpen(false);
+        mobileNavTriggerRef.current?.focus();
+      }
+    }
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isMobileNavOpen]);
 
   useEffect(() => {
     if (!isAccountMenuOpen) return;
@@ -133,7 +148,15 @@ export function StorefrontLayout({
         surfaceTone === 'ivory' ? 'bg-surface' : 'bg-surface-container-lowest'
       }`}
     >
-      {/* Top 2px Hairline Route Transition Progress Bar */}
+      {/* Skip to main content link for keyboard navigation */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[250] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-[13px] focus:font-medium focus:text-on-primary focus:shadow-lg"
+      >
+        Skip to content
+      </a>
+
+      {/* Top 2px hairline route transition progress bar */}
       <div
         key={`route-bar-${location.pathname}-${location.search}`}
         aria-hidden="true"
@@ -141,17 +164,37 @@ export function StorefrontLayout({
       />
 
       <header
-        className={`sticky top-0 z-50 w-full bg-surface-container-lowest/95 backdrop-blur-md ${
+        className={`sticky top-0 z-50 w-full bg-surface-container-lowest/98 ${
           isHome ? '' : 'border-b border-outline/80'
         }`}
       >
-        <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-12">
-          <Link
-            to="/"
-            className="inline-flex min-h-11 items-center gap-2 font-headline text-[20px] font-bold uppercase tracking-[0.18em] text-on-surface transition-opacity duration-150 hover:opacity-75 md:text-[22px]"
-          >
-            <span>VESTYLE</span>
-          </Link>
+        <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-8 lg:px-12">
+          <div className="flex items-center gap-2">
+            <button
+              ref={mobileNavTriggerRef}
+              type="button"
+              onClick={() => setIsMobileNavOpen((prev) => !prev)}
+              aria-expanded={isMobileNavOpen}
+              aria-controls="mobile-storefront-nav"
+              aria-label={isMobileNavOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-outline bg-surface-container-lowest px-3 text-[12px] font-medium text-on-surface transition-colors duration-150 hover:border-on-surface lg:hidden"
+            >
+              <span
+                className="material-symbols-outlined text-[20px]"
+                aria-hidden="true"
+              >
+                {isMobileNavOpen ? 'close' : 'menu'}
+              </span>
+              <span>{isMobileNavOpen ? 'Close' : 'Menu'}</span>
+            </button>
+
+            <Link
+              to="/"
+              className="inline-flex min-h-11 items-center gap-2 font-headline text-[20px] font-bold uppercase tracking-[0.18em] text-on-surface transition-opacity duration-150 hover:opacity-75 md:text-[22px]"
+            >
+              <span>VESTYLE</span>
+            </Link>
+          </div>
 
           <nav
             aria-label="Storefront collections"
@@ -254,9 +297,9 @@ export function StorefrontLayout({
                       aria-current={isWishlist ? 'page' : undefined}
                       className={`relative inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-150 ${
                         isWishlist
-                          ? 'bg-surface-container text-[#D9385A]'
+                          ? 'bg-surface-container text-[#BE2447]'
                           : heartBouncing
-                            ? 'bg-[#D9385A]/10 text-[#D9385A]'
+                            ? 'bg-[#BE2447]/10 text-[#BE2447]'
                             : 'text-on-surface hover:bg-surface-container-low'
                       } ${heartBouncing ? 'nav-heart-catch' : ''}`}
                     >
@@ -322,7 +365,7 @@ export function StorefrontLayout({
                     <div
                       role="menu"
                       aria-label="User account summary"
-                      className="motion-dropdown absolute right-0 top-[calc(100%+10px)] z-50 w-72 overflow-hidden rounded-2xl border border-outline/90 bg-surface-container-lowest shadow-[0_18px_42px_rgba(20,20,22,0.12)]"
+                      className="motion-dropdown-pop absolute right-0 top-[calc(100%+10px)] z-50 w-72 overflow-hidden rounded-2xl border border-outline/90 bg-surface-container-lowest shadow-[0_18px_42px_rgba(20,20,22,0.12)]"
                     >
                       <div className="flex items-center gap-3 border-b border-outline/70 bg-surface px-4 py-3.5">
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-[14px] font-semibold uppercase text-on-primary">
@@ -476,14 +519,53 @@ export function StorefrontLayout({
           </nav>
         </div>
 
-        {/* Clean Pill Inline Search Bar */}
+        {/* Mobile and tablet navigation drawer */}
+        {isMobileNavOpen ? (
+          <nav
+            id="mobile-storefront-nav"
+            aria-label="Mobile storefront collections"
+            className="motion-dropdown-pop border-t border-b border-outline/80 bg-surface-container-lowest px-4 py-3 sm:px-8 lg:hidden"
+          >
+            <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-1.5 sm:grid-cols-3">
+              {NAV_LINKS.map((item) => {
+                const active =
+                  item.to === '/'
+                    ? location.pathname === '/' && !location.search
+                    : location.pathname === item.to;
+                return (
+                  <Link
+                    key={item.to}
+                    to={item.to}
+                    aria-current={active ? 'page' : undefined}
+                    onClick={() => setIsMobileNavOpen(false)}
+                    className={`flex min-h-11 items-center justify-between rounded-xl px-4 py-2.5 text-[14px] font-medium transition-colors duration-150 ${
+                      active
+                        ? 'bg-primary text-on-primary'
+                        : 'bg-surface text-on-surface hover:bg-surface-container-low'
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {active ? (
+                      <span
+                        className="h-1.5 w-1.5 rounded-full bg-on-primary"
+                        aria-hidden="true"
+                      />
+                    ) : null}
+                  </Link>
+                );
+              })}
+            </div>
+          </nav>
+        ) : null}
+
+        {/* Inline search bar */}
         {isSearchOpen ? (
           <div className="motion-dropdown-pop border-t border-b border-outline/80 bg-surface-container-lowest">
             <form
               onSubmit={handleSearchSubmit}
               className="mx-auto flex max-w-[1440px] items-center gap-3 px-4 py-3.5 sm:px-8 lg:px-12"
             >
-              <div className="flex flex-1 items-center gap-3 rounded-full bg-surface-container-low px-5">
+              <div className="flex flex-1 items-center gap-3 rounded-full border border-outline-variant bg-surface-container-low px-5 focus-within:border-on-surface focus-within:ring-2 focus-within:ring-accent/30">
                 <span
                   className="material-symbols-outlined text-[20px] text-on-surface-variant"
                   aria-hidden="true"
@@ -527,7 +609,12 @@ export function StorefrontLayout({
         ) : null}
       </header>
 
-      <main key={location.pathname} className="motion-page-enter flex-1">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        key={location.pathname}
+        className="motion-page-enter flex-1 focus:outline-none"
+      >
         {children}
       </main>
 

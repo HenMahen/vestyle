@@ -30,7 +30,6 @@ export function ProductDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const user = useAuthStore((state) => state.user);
   const addItemToCart = useCartStore((state) => state.addItem);
-  const wishlistItems = useWishlistStore((state) => state.items);
   const toggleWishlist = useWishlistStore((state) => state.toggleItem);
   const triggerFlyToBag = useMotionStore((state) => state.triggerFlyToBag);
   const triggerWishlistLove = useMotionStore(
@@ -48,6 +47,14 @@ export function ProductDetailPage() {
     queryFn: () => fetchPublicProductDetail(slug ?? ''),
     enabled: Boolean(slug),
   });
+
+  const isSaved = useWishlistStore((state) =>
+    product ? state.items.some((i) => i.productId === product.id) : false,
+  );
+
+  useEffect(() => {
+    document.title = product ? `${product.name} | VESTYLE` : 'Product Detail | VESTYLE';
+  }, [product]);
 
   const relatedQuery = useQuery({
     queryKey: ['related-products', product?.subcategory.slug],
@@ -113,8 +120,8 @@ export function ProductDetailPage() {
   if (error || !product) {
     return (
       <div className="mx-auto max-w-xl px-4 py-16 text-center sm:px-8">
-        <div className="border border-outline bg-surface p-10">
-          <h1 className="font-headline text-[32px] font-medium text-on-surface">
+        <div className="rounded-2xl border border-outline bg-surface p-10">
+          <h1 className="font-headline text-[30px] font-semibold text-on-surface">
             Product Not Available
           </h1>
           <p className="mt-2 text-[14px] text-on-surface-variant">
@@ -125,14 +132,14 @@ export function ProductDetailPage() {
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             <Link
               to="/"
-              className="inline-flex min-h-11 items-center bg-primary px-6 py-2.5 text-[12px] font-medium uppercase tracking-[0.08em] text-on-primary hover:bg-secondary"
+              className="inline-flex min-h-11 items-center rounded-full bg-primary px-6 py-2.5 text-[12px] font-medium uppercase tracking-[0.08em] text-on-primary hover:bg-secondary"
             >
               Return to Catalog
             </Link>
             <button
               type="button"
               onClick={() => void refetch()}
-              className="inline-flex min-h-11 items-center border border-outline bg-surface-container-lowest px-5 py-2.5 text-[12px] font-medium uppercase tracking-[0.08em] text-on-surface hover:border-on-surface"
+              className="inline-flex min-h-11 items-center rounded-full border border-outline bg-surface-container-lowest px-5 py-2.5 text-[12px] font-medium uppercase tracking-[0.08em] text-on-surface hover:border-on-surface"
             >
               Retry
             </button>
@@ -157,14 +164,13 @@ export function ProductDetailPage() {
     product.images[activeImageIndex] ?? product.images[0] ?? null;
   const currentImageUrl = resolveAssetUrl(currentImage?.url);
   const unitPrice = activeVariant ? activeVariant.price : product.price;
-  const isSaved = wishlistItems.some((i) => i.productId === product.id);
   const captionLabel = `${String(activeImageIndex + 1).padStart(2, '0')} / ${
     ANGLE_LABELS[activeImageIndex] ?? 'Product View'
   }`;
 
   return (
     <div className="bg-surface-container-lowest">
-      {/* Contextual Breadcrumb & Back Link (matching product-detail-UI.html) */}
+      {/* Contextual breadcrumb and back link */}
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 border-b border-outline px-4 pt-6 pb-4 sm:px-8 lg:px-12">
         <nav
           aria-label="Breadcrumb"
@@ -306,21 +312,18 @@ export function ProductDetailPage() {
             </div>
           </div>
 
-          {/* RIGHT: Specification & Purchase Panel */}
+          {/* Specification and purchase panel */}
           <div className="flex flex-col gap-6 lg:col-span-5">
             <div className="flex flex-col gap-2 border-b border-outline pb-6">
-              <div className="flex items-center justify-between gap-2 text-[11px] font-medium uppercase tracking-[1.1px]">
-                <span className="text-primary">Product Detail</span>
-                {activeVariant ? (
-                  <span className="tabular-nums text-on-surface-variant">
-                    SKU: {activeVariant.sku}
-                  </span>
-                ) : null}
-              </div>
+              {activeVariant ? (
+                <span className="text-[11px] font-medium uppercase tracking-[1.1px] tabular-nums text-on-surface-variant">
+                  SKU: {activeVariant.sku}
+                </span>
+              ) : null}
 
               <h1
                 id="product-title"
-                className="font-headline text-[34px] font-normal leading-[1.1] text-on-surface md:text-[46px]"
+                className="font-headline text-[34px] font-semibold leading-[1.1] tracking-[-0.025em] text-on-surface md:text-[42px]"
               >
                 {product.name}
               </h1>
@@ -615,7 +618,7 @@ export function ProductDetailPage() {
                 }}
                 className={`press-scale inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border bg-surface-container-lowest ${
                   isSaved
-                    ? 'border-[#D9385A]/45 bg-[#D9385A]/10 text-[#D9385A]'
+                    ? 'border-[#BE2447]/45 bg-[#BE2447]/10 text-[#BE2447]'
                     : 'border-outline text-on-surface hover:border-on-surface hover:bg-surface-container-low'
                 }`}
               >

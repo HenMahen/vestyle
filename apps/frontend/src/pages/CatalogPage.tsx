@@ -41,7 +41,7 @@ const SUBCATEGORY_META: Record<
 > = {
   tops: {
     title: 'Tops',
-    quote: 'Effortless layers for everyday movement.',
+    quote: 'Tailored layers for everyday movement.',
     subtitle: 'Structured wool blazers, raw silk shirts, and fine-gauge knitwear.',
     allLabel: 'All Tops',
   },
@@ -200,14 +200,12 @@ export function CatalogPage() {
 
   return (
     <div className="bg-surface-container-lowest">
-      {/* ===================================================================
-          HOMEPAGE CONTEMPORARY HERO + POPULAR OUTFITS
-         =================================================================== */}
+      {/* Homepage editorial hero and popular outfits */}
       {isHomepage ? (
         <>
           <section
             aria-label="VESTYLE interactive editorial hero"
-            className="w-full bg-surface-container-lowest px-4 pt-1 pb-4 sm:px-8 lg:h-[calc(100vh-5rem)] lg:min-h-[480px] lg:max-h-[820px] lg:px-12 lg:py-3"
+            className="w-full bg-surface-container-lowest px-4 pt-1 pb-4 sm:px-8 lg:h-[calc(100dvh-5rem)] lg:min-h-[480px] lg:max-h-[820px] lg:px-12 lg:py-3"
           >
             <div
               onClick={() =>
@@ -408,9 +406,7 @@ export function CatalogPage() {
         </>
       ) : null}
 
-      {/* ===================================================================
-          CATEGORY SHOWCASE HEADER (Tops, Bottoms, Accessories)
-         =================================================================== */}
+      {/* Category showcase header for Tops, Bottoms, and Accessories */}
       {currentMeta && activeSubcategory !== 'shoes' ? (
         <section
           aria-labelledby="category-showcase-heading"
@@ -426,31 +422,17 @@ export function CatalogPage() {
             }`}
           >
             <div className="flex flex-col items-center gap-2.5 text-center">
-              <span className="text-[11px] font-medium uppercase tracking-[0.18em] text-on-surface-variant">
-                {currentMeta.title} Collection
-              </span>
               <h1
                 id="category-showcase-heading"
                 className="max-w-2xl font-display text-[32px] font-semibold leading-[1.1] tracking-[-0.03em] text-on-surface md:text-[46px]"
               >
-                {activeSubcategory === 'tops' ? (
-                  <>
-                    <span>Silhouettes </span>
-                    <span className="text-on-surface-variant">that hang right.</span>
-                  </>
-                ) : activeSubcategory === 'bottoms' ? (
-                  <>
-                    <span>Proportion </span>
-                    <span className="text-on-surface-variant">is everything.</span>
-                  </>
-                ) : activeSubcategory === 'accessories' ? (
-                  <>
-                    <span>Detail defines </span>
-                    <span className="text-on-surface-variant">the silhouette.</span>
-                  </>
-                ) : (
-                  currentMeta.quote
-                )}
+                {activeSubcategory === 'tops'
+                  ? 'Silhouettes that hang right.'
+                  : activeSubcategory === 'bottoms'
+                    ? 'Proportion is everything.'
+                    : activeSubcategory === 'accessories'
+                      ? 'Detail defines the silhouette.'
+                      : currentMeta.quote}
               </h1>
               {activeSubcategory !== 'tops' &&
               activeSubcategory !== 'bottoms' &&
@@ -527,9 +509,7 @@ export function CatalogPage() {
         </section>
       ) : null}
 
-      {/* ===================================================================
-          MAIN CATALOG SECTION (All Products / Search / Category Showcase)
-         =================================================================== */}
+      {/* Main catalog section for all products, search, and category showcases */}
       <section
         id="all-products"
         aria-labelledby="catalog-products-heading"
@@ -746,7 +726,7 @@ export function CatalogPage() {
                     value={minPrice}
                     onChange={(e) => setMinPrice(e.target.value)}
                     placeholder="0"
-                    className="min-h-10 w-36 rounded-xl border border-outline bg-surface-container-lowest px-3.5 py-2 text-[13px] tabular-nums text-on-surface focus:border-on-surface focus:outline-none"
+                    className="min-h-11 w-36 rounded-xl border border-outline-variant bg-surface-container-lowest px-3.5 py-2 text-[13px] tabular-nums text-on-surface focus:border-on-surface focus-visible:ring-2 focus-visible:ring-accent/30"
                   />
                 </div>
 
@@ -765,7 +745,7 @@ export function CatalogPage() {
                     value={maxPrice}
                     onChange={(e) => setMaxPrice(e.target.value)}
                     placeholder="900000"
-                    className="min-h-10 w-36 rounded-xl border border-outline bg-surface-container-lowest px-3.5 py-2 text-[13px] tabular-nums text-on-surface focus:border-on-surface focus:outline-none"
+                    className="min-h-11 w-36 rounded-xl border border-outline-variant bg-surface-container-lowest px-3.5 py-2 text-[13px] tabular-nums text-on-surface focus:border-on-surface focus-visible:ring-2 focus-visible:ring-accent/30"
                   />
                 </div>
 
@@ -783,7 +763,7 @@ export function CatalogPage() {
                       onChange={(e) =>
                         setSortOption(e.target.value as SortOptionValue)
                       }
-                      className="min-h-10 rounded-xl border border-outline bg-surface-container-lowest px-3.5 py-2 text-[13px] text-on-surface focus:border-on-surface focus:outline-none"
+                      className="min-h-11 rounded-xl border border-outline-variant bg-surface-container-lowest px-3.5 py-2 text-[13px] text-on-surface focus:border-on-surface focus-visible:ring-2 focus-visible:ring-accent/30"
                     >
                       <option value="createdAt:DESC">Featured</option>
                       <option value="price:ASC">Price: Low to High</option>
@@ -884,7 +864,7 @@ export function CatalogPage() {
               onQuickView={setDrawerProduct}
             />
           ) : activeSubcategory === 'shoes' ? (
-            /* SHOES: Nike-Inspired Minimalist 3-Column Footwear Showcase */
+            /* Footwear architectural shelf showcase */
             <ShoesShowcase
               products={products}
               categorySlug={categorySlug}
@@ -935,7 +915,7 @@ export function CatalogPage() {
                           value={minPrice}
                           onChange={(e) => setMinPrice(e.target.value)}
                           placeholder="0"
-                          className="min-h-10 w-36 rounded-lg border border-outline bg-surface-container-lowest px-3.5 py-2 text-[13px] tabular-nums text-on-surface focus:border-on-surface focus:outline-none"
+                          className="min-h-11 w-36 rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2 text-[13px] tabular-nums text-on-surface focus:border-on-surface focus-visible:ring-2 focus-visible:ring-accent/30"
                         />
                       </div>
 
@@ -954,7 +934,7 @@ export function CatalogPage() {
                           value={maxPrice}
                           onChange={(e) => setMaxPrice(e.target.value)}
                           placeholder="900000"
-                          className="min-h-10 w-36 rounded-lg border border-outline bg-surface-container-lowest px-3.5 py-2 text-[13px] tabular-nums text-on-surface focus:border-on-surface focus:outline-none"
+                          className="min-h-11 w-36 rounded-lg border border-outline-variant bg-surface-container-lowest px-3.5 py-2 text-[13px] tabular-nums text-on-surface focus:border-on-surface focus-visible:ring-2 focus-visible:ring-accent/30"
                         />
                       </div>
 
@@ -979,8 +959,8 @@ export function CatalogPage() {
               onQuickView={setDrawerProduct}
             />
           ) : (
-            /* HOMEPAGE / ALL PRODUCTS: Clean Spacious Frameless 4-Column Grid */
-            <div className="relative z-0 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+            /* Responsive catalog grid: 1 -> 2 -> 3 (tablet) -> 4 (desktop) columns */
+            <div className="relative z-0 grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
               {products.map((product, idx) => (
                 <ScrollReveal key={product.id} delayMs={(idx % 4) * 65}>
                   <ProductCard

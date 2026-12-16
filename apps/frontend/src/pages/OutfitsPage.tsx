@@ -586,15 +586,15 @@ export function OutfitsPage() {
                 to="/"
                 className="inline-flex min-h-11 items-center rounded-full bg-primary px-6 py-2.5 text-[13px] font-medium text-on-primary hover:bg-secondary"
               >
-                Explore Catalog
+                Browse All Pieces
               </Link>
             </div>
           </div>
         </div>
       ) : (
-        /* Pure-White Seamless "Try the Look." Runway Split Stage (Blurs Behind In-Page Spotlight!) */
+        /* Pure-white split runway stage that blurs behind the in-page spotlight */
         <div
-          className={`mx-auto grid min-h-[calc(100vh-5rem)] w-full max-w-[1480px] grid-cols-1 bg-surface-container-lowest transition-[filter,opacity,transform] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] lg:grid-cols-[1fr_376px] ${
+          className={`mx-auto grid min-h-[calc(100dvh-5rem)] w-full max-w-[1480px] grid-cols-1 bg-surface-container-lowest transition-[filter,opacity,transform] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] lg:grid-cols-[1fr_376px] ${
             isFullScreen
               ? 'pointer-events-none scale-[0.985] opacity-40 blur-[10px]'
               : 'scale-100 opacity-100 blur-0'
@@ -681,7 +681,7 @@ export function OutfitsPage() {
                     data-stage-ctrl="true"
                     onClick={() => selectLookIndex(safeIndex - 1)}
                     aria-label="Previous look"
-                    className="press-scale absolute left-2 top-[46%] z-40 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-outline/70 bg-white/60 text-on-surface opacity-55 shadow-xs backdrop-blur-md transition-[opacity,background-color,color,border-color,transform,box-shadow] duration-200 hover:scale-105 hover:border-on-surface hover:bg-[#141416] hover:text-white hover:opacity-100 hover:shadow-lg sm:left-4 md:opacity-28 lg:left-5"
+                    className="press-scale absolute left-2 top-[46%] z-40 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-outline bg-white/95 text-on-surface opacity-70 shadow-xs transition-[opacity,background-color,color,border-color,transform,box-shadow] duration-200 hover:scale-105 hover:border-on-surface hover:bg-[#141416] hover:text-white hover:opacity-100 hover:shadow-lg sm:left-4 md:opacity-35 lg:left-5"
                   >
                     <span
                       className="material-symbols-outlined text-[22px]"
@@ -696,7 +696,7 @@ export function OutfitsPage() {
                     data-stage-ctrl="true"
                     onClick={() => selectLookIndex(safeIndex + 1)}
                     aria-label="Next look"
-                    className="press-scale absolute right-2 top-[46%] z-40 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-outline/70 bg-white/60 text-on-surface opacity-55 shadow-xs backdrop-blur-md transition-[opacity,background-color,color,border-color,transform,box-shadow] duration-200 hover:scale-105 hover:border-on-surface hover:bg-[#141416] hover:text-white hover:opacity-100 hover:shadow-lg sm:right-4 md:opacity-28 lg:right-5"
+                    className="press-scale absolute right-2 top-[46%] z-40 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-outline bg-white/95 text-on-surface opacity-70 shadow-xs transition-[opacity,background-color,color,border-color,transform,box-shadow] duration-200 hover:scale-105 hover:border-on-surface hover:bg-[#141416] hover:text-white hover:opacity-100 hover:shadow-lg sm:right-4 md:opacity-35 lg:right-5"
                   >
                     <span
                       className="material-symbols-outlined text-[22px]"
@@ -715,10 +715,10 @@ export function OutfitsPage() {
                       isAutoPlaying ? 'Pause look rotation' : 'Auto-play looks'
                     }
                     aria-pressed={isAutoPlaying}
-                    className={`press-scale absolute bottom-3 left-1/2 z-40 inline-flex min-h-9 -translate-x-1/2 items-center gap-1.5 rounded-full border px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] backdrop-blur-md transition-[opacity,background-color,color,border-color,transform,box-shadow] duration-200 hover:scale-105 hover:border-[#141416] hover:bg-[#141416] hover:text-white hover:opacity-100 hover:shadow-lg ${
+                    className={`press-scale absolute bottom-3 left-1/2 z-40 inline-flex min-h-11 -translate-x-1/2 items-center gap-1.5 rounded-full border px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-[opacity,background-color,color,border-color,transform,box-shadow] duration-200 hover:scale-105 hover:border-[#141416] hover:bg-[#141416] hover:text-white hover:opacity-100 hover:shadow-lg ${
                       isAutoPlaying
-                        ? 'border-[#141416]/40 bg-[#141416]/75 text-white opacity-75 md:opacity-45'
-                        : 'border-outline/70 bg-white/55 text-on-surface opacity-60 md:opacity-22'
+                        ? 'border-[#141416]/40 bg-[#141416]/90 text-white opacity-85 md:opacity-55'
+                        : 'border-outline bg-white/95 text-on-surface opacity-75 md:opacity-35'
                     }`}
                   >
                     <span
@@ -840,9 +840,9 @@ export function OutfitsPage() {
               })}
             </div>
 
-            {/* Bottom Ultra-Clean Editorial Stepper Bar */}
+            {/* Bottom editorial stepper bar */}
             <div className="relative z-20 flex items-center justify-center gap-4 pt-2">
-              <div className="flex items-center gap-3.5 overflow-x-auto px-2">
+              <div className="flex max-w-full items-center gap-3.5 overflow-x-auto px-2 pb-1">
                 {outfits.map((look, index) => {
                   const isCurrent = index === safeIndex;
                   return (
@@ -850,20 +850,20 @@ export function OutfitsPage() {
                       key={look.id}
                       type="button"
                       onClick={() => selectLookIndex(index)}
-                      className="flex min-h-9 flex-col justify-center gap-1.5 text-left"
+                      className="flex min-h-11 shrink-0 flex-col justify-center gap-1.5 text-left"
                     >
                       <span
                         className={`block h-[2px] rounded-full transition-[width,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           isCurrent
                             ? 'w-24 bg-on-surface'
-                            : 'w-7 bg-outline/80 hover:bg-on-surface-variant'
+                            : 'w-7 bg-outline-variant hover:bg-on-surface'
                         }`}
                       />
                       <span
                         className={`text-[11px] font-medium tabular-nums whitespace-nowrap transition-colors duration-200 ${
                           isCurrent
                             ? 'text-on-surface'
-                            : 'text-on-surface-variant/75 hover:text-on-surface'
+                            : 'text-on-surface-variant hover:text-on-surface'
                         }`}
                       >
                         {String(index + 1).padStart(2, '0')}
@@ -1081,7 +1081,7 @@ export function OutfitsPage() {
                 onClick={(e) => e.stopPropagation()}
                 className="relative z-30 flex items-center justify-between gap-3 px-4 py-4 sm:px-8"
               >
-                <span className="rounded-full border border-outline/80 bg-white/88 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-on-surface shadow-xs backdrop-blur-md">
+                <span className="rounded-full border border-outline bg-white/95 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-on-surface shadow-xs">
                   {String(safeIndex + 1).padStart(2, '0')} /{' '}
                   {String(outfits.length).padStart(2, '0')} · {activeOutfit.name}
                 </span>
@@ -1175,7 +1175,7 @@ export function OutfitsPage() {
                         selectLookIndex(safeIndex - 1);
                       }}
                       aria-label="Previous look"
-                      className="press-scale absolute left-4 top-1/2 z-30 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-outline/80 bg-white/70 text-on-surface opacity-55 shadow-sm backdrop-blur-md transition-[opacity,background-color,color,transform] duration-200 hover:scale-105 hover:bg-[#141416] hover:text-white hover:opacity-100 sm:left-7"
+                      className="press-scale absolute left-4 top-1/2 z-30 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-outline bg-white/95 text-on-surface opacity-70 shadow-sm transition-[opacity,background-color,color,transform] duration-200 hover:scale-105 hover:bg-[#141416] hover:text-white hover:opacity-100 sm:left-7"
                     >
                       <span
                         className="material-symbols-outlined text-[22px]"
@@ -1191,7 +1191,7 @@ export function OutfitsPage() {
                         selectLookIndex(safeIndex + 1);
                       }}
                       aria-label="Next look"
-                      className="press-scale absolute right-4 top-1/2 z-30 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-outline/80 bg-white/70 text-on-surface opacity-55 shadow-sm backdrop-blur-md transition-[opacity,background-color,color,transform] duration-200 hover:scale-105 hover:bg-[#141416] hover:text-white hover:opacity-100 sm:right-7"
+                      className="press-scale absolute right-4 top-1/2 z-30 inline-flex h-12 w-12 -translate-y-1/2 items-center justify-center rounded-full border border-outline bg-white/95 text-on-surface opacity-70 shadow-sm transition-[opacity,background-color,color,transform] duration-200 hover:scale-105 hover:bg-[#141416] hover:text-white hover:opacity-100 sm:right-7"
                     >
                       <span
                         className="material-symbols-outlined text-[22px]"
@@ -1210,7 +1210,7 @@ export function OutfitsPage() {
                 className="relative z-30 flex flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-8"
               >
                 <div className="flex items-center gap-3">
-                  <div className="inline-flex items-center gap-1 rounded-full border border-outline/80 bg-white/90 p-1 shadow-xs backdrop-blur-md">
+                  <div className="inline-flex items-center gap-1 rounded-full border border-outline bg-white/95 p-1 shadow-xs">
                     <button
                       type="button"
                       onClick={() =>

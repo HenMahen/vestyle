@@ -125,7 +125,7 @@ export function AdminReviewsPage() {
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             placeholder="Search product name, customer, or review text..."
-            className="min-h-11 flex-1 border border-outline bg-surface px-3.5 py-2 text-[14px] text-on-surface focus:border-primary focus:outline-none"
+            className="min-h-11 flex-1 border border-outline bg-surface px-3.5 py-2 text-[14px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
           />
           <button
             type="submit"
@@ -145,7 +145,7 @@ export function AdminReviewsPage() {
               );
               setPage(1);
             }}
-            className="min-h-11 border border-outline bg-surface px-3 py-2 text-[13px] text-on-surface focus:border-primary focus:outline-none"
+            className="min-h-11 border border-outline bg-surface px-3 py-2 text-[13px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
           >
             <option value="">All Ratings</option>
             {[5, 4, 3, 2, 1].map((star) => (
@@ -331,7 +331,7 @@ export function AdminReviewsPage() {
                       value={replyText}
                       onChange={(e) => setReplyText(e.target.value)}
                       placeholder="Write an official VESTYLE response..."
-                      className="w-full border border-outline bg-surface p-3 text-[13px] text-on-surface focus:border-primary focus:outline-none"
+                      className="w-full border border-outline bg-surface p-3 text-[13px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
                     />
                     <div className="flex gap-2">
                       <button

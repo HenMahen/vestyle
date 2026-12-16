@@ -3,7 +3,7 @@ export function CatalogGridSkeleton({ count = 8 }: { count?: number }) {
     <div
       role="status"
       aria-label="Loading products"
-      className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4"
+      className="grid grid-cols-1 gap-x-6 gap-y-10 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
     >
       {Array.from({ length: count }).map((_, idx) => (
         <div key={idx} className="flex flex-col gap-3">
@@ -170,6 +170,70 @@ export function ProductDetailSkeleton() {
           </div>
           <div className="boutique-shimmer mt-2 h-12 w-full rounded-full" />
         </div>
+      </div>
+    </div>
+  );
+}
+
+export function CartPageSkeleton() {
+  return (
+    <div
+      role="status"
+      aria-label="Revalidating live product prices and stock"
+      className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14"
+    >
+      <div className="flex flex-col divide-y divide-outline border-t border-b border-outline lg:col-span-8">
+        {[0, 1].map((row) => (
+          <div key={row} className="grid grid-cols-1 items-center gap-6 py-6 sm:grid-cols-12">
+            <div className="flex items-start gap-3 sm:col-span-4">
+              <div className="boutique-shimmer mt-2 h-4 w-4 rounded" />
+              <div className="boutique-shimmer aspect-[3/4] w-28 rounded-xl sm:w-full sm:max-w-[140px]" />
+            </div>
+            <div className="flex flex-col gap-3 sm:col-span-8">
+              <div className="boutique-shimmer h-3.5 w-28 rounded-full" />
+              <div className="boutique-shimmer h-6 w-3/4 rounded-lg" />
+              <div className="boutique-shimmer h-4 w-1/3 rounded-full" />
+              <div className="boutique-shimmer mt-2 h-10 w-32 rounded-full" />
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="flex flex-col gap-4 rounded-2xl bg-surface p-6 lg:col-span-4">
+        <div className="boutique-shimmer h-6 w-40 rounded-lg" />
+        <div className="boutique-shimmer h-4 w-full rounded-full" />
+        <div className="boutique-shimmer h-4 w-5/6 rounded-full" />
+        <div className="boutique-shimmer mt-2 h-8 w-1/2 rounded-lg" />
+        <div className="boutique-shimmer mt-2 h-12 w-full rounded-full" />
+      </div>
+    </div>
+  );
+}
+
+export function CheckoutPageSkeleton() {
+  return (
+    <div
+      role="status"
+      aria-label="Validating live inventory and garment prices"
+      className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14"
+    >
+      <div className="flex flex-col gap-6 lg:col-span-7">
+        <div className="boutique-shimmer h-7 w-48 rounded-lg" />
+        <div className="boutique-shimmer h-36 w-full rounded-2xl" />
+        <div className="boutique-shimmer h-7 w-44 rounded-lg" />
+        <div className="boutique-shimmer h-28 w-full rounded-2xl" />
+      </div>
+      <div className="flex flex-col gap-4 rounded-2xl bg-surface p-6 lg:col-span-5">
+        <div className="boutique-shimmer h-6 w-40 rounded-lg" />
+        {[0, 1].map((i) => (
+          <div key={i} className="flex items-center gap-3">
+            <div className="boutique-shimmer h-16 w-14 rounded-xl" />
+            <div className="flex-1 space-y-2">
+              <div className="boutique-shimmer h-4 w-3/4 rounded-full" />
+              <div className="boutique-shimmer h-3.5 w-1/3 rounded-full" />
+            </div>
+          </div>
+        ))}
+        <div className="boutique-shimmer mt-2 h-12 w-full rounded-full" />
       </div>
     </div>
   );

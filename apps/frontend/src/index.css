@@ -21,13 +21,13 @@
 
   --color-surface: #F7F7F8;
   --color-on-surface: #141416;
-  --color-on-surface-variant: #666870;
+  --color-on-surface-variant: #565861;
   --color-surface-container-lowest: #FFFFFF;
   --color-surface-container-low: #F3F4F6;
   --color-surface-container: #EAECEF;
 
   --color-outline: #E6E7EB;
-  --color-outline-variant: #D4D6DC;
+  --color-outline-variant: #8E929B;
 
   --color-error: #C81E1E;
   --color-on-error: #FFFFFF;
@@ -181,10 +181,7 @@
   transform: scale(1.03);
 }
 
-/* =========================================================================
-   COHESIVE ARCHITECTURAL 3D GALLERY WALLS (SHOES & ACCESSORIES)
-   Warm Limestone Plaster + Sculpted Walnut 3D Shelves + Recessed 3D Alcoves
-   ========================================================================= */
+/* Architectural limestone gallery walls and sculpted walnut shelves for footwear */
 .shoe-profile-img {
   transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -311,10 +308,7 @@
     0 18px 34px rgba(24, 19, 14, 0.26);
 }
 
-/* =========================================================================
-   ACCESSORIES: TRUE 3D RECESSED ARCHITECTURAL PLASTER ALCOVES
-   Carved Shadowbox Depth + Recessed Side Walls + Overhead Gallery Downlight
-   ========================================================================= */
+/* Recessed limestone plaster alcoves with overhead downlight for accessories */
 .mannequin-bust {
   filter: drop-shadow(0 12px 14px rgba(28, 24, 18, 0.18))
     drop-shadow(0 3px 5px rgba(28, 24, 18, 0.1));
@@ -454,11 +448,36 @@
 @keyframes pageEnter {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+@keyframes vestyleLetterWave {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.56;
+  }
+  38% {
+    transform: translate3d(0, -7px, 0);
+    opacity: 1;
+  }
+  72% {
+    transform: translate3d(0, 1px, 0);
+    opacity: 0.78;
+  }
+}
+
+@keyframes routeCurtainFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 
@@ -536,7 +555,25 @@
 }
 
 .motion-page-enter {
-  animation: pageEnter 420ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation: pageEnter 440ms cubic-bezier(0.22, 1, 0.36, 1) 70ms backwards;
+}
+
+.vestyle-wave-letter {
+  animation: vestyleLetterWave 1.15s cubic-bezier(0.45, 0.05, 0.55, 0.95)
+    infinite;
+  will-change: transform, opacity;
+}
+
+.route-transition-curtain {
+  animation: routeCurtainFadeIn 110ms ease-out both;
+  transition:
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.route-transition-curtain.is-leaving {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0);
 }
 
 .motion-hero-up {
@@ -609,10 +646,7 @@
   transform: scale(0.97);
 }
 
-/* =========================================================================
-   VESTYLE EDITORIAL MOTION SYSTEM
-   Opening Curtain, Boutique Shimmer, Fly-to-Bag Catch & Floating Love Pop-up
-   ========================================================================= */
+/* Editorial motion primitives: opening curtain, shimmer, bag catch, and wishlist feedback */
 @keyframes boutiqueShimmer {
   0% {
     background-position: -200% 0;

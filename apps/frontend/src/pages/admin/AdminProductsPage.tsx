@@ -729,7 +729,7 @@ export function AdminProductsPage() {
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Search product or SKU..."
-                  className="min-h-11 w-52 border border-outline bg-surface py-2 pl-9 pr-3 text-[13px] text-on-surface focus:border-primary focus:outline-none"
+                  className="min-h-11 w-52 border border-outline bg-surface py-2 pl-9 pr-3 text-[13px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
                 />
               </div>
 
@@ -742,7 +742,7 @@ export function AdminProductsPage() {
                 onChange={(e) =>
                   setStatusFilter(e.target.value as 'ALL' | ProductStatus)
                 }
-                className="min-h-11 border border-outline bg-surface px-3 py-2 text-[13px] text-on-surface focus:border-primary focus:outline-none"
+                className="min-h-11 border border-outline bg-surface px-3 py-2 text-[13px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
               >
                 <option value="ALL">All Statuses</option>
                 <option value="ACTIVE">Active</option>
@@ -864,7 +864,7 @@ export function AdminProductsPage() {
                                   e.target.value as ProductStatus,
                                 )
                               }
-                              className="min-h-10 border border-outline bg-surface-container-lowest px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.06em] text-on-surface focus:border-primary focus:outline-none"
+                              className="min-h-10 border border-outline bg-surface-container-lowest px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.06em] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
                             >
                               <option value="DRAFT">DRAFT</option>
                               <option value="ACTIVE">ACTIVE</option>
@@ -1062,6 +1062,8 @@ export function AdminProductsPage() {
                             <img
                               src={img.previewUrl}
                               alt=""
+                              width={160}
+                              height={160}
                               className="h-full w-full object-contain"
                             />
                           </button>
@@ -1135,7 +1137,7 @@ export function AdminProductsPage() {
                         applySubcategoryDefaults(nextSub?.slug);
                       }
                     }}
-                    className="min-h-11 border border-outline bg-surface-container-lowest px-3 py-2 text-[14px] text-on-surface focus:border-primary focus:outline-none"
+                    className="min-h-11 border border-outline bg-surface-container-lowest px-3 py-2 text-[14px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
                   >
                     {categories.map((cat) => (
                       <option key={cat.id} value={cat.id}>
@@ -1165,7 +1167,7 @@ export function AdminProductsPage() {
                         applySubcategoryDefaults(nextSub?.slug);
                       }
                     }}
-                    className="min-h-11 border border-outline bg-surface-container-lowest px-3 py-2 text-[14px] text-on-surface focus:border-primary focus:outline-none"
+                    className="min-h-11 border border-outline bg-surface-container-lowest px-3 py-2 text-[14px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
                   >
                     {subcategories.map((sub) => (
                       <option key={sub.id} value={sub.id}>
@@ -1190,7 +1192,7 @@ export function AdminProductsPage() {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Heavyweight Wool Coat"
-                  className="min-h-11 border border-outline bg-surface-container-lowest px-3.5 py-2 text-[14px] text-on-surface focus:border-primary focus:outline-none"
+                  className="min-h-11 border border-outline bg-surface-container-lowest px-3.5 py-2 text-[14px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
                 />
               </div>
 
@@ -1211,7 +1213,7 @@ export function AdminProductsPage() {
                     value={price}
                     onChange={(e) => setPrice(e.target.value)}
                     placeholder="750000"
-                    className="min-h-11 border border-outline bg-surface-container-lowest px-3.5 py-2 text-[14px] tabular-nums text-on-surface focus:border-primary focus:outline-none"
+                    className="min-h-11 border border-outline bg-surface-container-lowest px-3.5 py-2 text-[14px] tabular-nums text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
                   />
                 </div>
 
@@ -1228,7 +1230,7 @@ export function AdminProductsPage() {
                     onChange={(e) =>
                       setStatus(e.target.value as ProductStatus)
                     }
-                    className="min-h-11 border border-outline bg-surface-container-lowest px-3 py-2 text-[14px] text-on-surface focus:border-primary focus:outline-none"
+                    className="min-h-11 border border-outline bg-surface-container-lowest px-3 py-2 text-[14px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
                   >
                     <option value="ACTIVE">ACTIVE (Live in Store)</option>
                     <option value="DRAFT">DRAFT</option>
@@ -1251,7 +1253,7 @@ export function AdminProductsPage() {
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   placeholder="Fabric weight, fit silhouette, and garment details"
-                  className="border border-outline bg-surface-container-lowest px-3.5 py-2.5 text-[14px] text-on-surface focus:border-primary focus:outline-none"
+                  className="border border-outline bg-surface-container-lowest px-3.5 py-2.5 text-[14px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
                 />
               </div>
             </div>
@@ -1301,7 +1303,7 @@ export function AdminProductsPage() {
                     }}
                     placeholder="Add custom size (e.g. XL, XXL, 44)"
                     aria-label="Custom size"
-                    className="min-h-10 flex-1 border border-outline bg-surface-container-lowest px-3 py-1.5 text-[12px] text-on-surface focus:border-primary focus:outline-none"
+                    className="min-h-10 flex-1 border border-outline bg-surface-container-lowest px-3 py-1.5 text-[12px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
                   />
                   <button
                     type="button"
@@ -1326,7 +1328,7 @@ export function AdminProductsPage() {
                       value={quickColor}
                       onChange={(e) => setQuickColor(e.target.value)}
                       placeholder="e.g. Black, Ivory, Navy"
-                      className="min-h-11 border border-outline bg-surface-container-lowest px-3.5 py-2 text-[13px] text-on-surface focus:border-primary focus:outline-none"
+                      className="min-h-11 border border-outline bg-surface-container-lowest px-3.5 py-2 text-[13px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
                     />
                   </div>
                   <div className="flex flex-col gap-1.5">
@@ -1342,7 +1344,7 @@ export function AdminProductsPage() {
                       min={0}
                       value={quickStockPerSize}
                       onChange={(e) => setQuickStockPerSize(e.target.value)}
-                      className="min-h-11 border border-outline bg-surface-container-lowest px-3.5 py-2 text-[13px] tabular-nums text-on-surface focus:border-primary focus:outline-none"
+                      className="min-h-11 border border-outline bg-surface-container-lowest px-3.5 py-2 text-[13px] tabular-nums text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
                     />
                   </div>
                 </div>
@@ -1500,7 +1502,7 @@ export function AdminProductsPage() {
                     onChange={(e) => setVariantColor(e.target.value)}
                     placeholder="Color (e.g. Ivory)"
                     aria-label="Variant color"
-                    className="min-h-11 border border-outline bg-surface-container-lowest px-3 py-1.5 text-[13px] text-on-surface focus:border-primary focus:outline-none"
+                    className="min-h-11 border border-outline bg-surface-container-lowest px-3 py-1.5 text-[13px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
                   />
                   <input
                     type="text"
@@ -1508,7 +1510,7 @@ export function AdminProductsPage() {
                     onChange={(e) => setVariantSize(e.target.value)}
                     placeholder="Size (e.g. M)"
                     aria-label="Variant size"
-                    className="min-h-11 border border-outline bg-surface-container-lowest px-3 py-1.5 text-[13px] text-on-surface focus:border-primary focus:outline-none"
+                    className="min-h-11 border border-outline bg-surface-container-lowest px-3 py-1.5 text-[13px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
                   />
                   <input
                     type="text"
@@ -1516,7 +1518,7 @@ export function AdminProductsPage() {
                     onChange={(e) => setVariantSku(e.target.value)}
                     placeholder="SKU (optional)"
                     aria-label="Variant SKU"
-                    className="min-h-11 border border-outline bg-surface-container-lowest px-3 py-1.5 text-[13px] text-on-surface focus:border-primary focus:outline-none"
+                    className="min-h-11 border border-outline bg-surface-container-lowest px-3 py-1.5 text-[13px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
                   />
                   <input
                     type="number"
@@ -1525,7 +1527,7 @@ export function AdminProductsPage() {
                     onChange={(e) => setVariantStock(e.target.value)}
                     placeholder="Stock"
                     aria-label="Variant initial stock"
-                    className="min-h-11 border border-outline bg-surface-container-lowest px-3 py-1.5 text-[13px] tabular-nums text-on-surface focus:border-primary focus:outline-none"
+                    className="min-h-11 border border-outline bg-surface-container-lowest px-3 py-1.5 text-[13px] tabular-nums text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
                   />
                   <input
                     type="number"
@@ -1535,7 +1537,7 @@ export function AdminProductsPage() {
                     onChange={(e) => setVariantPrice(e.target.value)}
                     placeholder="Price override in IDR (optional)"
                     aria-label="Variant price override"
-                    className="col-span-2 min-h-11 border border-outline bg-surface-container-lowest px-3 py-1.5 text-[13px] tabular-nums text-on-surface focus:border-primary focus:outline-none"
+                    className="col-span-2 min-h-11 border border-outline bg-surface-container-lowest px-3 py-1.5 text-[13px] tabular-nums text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
                   />
                   <button
                     type="submit"

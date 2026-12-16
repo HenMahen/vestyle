@@ -167,17 +167,14 @@ export function AdminSettingsPage() {
 
   return (
     <div className="mx-auto flex max-w-[1440px] flex-col gap-8 p-4 md:p-8">
-      {/* Top Header matching docs/design-reference/admin/admin-setting-UI.html */}
+      {/* Settings page header */}
       <header className="border-b border-outline pb-6">
-        <span className="text-[11px] font-medium uppercase tracking-[1.2px] text-primary">
-          Console Preferences
-        </span>
-        <h1 className="mt-1 font-headline text-[32px] font-medium leading-[1.15] text-on-surface md:text-[36px]">
+        <h1 className="font-headline text-[32px] font-semibold leading-[1.15] tracking-[-0.02em] text-on-surface md:text-[36px]">
           Admin Settings
         </h1>
       </header>
 
-      {/* Balanced 6/6 Grid matching admin-setting-UI.html */}
+      {/* Two-column settings layout */}
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
         {/* Left Column: Admin Profile & Change Password */}
         <div className="flex flex-col gap-6 lg:col-span-6">

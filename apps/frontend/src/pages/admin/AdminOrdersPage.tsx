@@ -259,7 +259,7 @@ export function AdminOrdersPage() {
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Search order ID, customer name, or email..."
-                className="min-h-11 flex-1 border border-outline bg-surface px-3.5 py-2 text-[14px] text-on-surface focus:border-primary focus:outline-none"
+                className="min-h-11 flex-1 border border-outline bg-surface px-3.5 py-2 text-[14px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
               />
               <button
                 type="submit"
@@ -582,7 +582,7 @@ export function AdminOrdersPage() {
                           value={adminNote}
                           onChange={(e) => setAdminNote(e.target.value)}
                           placeholder="Add internal or customer-facing decision note..."
-                          className="mt-1.5 w-full border border-outline bg-surface-container-lowest p-2.5 text-[13px] text-on-surface focus:border-primary focus:outline-none"
+                          className="mt-1.5 w-full border border-outline bg-surface-container-lowest p-2.5 text-[13px] text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-accent/30"
                         />
                       </div>
 

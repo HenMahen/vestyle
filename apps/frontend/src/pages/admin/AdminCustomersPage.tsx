@@ -61,16 +61,11 @@ export function AdminCustomersPage() {
 
   return (
     <div className="mx-auto flex max-w-[1440px] flex-col gap-8 p-4 md:p-8">
-      {/* Top Header matching docs/design-reference/admin/customer-UI.html */}
+      {/* Customers page header */}
       <header className="flex flex-col justify-between gap-4 border-b border-outline pb-6 sm:flex-row sm:items-end">
-        <div className="flex flex-col gap-1">
-          <span className="text-[11px] font-medium uppercase tracking-[1.2px] text-primary">
-            Clientele Directory
-          </span>
-          <h1 className="font-headline text-[32px] font-medium leading-[1.15] text-on-surface md:text-[36px]">
-            Customer Management
-          </h1>
-        </div>
+        <h1 className="font-headline text-[32px] font-semibold leading-[1.15] tracking-[-0.02em] text-on-surface md:text-[36px]">
+          Customer Management
+        </h1>
 
         <form onSubmit={handleSearch} className="flex items-center gap-2">
           <label htmlFor="admin-customer-search" className="sr-only">

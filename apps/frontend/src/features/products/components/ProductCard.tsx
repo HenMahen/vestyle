@@ -20,14 +20,15 @@ interface ProductCardProps {
 export function ProductCard({ product, onQuickView }: ProductCardProps) {
   const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
-  const wishlistItems = useWishlistStore((state) => state.items);
+  const isSaved = useWishlistStore((state) =>
+    state.items.some((item) => item.productId === product.id),
+  );
   const toggleWishlist = useWishlistStore((state) => state.toggleItem);
   const triggerWishlistLove = useMotionStore(
     (state) => state.triggerWishlistLove,
   );
   const pushToast = useToastStore((state) => state.pushToast);
 
-  const isSaved = wishlistItems.some((item) => item.productId === product.id);
   const primaryImage =
     product.images.find((img) => img.isPrimary) ?? product.images[0] ?? null;
   const imageUrl = resolveAssetUrl(primaryImage?.url);
@@ -126,14 +127,14 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
               : `Save ${product.name} to wishlist`
           }
           aria-pressed={isSaved}
-          className={`press-scale absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface-container-lowest/90 shadow-sm backdrop-blur-sm transition-opacity duration-150 hover:bg-surface-container-lowest focus-visible:opacity-100 ${
+          className={`press-scale absolute right-2.5 top-2.5 inline-flex h-11 w-11 items-center justify-center rounded-full bg-surface-container-lowest/95 shadow-sm transition-opacity duration-150 hover:bg-surface-container-lowest focus-visible:opacity-100 ${
             isSaved
-              ? 'text-[#D9385A] opacity-100'
-              : 'text-on-surface opacity-0 group-hover:opacity-100'
+              ? 'text-[#BE2447] opacity-100'
+              : 'text-on-surface opacity-100 md:opacity-0 md:group-hover:opacity-100'
           }`}
         >
           <span
-            className="material-symbols-outlined text-[18px]"
+            className="material-symbols-outlined text-[19px]"
             aria-hidden="true"
             style={isSaved ? { fontVariationSettings: "'FILL' 1" } : undefined}
           >
@@ -141,11 +142,11 @@ export function ProductCard({ product, onQuickView }: ProductCardProps) {
           </span>
         </button>
 
-        <div className="pointer-events-none absolute inset-x-3 bottom-3 flex justify-center opacity-0 transition-opacity duration-200 group-focus-within:opacity-100 group-hover:opacity-100">
+        <div className="pointer-events-none absolute inset-x-3 bottom-3 flex justify-center opacity-100 transition-opacity duration-200 md:opacity-0 md:group-focus-within:opacity-100 md:group-hover:opacity-100">
           <button
             type="button"
             onClick={() => onQuickView(product)}
-            className="press-scale pointer-events-auto inline-flex min-h-10 items-center gap-1.5 rounded-full bg-primary/95 px-4 py-2 text-[12px] font-medium text-on-primary shadow-md backdrop-blur-sm hover:bg-secondary"
+            className="press-scale pointer-events-auto inline-flex min-h-11 items-center gap-1.5 rounded-full bg-primary px-4 py-2 text-[12px] font-medium text-on-primary shadow-md hover:bg-secondary"
           >
             <span>Quick View</span>
             <span

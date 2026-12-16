@@ -455,6 +455,8 @@ export function AccessoriesShowcase({
                   key={`${focusedProduct.id}-${activeAngleIdx}`}
                   src={focusedImageUrl}
                   alt={focusedProduct.name}
+                  width={560}
+                  height={560}
                   draggable={false}
                   className="rail-garment-shadow-active relative z-10 h-[250px] w-auto max-w-[290px] object-contain sm:h-[315px] sm:max-w-[350px]"
                 />
@@ -639,9 +641,7 @@ export function AccessoriesShowcase({
         })}
       </div>
 
-      {/* =====================================================================
-          COHESIVE WARM LIMESTONE 3D RECESSED ARCHITECTURAL ALCOVES WALL
-         ===================================================================== */}
+      {/* Warm limestone recessed architectural alcoves gallery */}
       {filteredItems.length === 0 ? (
         <div className="rounded-2xl bg-surface p-12 text-center">
           <p className="font-headline text-[20px] font-semibold text-on-surface">
@@ -650,24 +650,18 @@ export function AccessoriesShowcase({
           <button
             type="button"
             onClick={() => setActiveGroup('all')}
-            className="mt-4 inline-flex min-h-10 items-center rounded-full bg-primary px-5 py-2 text-[12px] font-medium text-on-primary hover:bg-secondary"
+            className="mt-4 inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2 text-[12px] font-medium text-on-primary hover:bg-secondary"
           >
             Show All Pieces
           </button>
         </div>
       ) : (
         <div className="boutique-wall-stage relative overflow-hidden rounded-[28px] border border-[#E5E1D8] px-4 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
-          {/* Top Gallery Header */}
+          {/* Top gallery header */}
           <div className="mb-8 flex flex-wrap items-center justify-between gap-2 border-b border-[#DED9CE] pb-4">
-            <div className="flex items-center gap-2.5">
-              <span
-                aria-hidden="true"
-                className="h-2 w-2 rounded-full bg-[#5C412E]"
-              />
-              <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-on-surface">
-                VESTYLE Atelier Alcoves · Recessed Gallery Display
-              </span>
-            </div>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-on-surface">
+              VESTYLE Atelier Alcoves · Recessed Gallery Display
+            </span>
             <span className="text-[11px] tracking-[0.04em] text-on-surface-variant">
               {filteredItems.length}{' '}
               {filteredItems.length === 1 ? 'piece' : 'pieces'} · Click any alcove to inspect
@@ -692,7 +686,7 @@ export function AccessoriesShowcase({
                 >
                   {/* Carved 3D Architectural Shadowbox Niche with Stone Plinth */}
                   <div className="alcove-niche-3d relative flex aspect-[4/5] w-full flex-col justify-between overflow-hidden rounded-2xl border border-[#D4CFC4] transition-colors duration-300 group-hover:border-[#AEA79A]">
-                    {/* Top-Left Subtle Wishlist Heart */}
+                    {/* Top-left wishlist heart */}
                     <button
                       type="button"
                       onClick={(e) => handleWishlistToggle(product, e)}
@@ -702,14 +696,14 @@ export function AccessoriesShowcase({
                           : `Save ${product.name} to wishlist`
                       }
                       aria-pressed={isSaved}
-                      className={`press-scale absolute top-2.5 left-2.5 z-20 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#D8D3C9] bg-white/90 shadow-xs transition-opacity duration-150 hover:border-on-surface focus-visible:opacity-100 ${
+                      className={`press-scale absolute top-2 left-2 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#D8D3C9] bg-white/95 shadow-xs transition-opacity duration-150 hover:border-on-surface focus-visible:opacity-100 ${
                         isSaved
-                          ? 'text-[#D9385A] opacity-100'
-                          : 'text-on-surface opacity-0 group-hover:opacity-100'
+                          ? 'text-[#BE2447] opacity-100'
+                          : 'text-on-surface opacity-100 md:opacity-0 md:group-hover:opacity-100'
                       }`}
                     >
                       <span
-                        className="material-symbols-outlined text-[15px]"
+                        className="material-symbols-outlined text-[18px]"
                         aria-hidden="true"
                         style={
                           isSaved
@@ -721,17 +715,17 @@ export function AccessoriesShowcase({
                       </span>
                     </button>
 
-                    {/* Top-Right Subtle Category Eyebrow */}
-                    <span className="pointer-events-none absolute top-3 right-3 z-10 rounded-full border border-[#D4CFC4] bg-white/80 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.11em] text-on-surface-variant">
+                    {/* Top-right category eyebrow */}
+                    <span className="pointer-events-none absolute top-3 right-3 z-10 rounded-full border border-[#D4CFC4] bg-white/90 px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.11em] text-on-surface-variant">
                       {meta.eyebrow}
                     </span>
 
-                    {/* Clickable Spotlight Display Interior */}
+                    {/* Clickable display interior */}
                     <button
                       type="button"
                       onClick={() => setFocusedIndex(index)}
                       aria-label={`Inspect ${product.name} in alcove`}
-                      className="relative z-10 flex flex-1 w-full items-end justify-center bg-transparent px-4 pt-9 pb-1 focus:outline-none"
+                      className="relative z-10 flex flex-1 w-full items-end justify-center rounded-xl bg-transparent px-4 pt-9 pb-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                     >
                       {/* Grounded Contact Shadow on Plinth Surface */}
                       <div

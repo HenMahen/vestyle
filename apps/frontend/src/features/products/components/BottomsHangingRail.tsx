@@ -532,7 +532,7 @@ export function BottomsHangingRail({
                         : `Focus ${product.name}`
                     }
                     aria-pressed={isCentered}
-                    className="group relative flex flex-col items-center bg-transparent focus:outline-none"
+                    className="group relative flex flex-col items-center rounded-xl bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4"
                   >
                     <TrouserClipHanger
                       widthPx={hangerWidth}
@@ -553,6 +553,8 @@ export function BottomsHangingRail({
                       <img
                         src={garmentSrc}
                         alt={product.name}
+                        width={460}
+                        height={640}
                         draggable={false}
                         loading={absD <= 2.5 ? 'eager' : 'lazy'}
                         style={{
@@ -754,6 +756,8 @@ export function BottomsHangingRail({
                           key={`${activeProduct.id}-${activeAngleIdx}`}
                           src={focusedGarmentSrc}
                           alt={`${activeProduct.name}${activeAngleIdx === 1 ? ' back view' : ''}`}
+                          width={520}
+                          height={690}
                           draggable={false}
                           style={{
                             marginTop:

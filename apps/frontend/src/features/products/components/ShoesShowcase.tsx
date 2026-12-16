@@ -300,6 +300,8 @@ export function ShoesShowcase({
                   key={`${focusedProduct.id}-${activeAngleIdx}`}
                   src={focusedImageUrl}
                   alt={focusedProduct.name}
+                  width={560}
+                  height={560}
                   draggable={false}
                   className="rail-garment-shadow-active relative z-10 h-[240px] w-auto max-w-[290px] object-contain sm:h-[310px] sm:max-w-[360px]"
                 />
@@ -599,24 +601,15 @@ export function ShoesShowcase({
       {/* Collapsible Advanced Filters Slot Directly Below + Filter */}
       {filterPanel}
 
-      {/* =====================================================================
-          COHESIVE WARM LIMESTONE 3D ARCHITECTURAL FOOTWEAR WALL
-          Continuous 3D Sculpted Walnut Shelves + Grounded Contact Shadows
-         ===================================================================== */}
+      {/* Warm limestone architectural footwear wall with walnut shelves */}
       <div className="boutique-wall-stage relative overflow-hidden rounded-[28px] border border-[#E5E1D8] px-4 py-7 sm:px-8 sm:py-9 lg:px-10 lg:py-10">
-        {/* Top Gallery Wall Header Strip */}
+        {/* Top gallery wall header strip */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-2 border-b border-[#DED9CE] pb-4">
-          <div className="flex items-center gap-2.5">
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full bg-[#5C412E]"
-            />
-            <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-on-surface">
-              VESTYLE Footwear Wall · Architectural Walnut Shelves
-            </span>
-          </div>
+          <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-on-surface">
+            VESTYLE Footwear Wall · Architectural Walnut Shelves
+          </span>
           <span className="text-[11px] tracking-[0.04em] text-on-surface-variant">
-            {products.length} {products.length === 1 ? 'pair' : 'pairs'} · Click any shoe to inspect on pedestal
+            {products.length} {products.length === 1 ? 'pair' : 'pairs'} · Click any shoe to inspect
           </span>
         </div>
 
@@ -652,7 +645,7 @@ export function ShoesShowcase({
                         </span>
                       ) : null}
 
-                      {/* Top-Left Wishlist Heart */}
+                      {/* Top-left wishlist heart */}
                       <button
                         type="button"
                         onClick={(e) => handleWishlistToggle(product, e)}
@@ -662,14 +655,14 @@ export function ShoesShowcase({
                             : `Save ${product.name} to wishlist`
                         }
                         aria-pressed={isSaved}
-                        className={`press-scale absolute top-0 left-0 z-20 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#DBD6CB] bg-white/90 shadow-xs transition-opacity duration-150 hover:border-on-surface focus-visible:opacity-100 ${
+                        className={`press-scale absolute top-0 left-0 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#DBD6CB] bg-white/95 shadow-xs transition-opacity duration-150 hover:border-on-surface focus-visible:opacity-100 ${
                           isSaved
-                            ? 'text-[#D9385A] opacity-100'
-                            : 'text-on-surface opacity-0 group-hover:opacity-100'
+                            ? 'text-[#BE2447] opacity-100'
+                            : 'text-on-surface opacity-100 md:opacity-0 md:group-hover:opacity-100'
                         }`}
                       >
                         <span
-                          className="material-symbols-outlined text-[16px]"
+                          className="material-symbols-outlined text-[18px]"
                           aria-hidden="true"
                           style={
                             isSaved
@@ -681,7 +674,7 @@ export function ShoesShowcase({
                         </span>
                       </button>
 
-                      {/* Grounded Sole Contact Shadow Right on Top Shelf Plane */}
+                      {/* Grounded sole contact shadow */}
                       <div
                         aria-hidden="true"
                         className="shoe-sole-shadow pointer-events-none absolute bottom-1 left-1/2 h-4 w-[72%] -translate-x-1/2 rounded-full"
@@ -691,7 +684,7 @@ export function ShoesShowcase({
                         type="button"
                         onClick={() => setFocusedIndex(globalIdx)}
                         aria-label={`Inspect ${product.name}`}
-                        className="relative z-10 flex h-full w-full items-end justify-center bg-transparent pb-1.5 focus:outline-none"
+                        className="relative z-10 flex h-full w-full items-end justify-center rounded-xl bg-transparent pb-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                       >
                         {imageUrl ? (
                           <img
@@ -788,7 +781,7 @@ export function ShoesShowcase({
                     type="button"
                     onClick={() => setFocusedIndex(index)}
                     aria-label={`Inspect ${product.name}`}
-                    className="relative z-10 flex h-full w-full items-end justify-center bg-transparent pb-1 focus:outline-none"
+                    className="relative z-10 flex h-full w-full items-end justify-center rounded-xl bg-transparent pb-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
                   >
                     {imageUrl ? (
                       <img

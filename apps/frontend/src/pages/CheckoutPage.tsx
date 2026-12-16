@@ -6,6 +6,7 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
+import { CheckoutPageSkeleton } from '@/components/shared/CatalogSkeletons';
 import { ToastContainer } from '@/components/shared/ToastContainer';
 import { createAddress, fetchMyAddresses } from '@/services/addresses.service';
 import { ApiClientError } from '@/services/api-client';
@@ -316,7 +317,7 @@ export function CheckoutPage() {
 
   return (
     <div className="min-h-screen flex flex-col bg-surface-container-lowest text-on-surface">
-      {/* Focused Checkout Header (matching checkout-UI.html) */}
+      {/* Focused checkout header */}
       <header className="sticky top-0 z-30 w-full border-b border-outline bg-surface-container-lowest">
         <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-12">
           <Link
@@ -355,27 +356,25 @@ export function CheckoutPage() {
 
       <main className="mx-auto w-full max-w-[1440px] flex-1 px-4 py-10 sm:px-8 lg:px-12 lg:py-12">
         <div className="mb-10 flex flex-col gap-1 border-b border-outline pb-6">
-          <span className="text-[11px] font-medium uppercase tracking-[1.2px] text-primary">
-            Simulated Order Flow
+          <span className="text-[11px] font-medium uppercase tracking-[1.2px] text-on-surface-variant">
+            Midtrans Sandbox Checkout
           </span>
-          <h1 className="font-headline text-[36px] font-normal leading-[1.1] text-on-surface md:text-[52px]">
+          <h1 className="font-headline text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-on-surface md:text-[44px]">
             Checkout
           </h1>
         </div>
 
         {isProductsLoading ? (
-          <p role="status" className="text-[14px] text-on-surface-variant">
-            Validating live inventory and garment prices...
-          </p>
+          <CheckoutPageSkeleton />
         ) : checkoutItems.length === 0 ? (
-          <div className="flex flex-col items-center gap-4 border border-outline bg-surface p-12 text-center">
+          <div className="flex flex-col items-center gap-4 rounded-2xl border border-outline bg-surface p-12 text-center">
             <span
               className="material-symbols-outlined text-[36px] text-on-surface-variant"
               aria-hidden="true"
             >
               shopping_bag
             </span>
-            <h2 className="font-headline text-[28px] font-medium text-on-surface">
+            <h2 className="font-headline text-[24px] font-semibold text-on-surface">
               No eligible items selected for checkout
             </h2>
             <p className="max-w-md text-[14px] text-on-surface-variant">
@@ -384,19 +383,19 @@ export function CheckoutPage() {
             </p>
             <Link
               to="/cart"
-              className="mt-2 inline-flex min-h-12 items-center bg-primary px-8 py-3 text-[13px] font-medium uppercase tracking-[0.08em] text-on-primary transition-colors duration-150 hover:bg-secondary"
+              className="mt-2 inline-flex min-h-12 items-center rounded-full bg-primary px-8 py-3 text-[13px] font-medium uppercase tracking-[0.08em] text-on-primary transition-colors duration-150 hover:bg-secondary"
             >
               Return to Cart
             </Link>
           </div>
         ) : (
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
-            {/* LEFT COLUMN: 3 Steps */}
+            {/* Checkout steps */}
             <div className="flex flex-col gap-12 lg:col-span-7">
               {skippedOutOfStockCount > 0 ? (
                 <div
                   role="status"
-                  className="border border-error bg-surface px-4 py-3 text-[13px] text-error"
+                  className="rounded-xl border border-error/40 bg-surface px-4 py-3 text-[13px] text-error"
                 >
                   {skippedOutOfStockCount} selected cart item
                   {skippedOutOfStockCount === 1 ? ' is' : 's are'} currently out
@@ -451,7 +450,7 @@ export function CheckoutPage() {
                     Unable to load saved addresses. Add a new address below.
                   </p>
                 ) : addresses.length === 0 && !showAddAddress ? (
-                  <div className="border border-outline bg-surface p-5 text-[14px] text-on-surface-variant">
+                  <div className="rounded-2xl border border-outline bg-surface p-5 text-[14px] text-on-surface-variant">
                     <p>
                       You have no saved shipping addresses yet. Add a delivery
                       address to continue checkout.
@@ -459,7 +458,7 @@ export function CheckoutPage() {
                     <button
                       type="button"
                       onClick={() => setShowAddAddress(true)}
-                      className="mt-4 inline-flex min-h-11 items-center bg-primary px-5 py-2 text-[12px] font-medium uppercase tracking-[0.08em] text-on-primary hover:bg-secondary"
+                      className="mt-4 inline-flex min-h-11 items-center rounded-full bg-primary px-5 py-2 text-[12px] font-medium uppercase tracking-[0.08em] text-on-primary hover:bg-secondary"
                     >
                       Add Shipping Address
                     </button>
@@ -475,7 +474,7 @@ export function CheckoutPage() {
                       return (
                         <label
                           key={address.id}
-                          className={`flex cursor-pointer items-start gap-3 border p-4 transition-colors duration-150 ${
+                          className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition-colors duration-150 ${
                             isSelected
                               ? 'border-on-surface bg-surface'
                               : 'border-outline bg-surface-container-lowest hover:border-on-surface'
@@ -495,7 +494,7 @@ export function CheckoutPage() {
                                 {address.label}
                               </span>
                               {address.isDefault ? (
-                                <span className="bg-primary px-2 py-0.5 text-[10px] font-medium uppercase tracking-[1px] text-on-primary">
+                                <span className="rounded-full bg-primary px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[1px] text-on-primary">
                                   Default
                                 </span>
                               ) : null}
@@ -520,7 +519,7 @@ export function CheckoutPage() {
                 {showAddAddress ? (
                   <form
                     onSubmit={handleSaveNewAddress}
-                    className="border border-outline bg-surface p-6"
+                    className="rounded-2xl border border-outline bg-surface p-6"
                   >
                     <h3 className="text-[11px] font-medium uppercase tracking-[1.2px] text-primary">
                       New Shipping Address
@@ -529,7 +528,7 @@ export function CheckoutPage() {
                     {addressFormError ? (
                       <p
                         role="alert"
-                        className="mt-3 border border-error bg-surface-container-lowest px-3.5 py-2.5 text-[13px] text-error"
+                        className="mt-3 rounded-xl border border-error/40 bg-surface-container-lowest px-3.5 py-2.5 text-[13px] text-error"
                       >
                         {addressFormError}
                       </p>
@@ -555,7 +554,7 @@ export function CheckoutPage() {
                             }))
                           }
                           placeholder="Home or Office"
-                          className="min-h-11 border border-outline bg-surface-container-lowest px-4 py-2 text-[14px] text-on-surface focus:border-on-surface"
+                          className="min-h-11 rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-2 text-[14px] text-on-surface focus:border-on-surface"
                         />
                       </div>
 
@@ -578,7 +577,7 @@ export function CheckoutPage() {
                             }))
                           }
                           placeholder="Full name"
-                          className="min-h-11 border border-outline bg-surface-container-lowest px-4 py-2 text-[14px] text-on-surface focus:border-on-surface"
+                          className="min-h-11 rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-2 text-[14px] text-on-surface focus:border-on-surface"
                         />
                       </div>
 
@@ -601,7 +600,7 @@ export function CheckoutPage() {
                             }))
                           }
                           placeholder="+62 812..."
-                          className="min-h-11 border border-outline bg-surface-container-lowest px-4 py-2 text-[14px] tabular-nums text-on-surface focus:border-on-surface"
+                          className="min-h-11 rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-2 text-[14px] tabular-nums text-on-surface focus:border-on-surface"
                         />
                       </div>
 
@@ -626,7 +625,7 @@ export function CheckoutPage() {
                             }))
                           }
                           placeholder="12190"
-                          className="min-h-11 border border-outline bg-surface-container-lowest px-4 py-2 text-[14px] tabular-nums text-on-surface focus:border-on-surface"
+                          className="min-h-11 rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-2 text-[14px] tabular-nums text-on-surface focus:border-on-surface"
                         />
                       </div>
 
@@ -649,7 +648,7 @@ export function CheckoutPage() {
                             }))
                           }
                           placeholder="Street name, house number, district"
-                          className="min-h-11 border border-outline bg-surface-container-lowest px-4 py-2 text-[14px] text-on-surface focus:border-on-surface"
+                          className="min-h-11 rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-2 text-[14px] text-on-surface focus:border-on-surface"
                         />
                       </div>
 
@@ -672,7 +671,7 @@ export function CheckoutPage() {
                             }))
                           }
                           placeholder="Jakarta Selatan"
-                          className="min-h-11 border border-outline bg-surface-container-lowest px-4 py-2 text-[14px] text-on-surface focus:border-on-surface"
+                          className="min-h-11 rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-2 text-[14px] text-on-surface focus:border-on-surface"
                         />
                       </div>
 
@@ -695,7 +694,7 @@ export function CheckoutPage() {
                             }))
                           }
                           placeholder="DKI Jakarta"
-                          className="min-h-11 border border-outline bg-surface-container-lowest px-4 py-2 text-[14px] text-on-surface focus:border-on-surface"
+                          className="min-h-11 rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-2 text-[14px] text-on-surface focus:border-on-surface"
                         />
                       </div>
                     </div>
@@ -704,14 +703,14 @@ export function CheckoutPage() {
                       <button
                         type="button"
                         onClick={() => setShowAddAddress(false)}
-                        className="min-h-11 border border-outline bg-surface-container-lowest px-5 py-2 text-[12px] font-medium uppercase tracking-[0.06em] text-on-surface hover:border-on-surface"
+                        className="min-h-11 rounded-full border border-outline bg-surface-container-lowest px-5 py-2 text-[12px] font-medium uppercase tracking-[0.06em] text-on-surface hover:border-on-surface"
                       >
                         Cancel
                       </button>
                       <button
                         type="submit"
                         disabled={createAddressMutation.isPending}
-                        className="min-h-11 bg-primary px-6 py-2 text-[12px] font-medium uppercase tracking-[0.08em] text-on-primary hover:bg-secondary disabled:opacity-50"
+                        className="min-h-11 rounded-full bg-primary px-6 py-2 text-[12px] font-medium uppercase tracking-[0.08em] text-on-primary hover:bg-secondary disabled:opacity-50"
                       >
                         {createAddressMutation.isPending
                           ? 'Saving...'
@@ -739,7 +738,7 @@ export function CheckoutPage() {
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between gap-4 border border-on-surface bg-surface p-5">
+                <div className="flex items-center justify-between gap-4 rounded-2xl border border-on-surface bg-surface p-5">
                   <div className="flex flex-col gap-0.5">
                     <span className="text-[15px] font-medium text-on-surface">
                       Standard Flat Rate Delivery
@@ -755,7 +754,7 @@ export function CheckoutPage() {
                 </div>
               </section>
 
-              {/* 3. Payment Method (Simulated MVP Channels matching checkout-UI.html tabs) */}
+              {/* Payment method channels */}
               <section
                 aria-labelledby="step-payment-heading"
                 className="flex flex-col gap-5"
@@ -785,7 +784,7 @@ export function CheckoutPage() {
                       setPaymentMethod('E_WALLET');
                       setSimulatedChannel('QRIS');
                     }}
-                    className={`min-h-12 border px-4 py-2.5 text-[12px] font-medium uppercase tracking-[0.08em] transition-colors duration-150 ${
+                    className={`min-h-12 rounded-xl border px-4 py-2.5 text-[12px] font-medium uppercase tracking-[0.08em] transition-colors duration-150 ${
                       paymentMethod === 'E_WALLET'
                         ? 'border-on-surface bg-secondary text-on-secondary'
                         : 'border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface'
@@ -802,7 +801,7 @@ export function CheckoutPage() {
                       setPaymentMethod('BANK_TRANSFER');
                       setSimulatedChannel('BCA');
                     }}
-                    className={`min-h-12 border px-4 py-2.5 text-[12px] font-medium uppercase tracking-[0.08em] transition-colors duration-150 ${
+                    className={`min-h-12 rounded-xl border px-4 py-2.5 text-[12px] font-medium uppercase tracking-[0.08em] transition-colors duration-150 ${
                       paymentMethod === 'BANK_TRANSFER'
                         ? 'border-on-surface bg-secondary text-on-secondary'
                         : 'border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface'
@@ -812,14 +811,14 @@ export function CheckoutPage() {
                   </button>
                 </div>
 
-                <div className="flex flex-col gap-4 border border-outline bg-surface-container-lowest p-6">
+                <div className="flex flex-col gap-4 rounded-2xl border border-outline bg-surface-container-lowest p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[11px] font-medium uppercase tracking-[1.1px] text-on-surface-variant">
                       {paymentMethod === 'E_WALLET'
                         ? 'Preferred Midtrans QRIS / Digital Wallet'
                         : 'Preferred Midtrans Virtual Account Bank'}
                     </span>
-                    <span className="bg-primary-container px-2.5 py-1 text-[10px] font-medium uppercase tracking-[1px] text-on-primary-container">
+                    <span className="rounded-full bg-primary-container px-2.5 py-1 text-[10px] font-medium uppercase tracking-[1px] text-on-primary-container">
                       Midtrans Sandbox
                     </span>
                   </div>
@@ -835,7 +834,7 @@ export function CheckoutPage() {
                           key={channel}
                           type="button"
                           onClick={() => setSimulatedChannel(channel)}
-                          className={`min-h-11 border px-3 py-2 text-[12px] font-medium uppercase tracking-[0.06em] transition-colors duration-150 ${
+                          className={`min-h-11 rounded-xl border px-3 py-2 text-[12px] font-medium uppercase tracking-[0.06em] transition-colors duration-150 ${
                             active
                               ? 'border-on-surface bg-surface text-on-surface'
                               : 'border-outline bg-surface-container-lowest text-on-surface-variant hover:border-on-surface hover:text-on-surface'
@@ -868,10 +867,10 @@ export function CheckoutPage() {
               </section>
             </div>
 
-            {/* RIGHT COLUMN: Warm Ivory Sticky Order Summary (matching checkout-UI.html) */}
+            {/* Sticky order summary */}
             <aside
               aria-labelledby="checkout-summary-heading"
-              className="sticky top-28 flex flex-col gap-6 border border-outline bg-surface p-6 lg:col-span-5"
+              className="sticky top-28 flex flex-col gap-6 rounded-2xl border border-outline bg-surface p-6 lg:col-span-5"
             >
               <div className="flex items-center justify-between border-b border-outline pb-4">
                 <h2
@@ -899,7 +898,7 @@ export function CheckoutPage() {
                         className="flex items-center justify-between gap-4 py-3.5 first:pt-0"
                       >
                         <div className="flex min-w-0 items-center gap-3.5">
-                          <div className="aspect-[3/4] w-14 shrink-0 overflow-hidden border border-outline bg-surface-container-lowest">
+                          <div className="aspect-[3/4] w-14 shrink-0 overflow-hidden rounded-lg border border-outline bg-surface-container-lowest">
                             {imageUrl ? (
                               <img
                                 src={imageUrl}
@@ -956,7 +955,7 @@ export function CheckoutPage() {
               {hasPriceConflict ? (
                 <div
                   role="alert"
-                  className="border border-error bg-surface-container-lowest p-4 text-[12px]"
+                  className="rounded-xl border border-error/40 bg-surface-container-lowest p-4 text-[12px]"
                 >
                   <p className="font-medium text-error">
                     Price changes detected before order creation:
@@ -980,7 +979,7 @@ export function CheckoutPage() {
                   <button
                     type="button"
                     onClick={handleAcceptAllPriceChanges}
-                    className="mt-3 min-h-10 w-full bg-primary px-4 py-2 text-[11px] font-medium uppercase tracking-[0.08em] text-on-primary hover:bg-secondary"
+                    className="mt-3 min-h-11 w-full rounded-full bg-primary px-4 py-2 text-[11px] font-medium uppercase tracking-[0.08em] text-on-primary hover:bg-secondary"
                   >
                     Accept Updated Prices
                   </button>
@@ -990,7 +989,7 @@ export function CheckoutPage() {
               {checkoutError && !hasPriceConflict ? (
                 <p
                   role="alert"
-                  className="border border-error bg-surface-container-lowest px-4 py-3 text-[13px] text-error"
+                  className="rounded-xl border border-error/40 bg-surface-container-lowest px-4 py-3 text-[13px] text-error"
                 >
                   {checkoutError}
                 </p>
@@ -1004,7 +1003,7 @@ export function CheckoutPage() {
                   hasPriceConflict
                 }
                 onClick={handlePlaceOrder}
-                className="inline-flex min-h-12 w-full items-center justify-center gap-2 bg-primary px-6 py-3.5 text-[13px] font-medium uppercase tracking-[0.08em] text-on-primary transition-colors duration-150 hover:bg-secondary disabled:opacity-40"
+                className="press-scale inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 py-3.5 text-[13px] font-medium uppercase tracking-[0.08em] text-on-primary transition-colors duration-150 hover:bg-secondary disabled:opacity-40"
               >
                 <span>
                   {placeOrderMutation.isPending

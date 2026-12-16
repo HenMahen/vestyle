@@ -1,11 +1,12 @@
 import type { ReactNode } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 
 interface AuthLayoutProps {
   children: ReactNode;
 }
 
 export function AuthLayout({ children }: AuthLayoutProps) {
+  const location = useLocation();
   return (
     <div className="flex min-h-screen flex-col justify-between bg-surface text-on-surface">
       <header className="w-full border-b border-outline/80 bg-surface-container-lowest">
@@ -32,7 +33,10 @@ export function AuthLayout({ children }: AuthLayoutProps) {
         </div>
       </header>
 
-      <main className="flex flex-1 items-center justify-center px-4 py-12 sm:py-16">
+      <main
+        key={location.pathname}
+        className="motion-page-enter flex flex-1 items-center justify-center px-4 py-12 sm:py-16"
+      >
         <div className="w-full max-w-md rounded-2xl border border-outline bg-surface-container-lowest p-6 shadow-xs sm:p-8">
           {children}
         </div>

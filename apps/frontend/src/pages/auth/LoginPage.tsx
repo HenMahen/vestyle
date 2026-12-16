@@ -63,12 +63,9 @@ export function LoginPage() {
   return (
     <section aria-labelledby="login-heading" className="flex flex-col gap-6">
       <div className="flex flex-col gap-1.5 border-b border-outline pb-4">
-        <span className="text-[11px] font-medium uppercase tracking-[1.2px] text-primary">
-          Client Access
-        </span>
         <h1
           id="login-heading"
-          className="font-headline text-[34px] font-medium leading-[1.15] text-on-surface"
+          className="font-headline text-[32px] font-semibold leading-[1.15] tracking-[-0.02em] text-on-surface"
         >
           Sign In to VESTYLE
         </h1>
@@ -97,9 +94,9 @@ export function LoginPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
+            placeholder="Enter your email address"
             aria-invalid={errorMessage ? true : undefined}
-            className="min-h-11 w-full rounded-xl border border-outline bg-surface-container-lowest px-4 py-2.5 text-[14px] text-on-surface placeholder:text-on-surface-variant/70 focus:border-on-surface focus:outline-none"
+            className="min-h-11 w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-2.5 text-[14px] text-on-surface placeholder:text-on-surface-variant focus:border-on-surface focus-visible:ring-2 focus-visible:ring-accent/30"
           />
         </div>
 
@@ -128,7 +125,7 @@ export function LoginPage() {
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
               aria-invalid={errorMessage ? true : undefined}
-              className="min-h-11 w-full rounded-xl border border-outline bg-surface-container-lowest px-4 py-2.5 pr-12 text-[14px] text-on-surface placeholder:text-on-surface-variant/70 focus:border-on-surface focus:outline-none"
+              className="min-h-11 w-full rounded-xl border border-outline-variant bg-surface-container-lowest px-4 py-2.5 pr-12 text-[14px] text-on-surface placeholder:text-on-surface-variant focus:border-on-surface focus-visible:ring-2 focus-visible:ring-accent/30"
             />
             <button
               type="button"

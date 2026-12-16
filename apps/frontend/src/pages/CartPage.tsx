@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useQueries, useQuery } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
+import { CartPageSkeleton } from '@/components/shared/CatalogSkeletons';
 import { fetchPublicStoreSettings } from '@/services/dashboard.service';
 import { fetchPublicProductDetail } from '@/services/products.service';
 import { useCartStore } from '@/stores/cart.store';
@@ -105,7 +106,7 @@ export function CartPage() {
 
   return (
     <div className="bg-surface-container-lowest">
-      {/* Contextual Breadcrumb & Continue Shopping (matching shopping-cart-UI.html) */}
+      {/* Contextual breadcrumb and continue shopping */}
       <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-4 border-b border-outline px-4 pt-6 pb-4 sm:px-8 lg:px-12">
         <nav
           aria-label="Breadcrumb"
@@ -141,17 +142,12 @@ export function CartPage() {
         className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 lg:px-12 lg:py-12"
       >
         <header className="mb-8 flex flex-wrap items-baseline justify-between gap-4 border-b border-outline pb-6">
-          <div className="flex flex-col gap-1">
-            <span className="text-[11px] font-medium uppercase tracking-[1.2px] text-primary">
-              Selected Pieces
-            </span>
-            <h1
-              id="cart-heading"
-              className="font-headline text-[36px] font-normal leading-[1.1] text-on-surface md:text-[52px]"
-            >
-              Shopping Cart
-            </h1>
-          </div>
+          <h1
+            id="cart-heading"
+            className="font-headline text-[34px] font-semibold leading-[1.1] tracking-[-0.03em] text-on-surface md:text-[44px]"
+          >
+            Shopping Cart
+          </h1>
 
           <div className="flex flex-wrap items-center gap-5">
             <span className="text-[13px] font-medium uppercase tracking-[0.06em] tabular-nums text-on-surface-variant">
@@ -183,7 +179,7 @@ export function CartPage() {
               Your shopping bag is empty
             </h2>
             <p className="max-w-md text-[14px] text-on-surface-variant">
-              Explore VESTYLE tailoring, knitwear, footwear, and accessories to
+              Browse VESTYLE tailoring, knitwear, footwear, and accessories to
               add pieces to your bag.
             </p>
             <Link
@@ -194,17 +190,15 @@ export function CartPage() {
             </Link>
           </div>
         ) : isLoading ? (
-          <p role="status" className="text-[14px] text-on-surface-variant">
-            Revalidating live product prices and stock from the backend...
-          </p>
+          <CartPageSkeleton />
         ) : (
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-14">
-            {/* LEFT: Selected Products List */}
+            {/* Selected products list */}
             <div className="flex flex-col gap-4 lg:col-span-8">
               {skippedOutOfStockCount > 0 ? (
                 <div
                   role="status"
-                  className="border border-error bg-surface px-4 py-3 text-[13px] text-error"
+                  className="rounded-xl border border-error/40 bg-surface px-4 py-3 text-[13px] text-error"
                 >
                   {skippedOutOfStockCount} selected item
                   {skippedOutOfStockCount === 1 ? ' is' : 's are'} out of stock
@@ -304,7 +298,7 @@ export function CartPage() {
                           </div>
 
                           {!isAvailable ? (
-                            <span className="inline-block w-fit bg-error px-2.5 py-1 text-[10px] font-medium uppercase tracking-[1px] text-on-error">
+                            <span className="inline-block w-fit rounded-full bg-error px-3 py-1 text-[10px] font-medium uppercase tracking-[1px] text-on-error">
                               Out of Stock (Skipped at Checkout)
                             </span>
                           ) : null}
@@ -312,7 +306,7 @@ export function CartPage() {
                           {priceChanged ? (
                             <div
                               role="status"
-                              className="flex flex-wrap items-center justify-between gap-2 border border-outline bg-surface px-3.5 py-2.5 text-[12px]"
+                              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-outline bg-surface px-3.5 py-2.5 text-[12px]"
                             >
                               <span>
                                 Price updated from{' '}
@@ -334,7 +328,7 @@ export function CartPage() {
                                   );
                                   pushToast('Updated price approved', 'success');
                                 }}
-                                className="min-h-9 bg-primary px-3.5 py-1 text-[11px] font-medium uppercase tracking-[0.06em] text-on-primary hover:bg-secondary"
+                                className="min-h-10 rounded-full bg-primary px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.06em] text-on-primary hover:bg-secondary"
                               >
                                 Accept New Price
                               </button>
@@ -427,7 +421,7 @@ export function CartPage() {
               </div>
             </div>
 
-            {/* RIGHT: Warm Ivory Sticky Order Summary (matching shopping-cart-UI.html) */}
+            {/* Sticky order summary */}
             <aside
               aria-labelledby="order-summary-heading"
               className="sticky top-28 flex flex-col gap-6 rounded-2xl bg-surface p-6 lg:col-span-4"

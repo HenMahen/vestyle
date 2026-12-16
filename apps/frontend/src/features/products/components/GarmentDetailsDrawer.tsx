@@ -24,7 +24,9 @@ export function GarmentDetailsDrawer({
   const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
   const addItemToCart = useCartStore((state) => state.addItem);
-  const wishlistItems = useWishlistStore((state) => state.items);
+  const isSaved = useWishlistStore((state) =>
+    product ? state.items.some((i) => i.productId === product.id) : false,
+  );
   const toggleWishlist = useWishlistStore((state) => state.toggleItem);
   const triggerFlyToBag = useMotionStore((state) => state.triggerFlyToBag);
   const triggerWishlistLove = useMotionStore(
@@ -112,7 +114,6 @@ export function GarmentDetailsDrawer({
     product.subcategory.slug === 'shoes' ||
     product.subcategory.slug === 'accessories';
   const availableStock = activeVariant?.availableStock ?? 0;
-  const isSaved = wishlistItems.some((i) => i.productId === product.id);
   const displayPrice = activeVariant ? activeVariant.price : product.price;
 
   const modalContent = (
@@ -163,7 +164,7 @@ export function GarmentDetailsDrawer({
             <div
               role="tablist"
               aria-label="Product photo angle"
-              className="absolute bottom-3.5 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-1 rounded-full border border-outline bg-white/92 p-1 shadow-sm backdrop-blur-md"
+              className="absolute bottom-3.5 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-1 rounded-full border border-outline bg-white/95 p-1 shadow-sm"
             >
               {orderedImages.slice(0, 4).map((img, idx) => (
                 <button
@@ -184,12 +185,12 @@ export function GarmentDetailsDrawer({
             </div>
           ) : null}
 
-          {/* Mobile Close Button Overlay */}
+          {/* Mobile close button overlay */}
           <button
             type="button"
             onClick={onClose}
             aria-label="Close quick view"
-            className="press-scale absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full bg-surface-container-lowest/90 text-on-surface shadow-sm backdrop-blur-sm md:hidden"
+            className="press-scale absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center rounded-full bg-surface-container-lowest/95 text-on-surface shadow-sm md:hidden"
           >
             <span
               className="material-symbols-outlined text-[18px]"
@@ -456,7 +457,7 @@ export function GarmentDetailsDrawer({
                 }}
                 className={`press-scale inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border ${
                   isSaved
-                    ? 'border-[#D9385A]/45 bg-[#D9385A]/10 text-[#D9385A]'
+                    ? 'border-[#BE2447]/45 bg-[#BE2447]/10 text-[#BE2447]'
                     : 'border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface'
                 }`}
               >

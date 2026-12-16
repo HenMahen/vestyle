@@ -78,6 +78,8 @@ function ParabolicFlyingThumb({ item }: { item: FlyingBagItem }) {
         <img
           src={item.imageUrl}
           alt=""
+          width={68}
+          height={68}
           className="h-full w-full object-contain"
         />
       ) : (
@@ -120,22 +122,24 @@ export function StorefrontMotionOverlay() {
           }}
           className="pointer-events-none fixed z-[145] -translate-x-1/2 -translate-y-1/2"
         >
-          <span className="heart-halo-ring block h-9 w-9 rounded-full border-2 border-[#D9385A]/70" />
+          <span className="heart-halo-ring block h-9 w-9 rounded-full border-2 border-[#BE2447]/70" />
         </div>
       ))}
 
-      {/* 3. Mini Bag Confirmation Pill Docked Elegantly Under Navbar Shopping Bag */}
+      {/* Mini bag confirmation pill docked under navbar shopping bag */}
       {miniBagNotice ? (
         <div
           role="status"
           aria-live="polite"
-          className="mini-bag-pill-enter fixed top-[84px] right-4 z-[130] flex w-[300px] max-w-[calc(100vw-2rem)] items-center gap-3 rounded-2xl border border-outline bg-surface-container-lowest/96 p-2.5 shadow-[0_18px_46px_rgba(20,20,24,0.16)] backdrop-blur-md sm:right-8 lg:right-12"
+          className="mini-bag-pill-enter fixed top-[84px] right-4 z-[130] flex w-[300px] max-w-[calc(100vw-2rem)] items-center gap-3 rounded-2xl border border-outline bg-surface-container-lowest p-2.5 shadow-[0_18px_46px_rgba(20,20,24,0.16)] sm:right-8 lg:right-12"
         >
           <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#F4F2EE] p-1">
             {miniBagNotice.imageUrl ? (
               <img
                 src={miniBagNotice.imageUrl}
                 alt=""
+                width={48}
+                height={48}
                 className="h-full w-full object-contain"
               />
             ) : (
@@ -175,24 +179,26 @@ export function StorefrontMotionOverlay() {
         </div>
       ) : null}
 
-      {/* 4. Floating Frosted Glass Wishlist Love Pop-up (Opsi A) */}
+      {/* Floating wishlist confirmation pill */}
       {lovePopup ? (
         <div
           key={lovePopup.id}
           role="status"
           aria-live="polite"
-          className="love-popup-enter pointer-events-none fixed bottom-7 left-1/2 z-[140] flex max-w-[calc(100vw-2rem)] items-center gap-3 rounded-full border border-white/70 bg-white/88 py-2 pr-5 pl-2.5 shadow-[0_18px_48px_rgba(20,20,24,0.16)] backdrop-blur-xl"
+          className="love-popup-enter pointer-events-none fixed bottom-7 left-1/2 z-[140] flex max-w-[calc(100vw-2rem)] items-center gap-3 rounded-full border border-outline bg-surface-container-lowest py-2 pr-5 pl-2.5 shadow-[0_18px_48px_rgba(20,20,24,0.16)]"
         >
           <div className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#F6F4F0] p-1">
             {lovePopup.imageUrl ? (
               <img
                 src={lovePopup.imageUrl}
                 alt=""
+                width={40}
+                height={40}
                 className="h-full w-full rounded-full object-contain"
               />
             ) : null}
             <span
-              className="love-icon-beat material-symbols-outlined absolute -right-0.5 -bottom-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-white text-[13px] text-[#D9385A] shadow-xs"
+              className="love-icon-beat material-symbols-outlined absolute -right-0.5 -bottom-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-white text-[13px] text-[#BE2447] shadow-xs"
               style={{ fontVariationSettings: "'FILL' 1" }}
               aria-hidden="true"
             >
@@ -201,7 +207,7 @@ export function StorefrontMotionOverlay() {
           </div>
 
           <div className="flex flex-col text-left">
-            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#D9385A]">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#BE2447]">
               Saved to Wishlist
             </span>
             <span className="max-w-[210px] truncate text-[13px] font-semibold text-on-surface sm:max-w-[260px]">

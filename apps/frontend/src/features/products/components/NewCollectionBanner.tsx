@@ -104,23 +104,9 @@ export function NewCollectionBanner() {
     >
       <div className="mx-auto max-w-[1440px] px-4 py-4 sm:px-8 lg:px-12 lg:py-6">
         <div
-          role="button"
-          tabIndex={0}
-          aria-label={`New Collection banner, slide ${activeDotIndex + 1} of ${slideCount}. Click for next look.`}
-          onClick={goNext}
-          onKeyDown={(event) => {
-            if (
-              event.key === 'Enter' ||
-              event.key === ' ' ||
-              event.key === 'ArrowRight'
-            ) {
-              event.preventDefault();
-              goNext();
-            } else if (event.key === 'ArrowLeft') {
-              event.preventDefault();
-              goPrev();
-            }
-          }}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label={`New Collection slides, slide ${activeDotIndex + 1} of ${slideCount}`}
           onTouchStart={(event) => {
             touchStartX.current = event.touches[0]?.clientX ?? null;
           }}
@@ -134,11 +120,12 @@ export function NewCollectionBanner() {
               else goPrev();
             }
           }}
-          className="group relative h-[280px] w-full cursor-pointer overflow-hidden rounded-[28px] select-none sm:h-[350px] lg:h-[420px]"
+          className="group relative h-[280px] w-full overflow-hidden rounded-[28px] select-none sm:h-[350px] lg:h-[420px]"
         >
-          {/* Seamless Unlimited Horizontal Sliding Track */}
+          {/* Unlimited horizontal sliding track */}
           <div
             ref={trackRef}
+            onClick={goNext}
             onTransitionEnd={(event) => {
               if (
                 event.target === trackRef.current &&
@@ -149,7 +136,7 @@ export function NewCollectionBanner() {
                 setTrackIndex(0);
               }
             }}
-            className={`flex h-full w-full ${
+            className={`flex h-full w-full cursor-pointer ${
               isAnimated
                 ? 'transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]'
                 : 'transition-none'
@@ -162,7 +149,6 @@ export function NewCollectionBanner() {
                 style={{ backgroundColor: slide.bgHex }}
                 className="relative h-full w-full shrink-0 overflow-hidden"
               >
-                {/* Editorial Portrait Framed Boldly Right-of-Center */}
                 <img
                   src={slide.image}
                   alt={slide.alt}
@@ -173,7 +159,6 @@ export function NewCollectionBanner() {
                   className="pointer-events-none absolute top-[2%] right-[1%] h-[112%] w-auto max-w-[62%] object-contain object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02] sm:right-[9%] sm:h-[116%] lg:right-[16%] lg:h-[122%]"
                 />
 
-                {/* Soft Editorial Studio Gleam Over Unified Backdrop & Portrait */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 z-10 bg-[radial-gradient(circle_at_68%_38%,rgba(255,255,255,0.22),transparent_62%)] mix-blend-soft-light"
@@ -182,7 +167,7 @@ export function NewCollectionBanner() {
             ))}
           </div>
 
-          {/* Left Typography Overlay: Strictly "NEW COLLECTION" */}
+          {/* Left typography overlay */}
           <div className="pointer-events-none absolute inset-y-0 left-0 z-20 flex flex-col justify-center px-7 sm:px-14 lg:px-20">
             <h2 className="font-display text-[32px] font-bold uppercase leading-[0.96] tracking-[-0.03em] text-[#141416] sm:text-[48px] lg:text-[62px] xl:text-[70px]">
               <span className="block">New</span>
@@ -190,33 +175,66 @@ export function NewCollectionBanner() {
             </h2>
           </div>
 
-          {/* Minimal Text-Free Progress Dashes */}
-          <div
-            className="absolute bottom-5 left-7 z-20 flex items-center gap-2 sm:bottom-7 sm:left-14 lg:left-20"
-            role="tablist"
-            aria-label="New Collection slides"
-          >
-            {NEW_COLLECTION_SLIDES.map((slide, idx) => {
-              const isActive = idx === activeDotIndex;
-              return (
-                <button
-                  key={slide.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-label={`Slide ${idx + 1}`}
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    jumpToSlide(idx);
-                  }}
-                  className={`h-[3px] rounded-full transition-[width,background-color] duration-300 ${
-                    isActive
-                      ? 'w-8 bg-[#141416]'
-                      : 'w-2.5 bg-[#141416]/25 hover:bg-[#141416]/50'
-                  }`}
-                />
-              );
-            })}
+          {/* Accessible 44px-tall progress dashes + prev/next controls */}
+          <div className="absolute right-5 bottom-2 left-5 z-20 flex items-center justify-between sm:right-10 sm:bottom-3 sm:left-14 lg:right-14 lg:left-20">
+            <div
+              className="flex items-center gap-0.5"
+              role="tablist"
+              aria-label="New Collection slides"
+            >
+              {NEW_COLLECTION_SLIDES.map((slide, idx) => {
+                const isActive = idx === activeDotIndex;
+                return (
+                  <button
+                    key={slide.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    aria-label={`Slide ${idx + 1} of ${slideCount}`}
+                    onClick={() => jumpToSlide(idx)}
+                    className="inline-flex min-h-11 min-w-8 items-center justify-center rounded-full px-1.5"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`block h-[3px] rounded-full transition-[width,background-color] duration-300 ${
+                        isActive
+                          ? 'w-8 bg-[#141416]'
+                          : 'w-3 bg-[#141416]/35 hover:bg-[#141416]/65'
+                      }`}
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={goPrev}
+                aria-label="Previous collection slide"
+                className="press-scale inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/85 text-[#141416] opacity-80 transition-[opacity,background-color,color] duration-150 hover:bg-[#141416] hover:text-white hover:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100"
+              >
+                <span
+                  className="material-symbols-outlined text-[20px]"
+                  aria-hidden="true"
+                >
+                  chevron_left
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={goNext}
+                aria-label="Next collection slide"
+                className="press-scale inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/85 text-[#141416] opacity-80 transition-[opacity,background-color,color] duration-150 hover:bg-[#141416] hover:text-white hover:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 focus-visible:opacity-100"
+              >
+                <span
+                  className="material-symbols-outlined text-[20px]"
+                  aria-hidden="true"
+                >
+                  chevron_right
+                </span>
+              </button>
+            </div>
           </div>
         </div>
       </div>
