@@ -12,6 +12,8 @@ import {
   MinLength,
 } from 'class-validator';
 
+import { MAX_OUTFIT_PRODUCTS } from '../../../common/constants/app.constants';
+
 export class CreateOutfitDto {
   @IsString()
   @Transform(({ value }) => (typeof value === 'string' ? value.trim() : value))
@@ -36,7 +38,9 @@ export class CreateOutfitDto {
 
   @IsArray()
   @ArrayMinSize(1, { message: 'An outfit must include at least 1 product' })
-  @ArrayMaxSize(4, { message: 'An outfit can contain a maximum of 4 products' })
+  @ArrayMaxSize(MAX_OUTFIT_PRODUCTS, {
+    message: `An outfit can contain a maximum of ${MAX_OUTFIT_PRODUCTS} products`,
+  })
   @IsUUID('4', { each: true, message: 'Each product ID must be a valid UUID' })
   productIds: string[];
 }
@@ -66,7 +70,9 @@ export class UpdateOutfitDto {
   @IsOptional()
   @IsArray()
   @ArrayMinSize(1, { message: 'An outfit must include at least 1 product' })
-  @ArrayMaxSize(4, { message: 'An outfit can contain a maximum of 4 products' })
+  @ArrayMaxSize(MAX_OUTFIT_PRODUCTS, {
+    message: `An outfit can contain a maximum of ${MAX_OUTFIT_PRODUCTS} products`,
+  })
   @IsUUID('4', { each: true, message: 'Each product ID must be a valid UUID' })
   productIds?: string[];
 }

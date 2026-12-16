@@ -34,6 +34,17 @@ export async function loginUser(
   return response.data;
 }
 
+export async function loginAdmin(
+  payload: LoginPayload,
+): Promise<LoginResponseData> {
+  const response = await apiRequest<LoginResponseData>('/auth/admin/login', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+    skipAuthRefresh: true,
+  });
+  return response.data;
+}
+
 export async function refreshAccessToken(): Promise<RefreshResponseData> {
   const response = await apiRequest<RefreshResponseData>('/auth/refresh', {
     method: 'POST',

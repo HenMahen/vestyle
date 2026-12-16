@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { fetchPublicOutfits } from '@/services/outfits.service';
@@ -9,6 +9,92 @@ import type { GenderTag, OutfitDetail } from '@/types/admin-analytics.types';
 import { formatIDR } from '@/utils/currency';
 import { resolveAssetUrl } from '@/utils/media';
 
+function getCyclicOffset(index: number, activeIndex: number, total: number): number {
+  if (total <= 1) return 0;
+  let delta = (index - activeIndex) % total;
+  if (delta < 0) delta += total;
+  const half = Math.floor(total / 2);
+  if (delta > half) {
+    delta -= total;
+  }
+  return delta;
+}
+
+function getStageTransform(
+  offset: number,
+  stageWidth: number,
+  dragShiftPx: number,
+): {
+  transform: string;
+  opacity: number;
+  filter: string;
+  zIndex: number;
+  pointerEvents: 'auto' | 'none';
+  shadowOpacity: number;
+  shadowScale: number;
+} {
+  // Responsive horizontal spacing that adapts smoothly from mobile to wide desktop
+  const nearX = Math.max(150, Math.min(258, stageWidth * 0.255));
+  const farX = Math.max(270, Math.min(440, stageWidth * 0.445));
+  const wingX = Math.max(380, Math.min(590, stageWidth * 0.6));
+
+  const abs = Math.abs(offset);
+  const sign = offset < 0 ? -1 : offset > 0 ? 1 : 0;
+
+  // Dampen interactive drag shift smoothly across depth planes
+  const dragX = dragShiftPx * (abs === 0 ? 0.55 : abs === 1 ? 0.38 : 0.22);
+
+  if (abs === 0) {
+    return {
+      transform: `translate3d(calc(-50% + ${dragX}px), 0px, 95px) scale(1.03) rotateY(0deg)`,
+      opacity: 1,
+      filter: 'blur(0px) contrast(1.02) saturate(1.02)',
+      zIndex: 40,
+      pointerEvents: 'auto',
+      shadowOpacity: 1,
+      shadowScale: 1,
+    };
+  }
+
+  if (abs === 1) {
+    const x = sign * nearX + dragX;
+    return {
+      transform: `translate3d(calc(-50% + ${x}px), -26px, -110px) scale(0.75) rotateY(${sign * -6}deg)`,
+      opacity: 0.9,
+      filter: 'blur(1.1px) saturate(0.94)',
+      zIndex: 25,
+      pointerEvents: 'auto',
+      shadowOpacity: 0.52,
+      shadowScale: 0.82,
+    };
+  }
+
+  if (abs === 2) {
+    const x = sign * farX + dragX;
+    return {
+      transform: `translate3d(calc(-50% + ${x}px), -54px, -250px) scale(0.55) rotateY(${sign * -10}deg)`,
+      opacity: stageWidth < 640 ? 0 : 0.42,
+      filter: 'blur(2.6px) saturate(0.84)',
+      zIndex: 12,
+      pointerEvents: stageWidth < 640 ? 'none' : 'auto',
+      shadowOpacity: stageWidth < 640 ? 0 : 0.24,
+      shadowScale: 0.68,
+    };
+  }
+
+  // Off-stage wing staging so wrapping looks stay completely invisible behind wings
+  const x = sign * wingX;
+  return {
+    transform: `translate3d(calc(-50% + ${x}px), -74px, -360px) scale(0.42) rotateY(${sign * -14}deg)`,
+    opacity: 0,
+    filter: 'blur(4px)',
+    zIndex: 1,
+    pointerEvents: 'none',
+    shadowOpacity: 0,
+    shadowScale: 0.5,
+  };
+}
+
 export function OutfitsPage() {
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -18,10 +104,19 @@ export function OutfitsPage() {
 
   const [genderFilter, setGenderFilter] = useState<'ALL' | GenderTag>('ALL');
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(false);
+  const [stageWidth, setStageWidth] = useState(960);
+  const [dragShiftPx, setDragShiftPx] = useState(0);
+  const [hoveredLookId, setHoveredLookId] = useState<string | null>(null);
   const [selectedVariantByProduct, setSelectedVariantByProduct] = useState<
     Record<string, string>
   >({});
   const [selectedProductIds, setSelectedProductIds] = useState<string[]>([]);
+
+  const stageRef = useRef<HTMLDivElement | null>(null);
+  const prevOffsetsRef = useRef<Record<string, number>>({});
+  const dragOriginRef = useRef<{ x: number; pointerId: number } | null>(null);
+  const didSwipeRef = useRef(false);
 
   const outfitsQuery = useQuery({
     queryKey: ['public-outfits', genderFilter],
@@ -52,9 +147,63 @@ export function OutfitsPage() {
     setActiveIndex(0);
   }, [outfits, requestedLookId]);
 
+  // Measure the 3D runway stage responsively so flanking models always sit with ideal spacing
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const updateWidth = () => {
+      const next = el.clientWidth;
+      if (next > 0) setStageWidth(next);
+    };
+    updateWidth();
+    const observer = new ResizeObserver(updateWidth);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [outfits.length]);
+
   const safeIndex =
     outfits.length > 0 ? Math.min(activeIndex, outfits.length - 1) : 0;
   const activeOutfit: OutfitDetail | null = outfits[safeIndex] ?? null;
+
+  const selectLookIndex = useCallback(
+    (nextIndex: number) => {
+      if (outfits.length === 0) return;
+      const wrapped = (nextIndex + outfits.length) % outfits.length;
+      setActiveIndex(wrapped);
+      const target = outfits[wrapped];
+      if (target) {
+        setSearchParams({ lookId: target.id }, { replace: true });
+      }
+    },
+    [outfits, setSearchParams],
+  );
+
+  // Keyboard ArrowLeft / ArrowRight navigation for smooth desktop browsing
+  useEffect(() => {
+    if (outfits.length <= 1) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      const tag = (event.target as HTMLElement | null)?.tagName;
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        selectLookIndex(safeIndex - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        selectLookIndex(safeIndex + 1);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [outfits.length, safeIndex, selectLookIndex]);
+
+  // Optional smooth auto-play slideshow controlled by the stepper pause/play toggle
+  useEffect(() => {
+    if (!isAutoPlaying || outfits.length <= 1) return;
+    const timer = window.setInterval(() => {
+      selectLookIndex(safeIndex + 1);
+    }, 4200);
+    return () => window.clearInterval(timer);
+  }, [isAutoPlaying, outfits.length, safeIndex, selectLookIndex]);
 
   useEffect(() => {
     if (!activeOutfit) return;
@@ -76,23 +225,28 @@ export function OutfitsPage() {
     setSelectedProductIds(purchasableIds);
   }, [activeOutfit]);
 
-  // Build symmetric depth-staged lineup so the active look always stands dead-center,
-  // flanked by softly blurred neighboring looks on both sides.
-  const stagedLooks = useMemo(() => {
-    const n = outfits.length;
-    if (n === 0) return [];
-    if (n === 1) return [{ look: outfits[0], index: 0, offset: 0 }];
-
-    const slots: Array<{ look: OutfitDetail; index: number; offset: number }> = [];
-    const halfLeft = Math.floor((n - 1) / 2);
-    const halfRight = n - 1 - halfLeft;
-
-    for (let offset = -halfLeft; offset <= halfRight; offset += 1) {
-      const index = (safeIndex + offset + n) % n;
-      slots.push({ look: outfits[index], index, offset });
+  // Compute cyclic offsets in fixed DOM order and detect hidden back-wraps so models never fly across center
+  const offsetMap = useMemo(() => {
+    const next: Record<string, { offset: number; wrappedAcrossBack: boolean }> = {};
+    for (let i = 0; i < outfits.length; i += 1) {
+      const look = outfits[i];
+      const offset = getCyclicOffset(i, safeIndex, outfits.length);
+      const prev = prevOffsetsRef.current[look.id];
+      const wrappedAcrossBack =
+        prev !== undefined && Math.abs(offset - prev) > 2;
+      next[look.id] = { offset, wrappedAcrossBack };
     }
-    return slots;
+    return next;
   }, [outfits, safeIndex]);
+
+  useEffect(() => {
+    const nextSnapshot: Record<string, number> = {};
+    for (const look of outfits) {
+      const entry = offsetMap[look.id];
+      if (entry) nextSnapshot[look.id] = entry.offset;
+    }
+    prevOffsetsRef.current = nextSnapshot;
+  }, [outfits, offsetMap]);
 
   const selectedTotal = useMemo(() => {
     if (!activeOutfit) return 0;
@@ -113,14 +267,36 @@ export function OutfitsPage() {
     ).length;
   }, [activeOutfit, selectedProductIds]);
 
-  function selectLookIndex(nextIndex: number) {
-    if (outfits.length === 0) return;
-    const wrapped = (nextIndex + outfits.length) % outfits.length;
-    setActiveIndex(wrapped);
-    const target = outfits[wrapped];
-    if (target) {
-      setSearchParams({ lookId: target.id }, { replace: true });
+  function handlePointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    if (outfits.length <= 1 || event.button !== 0) return;
+    dragOriginRef.current = { x: event.clientX, pointerId: event.pointerId };
+    didSwipeRef.current = false;
+  }
+
+  function handlePointerMove(event: React.PointerEvent<HTMLDivElement>) {
+    const origin = dragOriginRef.current;
+    if (!origin || origin.pointerId !== event.pointerId) return;
+    const deltaX = event.clientX - origin.x;
+    if (Math.abs(deltaX) > 10) {
+      didSwipeRef.current = true;
+      setDragShiftPx(Math.max(-140, Math.min(140, deltaX)));
     }
+  }
+
+  function handlePointerEnd(event: React.PointerEvent<HTMLDivElement>) {
+    const origin = dragOriginRef.current;
+    if (!origin || origin.pointerId !== event.pointerId) return;
+    const deltaX = event.clientX - origin.x;
+    dragOriginRef.current = null;
+    setDragShiftPx(0);
+    if (deltaX <= -52) {
+      selectLookIndex(safeIndex + 1);
+    } else if (deltaX >= 52) {
+      selectLookIndex(safeIndex - 1);
+    }
+    window.setTimeout(() => {
+      didSwipeRef.current = false;
+    }, 60);
   }
 
   function handleAddSinglePiece(productId: string) {
@@ -271,31 +447,26 @@ export function OutfitsPage() {
           </div>
         </div>
       ) : (
-        /* Pure-White Seamless "Try the Look." Split Stage */
-        <div className="mx-auto grid min-h-[calc(100vh-5rem)] w-full max-w-[1440px] grid-cols-1 bg-surface-container-lowest lg:grid-cols-[1fr_380px]">
-          {/* LEFT STAGE: Title + Seamless Borderless Model Lineup + Clean Stepper */}
+        /* Pure-White Seamless "Try the Look." 3D Runway Split Stage */
+        <div className="mx-auto grid min-h-[calc(100vh-5rem)] w-full max-w-[1480px] grid-cols-1 bg-surface-container-lowest lg:grid-cols-[1fr_376px]">
+          {/* LEFT STAGE: Editorial Title + Commanding 3D HD Model Runway + Minimal Stepper */}
           <section
             aria-labelledby="try-look-heading"
-            className="flex flex-col justify-between overflow-hidden bg-surface-container-lowest px-4 py-8 sm:px-8 lg:px-12"
+            className="flex flex-col justify-between overflow-hidden bg-surface-container-lowest px-4 pt-6 pb-5 sm:px-8 lg:px-10"
           >
-            {/* Top Row: Clean Sans Headline + Pill Gender Toggle */}
-            <div className="flex flex-wrap items-start justify-between gap-4">
-              <div className="flex flex-col gap-1">
-                <h1
-                  id="try-look-heading"
-                  className="font-display text-[34px] font-semibold leading-[1.08] tracking-[-0.03em] text-on-surface md:text-[42px]"
-                >
-                  Try the Look.
-                </h1>
-                <p className="text-[13px] text-on-surface-variant">
-                  {outfits.length} curated look{outfits.length === 1 ? '' : 's'}, styled head to toe. Select a look to inspect each piece.
-                </p>
-              </div>
+            {/* Top Row: Clean Editorial Headline + Pill Gender Toggle */}
+            <div className="relative z-20 flex flex-wrap items-center justify-between gap-4">
+              <h1
+                id="try-look-heading"
+                className="font-display text-[34px] font-semibold leading-[1.06] tracking-[-0.03em] text-on-surface md:text-[42px]"
+              >
+                Try the Look.
+              </h1>
 
               <div
                 role="group"
                 aria-label="Filter outfits by gender"
-                className="flex items-center gap-1.5 rounded-full bg-surface-container-low p-1"
+                className="flex items-center gap-1 rounded-full bg-surface-container-low p-1"
               >
                 {(['ALL', 'MEN', 'WOMEN'] as const).map((option) => (
                   <button
@@ -303,7 +474,7 @@ export function OutfitsPage() {
                     type="button"
                     aria-pressed={genderFilter === option}
                     onClick={() => setGenderFilter(option)}
-                    className={`min-h-9 rounded-full px-4 py-1.5 text-[12px] font-medium transition-colors duration-150 ${
+                    className={`min-h-8 rounded-full px-3.5 py-1 text-[12px] font-medium transition-colors duration-150 ${
                       genderFilter === option
                         ? 'bg-primary text-on-primary shadow-xs'
                         : 'text-on-surface-variant hover:text-on-surface'
@@ -319,80 +490,140 @@ export function OutfitsPage() {
               </div>
             </div>
 
-            {/* Center Seamless Pure-White Depth Lineup (Zero Box Borders) */}
-            <div className="relative my-6 flex min-h-[420px] w-full items-end justify-center overflow-hidden py-4 md:min-h-[520px]">
-              <div className="flex w-full items-end justify-center">
-                {stagedLooks.map(({ look, index, offset }) => {
-                  const distance = Math.abs(offset);
-                  const depthClass =
-                    distance === 0
-                      ? 'is-center'
-                      : distance === 1
-                        ? 'is-near'
-                        : 'is-far';
-                  const coverUrl =
-                    resolveAssetUrl(look.coverImageUrl) ??
-                    resolveAssetUrl(look.products[0]?.primaryImageUrl);
-                  return (
-                    <button
-                      key={look.id}
-                      type="button"
-                      onClick={() => selectLookIndex(index)}
-                      aria-label={`${String(index + 1).padStart(2, '0')} ${look.name}`}
-                      aria-pressed={distance === 0}
-                      className={`look-figure ${depthClass} relative -mx-5 flex shrink-0 flex-col items-center justify-end bg-transparent focus-visible:rounded-2xl sm:-mx-7 ${
-                        distance === 0
-                          ? 'w-[250px] sm:w-[310px] md:w-[350px]'
-                          : distance === 1
-                            ? 'w-[190px] sm:w-[240px] md:w-[270px]'
-                            : 'hidden w-[160px] sm:flex md:w-[210px]'
-                      }`}
-                    >
-                      <div className="look-seamless-mask aspect-[3/4] w-full overflow-hidden bg-surface-container-lowest">
-                        {coverUrl ? (
-                          <img
-                            src={coverUrl}
-                            alt={look.name}
-                            width={520}
-                            height={690}
-                            className="h-full w-full object-contain object-bottom mix-blend-multiply"
-                          />
-                        ) : (
-                          <div className="flex h-full w-full flex-col items-center justify-center rounded-2xl bg-surface-container-low px-5 text-center">
-                            <span className="font-headline text-[20px] font-semibold tracking-[0.16em] text-on-surface-variant">
-                              VESTYLE
-                            </span>
-                            <span className="mt-2 text-[14px] font-medium text-on-surface">
-                              {look.name}
-                            </span>
-                          </div>
-                        )}
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+            {/* Center Commanding 3D Runway Lineup (Fixed DOM Order + GPU translate3d) */}
+            <div
+              ref={stageRef}
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerEnd}
+              onPointerCancel={handlePointerEnd}
+              className="look-stage-3d relative my-2 h-[500px] w-full select-none overflow-hidden touch-pan-y sm:h-[585px] lg:h-[635px] xl:h-[675px] cursor-grab active:cursor-grabbing"
+            >
+              {/* Soft Studio Horizon Glow so models feel grounded in 3D depth */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-[radial-gradient(ellipse_62%_75%_at_50%_100%,rgba(20,20,24,0.038)_0%,rgba(20,20,24,0)_74%)]"
+              />
+
+              {outfits.map((look, index) => {
+                const entry = offsetMap[look.id] ?? {
+                  offset: 0,
+                  wrappedAcrossBack: false,
+                };
+                const { offset, wrappedAcrossBack } = entry;
+                const distance = Math.abs(offset);
+                const isCenter = distance === 0;
+                const isHoveredSide =
+                  !isCenter && distance <= 2 && hoveredLookId === look.id;
+
+                const pose = getStageTransform(
+                  offset,
+                  stageWidth,
+                  dragShiftPx,
+                );
+
+                const effectiveFilter = isHoveredSide
+                  ? 'blur(0.25px) saturate(1)'
+                  : pose.filter;
+                const effectiveOpacity = isHoveredSide
+                  ? Math.min(0.98, pose.opacity + 0.14)
+                  : pose.opacity;
+
+                const coverUrl =
+                  resolveAssetUrl(look.coverImageUrl) ??
+                  resolveAssetUrl(look.products[0]?.primaryImageUrl);
+
+                return (
+                  <button
+                    key={look.id}
+                    type="button"
+                    tabIndex={distance <= 2 ? 0 : -1}
+                    aria-hidden={distance > 2}
+                    onMouseEnter={() => {
+                      if (!isCenter && distance <= 2) setHoveredLookId(look.id);
+                    }}
+                    onMouseLeave={() => {
+                      if (hoveredLookId === look.id) setHoveredLookId(null);
+                    }}
+                    onClick={() => {
+                      if (didSwipeRef.current) return;
+                      if (!isCenter) selectLookIndex(index);
+                    }}
+                    aria-label={`${String(index + 1).padStart(2, '0')} ${look.name}`}
+                    aria-pressed={isCenter}
+                    style={{
+                      transform: pose.transform,
+                      opacity: effectiveOpacity,
+                      filter: effectiveFilter,
+                      zIndex: pose.zIndex,
+                      pointerEvents: pose.pointerEvents,
+                      transitionDuration:
+                        dragShiftPx !== 0 ? '0ms' : undefined,
+                    }}
+                    className={`look-figure-3d ${
+                      isCenter ? 'cursor-default' : 'is-side cursor-pointer'
+                    } ${
+                      wrappedAcrossBack ? 'no-wrap-transition' : ''
+                    } flex h-[92%] aspect-[2/3] flex-col items-center justify-end bg-transparent focus-visible:rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent`}
+                  >
+                    <div className="relative flex h-full w-full items-end justify-center">
+                      {/* Grounded 3D Studio Contact Shadow Beneath Shoes */}
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          opacity: pose.shadowOpacity,
+                          transform: `translateX(-50%) scale(${pose.shadowScale})`,
+                        }}
+                        className="look-floor-shadow pointer-events-none absolute bottom-[2.2%] left-1/2 h-7 w-[54%] rounded-full"
+                      />
+
+                      {coverUrl ? (
+                        <img
+                          src={coverUrl}
+                          alt={look.name}
+                          width={900}
+                          height={1350}
+                          draggable={false}
+                          loading={distance <= 2 ? 'eager' : 'lazy'}
+                          decoding="async"
+                          fetchPriority={isCenter ? 'high' : 'auto'}
+                          className="look-model-img relative z-10 h-full w-full object-contain object-bottom"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full flex-col items-center justify-center rounded-2xl bg-surface-container-low px-5 text-center">
+                          <span className="font-headline text-[20px] font-semibold tracking-[0.16em] text-on-surface-variant">
+                            VESTYLE
+                          </span>
+                          <span className="mt-2 text-[14px] font-medium text-on-surface">
+                            {look.name}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
             </div>
 
-            {/* Bottom Minimalist Stepper Bar (Borderless Arrows & Progress Segments) */}
-            <div className="flex items-center justify-between gap-4 pt-4">
-              <div className="flex flex-1 items-center gap-5 overflow-x-auto">
+            {/* Bottom Minimalist Stepper Bar Matching Editorial Reference */}
+            <div className="relative z-20 flex items-center justify-between gap-4 pt-2">
+              <div className="flex flex-1 items-center gap-4 overflow-x-auto">
                 <button
                   type="button"
                   onClick={() => selectLookIndex(safeIndex - 1)}
                   disabled={outfits.length <= 1}
                   aria-label="Previous look"
-                  className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-on-surface transition-colors duration-150 hover:bg-surface-container-low disabled:opacity-35"
+                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-on-surface transition-colors duration-150 hover:bg-surface-container-low disabled:opacity-35"
                 >
                   <span
-                    className="material-symbols-outlined text-[20px]"
+                    className="material-symbols-outlined text-[19px]"
                     aria-hidden="true"
                   >
                     arrow_back
                   </span>
                 </button>
 
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-3.5">
                   {outfits.map((look, index) => {
                     const isCurrent = index === safeIndex;
                     return (
@@ -400,20 +631,20 @@ export function OutfitsPage() {
                         key={look.id}
                         type="button"
                         onClick={() => selectLookIndex(index)}
-                        className="flex min-h-10 flex-col justify-center gap-1.5 text-left"
+                        className="flex min-h-9 flex-col justify-center gap-1.5 text-left"
                       >
                         <span
-                          className={`block h-[2px] rounded-full transition-[width,background-color] duration-200 ${
+                          className={`block h-[2px] rounded-full transition-[width,background-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                             isCurrent
                               ? 'w-24 bg-on-surface'
-                              : 'w-8 bg-outline'
+                              : 'w-7 bg-outline/80 hover:bg-on-surface-variant'
                           }`}
                         />
                         <span
-                          className={`text-[11px] font-medium tabular-nums whitespace-nowrap ${
+                          className={`text-[11px] font-medium tabular-nums whitespace-nowrap transition-colors duration-200 ${
                             isCurrent
                               ? 'text-on-surface'
-                              : 'text-on-surface-variant/80'
+                              : 'text-on-surface-variant/75 hover:text-on-surface'
                           }`}
                         >
                           {String(index + 1).padStart(2, '0')}
@@ -425,20 +656,38 @@ export function OutfitsPage() {
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => selectLookIndex(safeIndex + 1)}
-                disabled={outfits.length <= 1}
-                aria-label="Next look"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-on-surface transition-colors duration-150 hover:bg-surface-container-low disabled:opacity-35"
-              >
-                <span
-                  className="material-symbols-outlined text-[20px]"
-                  aria-hidden="true"
+              <div className="flex shrink-0 items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setIsAutoPlaying((prev) => !prev)}
+                  disabled={outfits.length <= 1}
+                  aria-label={isAutoPlaying ? 'Pause look rotation' : 'Auto-play looks'}
+                  aria-pressed={isAutoPlaying}
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface-variant transition-colors duration-150 hover:bg-surface-container-low hover:text-on-surface disabled:opacity-35"
                 >
-                  arrow_forward
-                </span>
-              </button>
+                  <span
+                    className="material-symbols-outlined text-[18px]"
+                    aria-hidden="true"
+                  >
+                    {isAutoPlaying ? 'pause' : 'play_arrow'}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => selectLookIndex(safeIndex + 1)}
+                  disabled={outfits.length <= 1}
+                  aria-label="Next look"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full text-on-surface transition-colors duration-150 hover:bg-surface-container-low disabled:opacity-35"
+                >
+                  <span
+                    className="material-symbols-outlined text-[19px]"
+                    aria-hidden="true"
+                  >
+                    arrow_forward
+                  </span>
+                </button>
+              </div>
             </div>
           </section>
 
@@ -596,7 +845,7 @@ export function OutfitsPage() {
               </ul>
             </div>
 
-            {/* Pinned Bottom Action Bar (Ink Black CTA matching Nike screenshot) */}
+            {/* Pinned Bottom Action Bar */}
             <div className="flex flex-col gap-4 border-t border-outline/80 bg-surface-container-lowest p-6">
               <div className="flex items-end justify-between gap-3">
                 <div className="flex flex-col">

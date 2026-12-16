@@ -28,6 +28,14 @@ export function GarmentDetailsDrawer({
 
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
+  const [activeImageIdx, setActiveImageIdx] = useState(0);
+
+  const orderedImages = useMemo(() => {
+    if (!product) return [];
+    const imgs = [...product.images];
+    imgs.sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary));
+    return imgs;
+  }, [product]);
 
   const colors = useMemo(() => {
     if (!product) return [];
@@ -58,6 +66,7 @@ export function GarmentDetailsDrawer({
       product.variants.find((v) => v.availableStock > 0) ?? product.variants[0];
     setSelectedColor(firstAvailable?.color ?? null);
     setSelectedSize(firstAvailable?.size ?? null);
+    setActiveImageIdx(0);
   }, [product]);
 
   useEffect(() => {
@@ -91,9 +100,11 @@ export function GarmentDetailsDrawer({
     product.variants[0] ??
     null;
 
-  const primaryImage =
-    product.images.find((img) => img.isPrimary) ?? product.images[0] ?? null;
-  const imageUrl = resolveAssetUrl(primaryImage?.url);
+  const activeImage = orderedImages[activeImageIdx] ?? orderedImages[0] ?? null;
+  const imageUrl = resolveAssetUrl(activeImage?.url);
+  const isTransparentStudioItem =
+    product.subcategory.slug === 'shoes' ||
+    product.subcategory.slug === 'accessories';
   const availableStock = activeVariant?.availableStock ?? 0;
   const isSaved = wishlistItems.some((i) => i.productId === product.id);
   const displayPrice = activeVariant ? activeVariant.price : product.price;
@@ -111,15 +122,23 @@ export function GarmentDetailsDrawer({
         onClick={(e) => e.stopPropagation()}
         className="motion-modal-pop relative grid max-h-[88vh] w-full max-w-[820px] grid-cols-1 overflow-hidden rounded-[24px] border border-outline/80 bg-surface-container-lowest shadow-[0_24px_70px_rgba(0,0,0,0.28)] md:grid-cols-12"
       >
-        {/* Left: Square/Editorial Product Photo */}
-        <div className="relative aspect-[4/3] w-full overflow-hidden bg-surface-container-low sm:aspect-[16/10] md:col-span-6 md:aspect-auto md:h-full md:min-h-[470px] md:max-h-[560px]">
+        {/* Left: Square/Editorial Product Photo (Supports Dark Spotlight for Transparent Shoes/Accessories + Multi-Angle Toggle) */}
+        <div
+          className={`relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden sm:aspect-[16/10] md:col-span-6 md:aspect-auto md:h-full md:min-h-[470px] md:max-h-[560px] ${
+            isTransparentStudioItem ? 'dark-stage-wall p-8' : 'bg-surface-container-low'
+          }`}
+        >
           {imageUrl ? (
             <img
               src={imageUrl}
               alt={product.name}
               width={560}
               height={680}
-              className="h-full w-full object-cover"
+              className={
+                isTransparentStudioItem
+                  ? 'shoe-stage-shadow max-h-[86%] w-auto max-w-[88%] object-contain'
+                  : 'h-full w-full object-cover'
+              }
             />
           ) : (
             <div className="flex h-full w-full flex-col items-center justify-center px-6 text-center">
@@ -128,6 +147,31 @@ export function GarmentDetailsDrawer({
               </span>
             </div>
           )}
+
+          {orderedImages.length >= 2 ? (
+            <div
+              role="tablist"
+              aria-label="Product photo angle"
+              className="absolute bottom-3.5 left-1/2 z-10 inline-flex -translate-x-1/2 items-center gap-1 rounded-full border border-white/15 bg-black/65 p-1 backdrop-blur-md"
+            >
+              {orderedImages.slice(0, 4).map((img, idx) => (
+                <button
+                  key={img.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeImageIdx === idx}
+                  onClick={() => setActiveImageIdx(idx)}
+                  className={`min-h-7 rounded-full px-3 py-0.5 text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors ${
+                    activeImageIdx === idx
+                      ? 'bg-white text-[#141416]'
+                      : 'text-white/75 hover:text-white'
+                  }`}
+                >
+                  {idx === 0 ? 'Front' : idx === 1 ? 'View 2' : `View ${idx + 1}`}
+                </button>
+              ))}
+            </div>
+          ) : null}
 
           {/* Mobile Close Button Overlay */}
           <button

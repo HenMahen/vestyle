@@ -24,7 +24,7 @@ export function ForgotPasswordPage() {
     try {
       const message = await requestPasswordReset(trimmedEmail);
       setStatusMessage(
-        `${message}. Reset links remain valid for 5 minutes and can be used once.`,
+        `${message}. Please check your Gmail inbox (or Spam folder). Reset links remain valid for 5 minutes and can be used once.`,
       );
     } catch (error) {
       if (error instanceof ApiClientError) {

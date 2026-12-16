@@ -80,6 +80,30 @@ export class AuthController {
     };
   }
 
+  @Post('admin/login')
+  @HttpCode(HttpStatus.OK)
+  @Throttle({ default: { limit: 6, ttl: 60000 } })
+  @ResponseMessage('Admin login successful')
+  async loginAdmin(
+    @Body() dto: LoginDto,
+    @Res({ passthrough: true }) res: Response,
+  ) {
+    const result = await this.authService.loginAdmin(dto);
+
+    res.cookie(
+      REFRESH_COOKIE_NAME,
+      result.refreshToken,
+      this.buildRefreshCookieOptions(
+        result.rememberMe ? result.refreshMaxAgeMs : undefined,
+      ),
+    );
+
+    return {
+      accessToken: result.accessToken,
+      user: result.user,
+    };
+  }
+
   @Post('refresh')
   @HttpCode(HttpStatus.OK)
   @ResponseMessage('Token refreshed successfully')

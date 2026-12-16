@@ -1,5 +1,9 @@
-import { useState, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type ChangeEvent, type FormEvent } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  AdminImageStudioPreview,
+  type StudioPreviewKind,
+} from '@/features/admin/components/AdminImageStudioPreview';
 import { ApiClientError } from '@/services/api-client';
 import {
   createProduct,
@@ -17,11 +21,66 @@ import {
 } from '@/services/products.service';
 import type { ProductItem, ProductStatus } from '@/types/product.types';
 import { formatIDR } from '@/utils/currency';
+import {
+  convertImageToWebp,
+  removeBackgroundWithAI,
+  removeSolidBackgroundInstant,
+  type CutoutMode,
+} from '@/utils/image-cutout';
 import { resolveAssetUrl } from '@/utils/media';
+
+interface StagedImage {
+  id: string;
+  rawFile: File;
+  processedFile: File;
+  previewUrl: string;
+  mode: CutoutMode;
+}
+
+const SIZE_PRESETS: Record<StudioPreviewKind, string[]> = {
+  tops: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+  bottoms: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+  shoes: ['37', '38', '39', '40', '41', '42', '43'],
+  accessories: ['One Size', 'S', 'M', 'L', 'XL'],
+  outfit: ['One Size'],
+};
+
+const DEFAULT_SIZES: Record<StudioPreviewKind, string[]> = {
+  tops: ['S', 'M', 'L', 'XL'],
+  bottoms: ['S', 'M', 'L', 'XL'],
+  shoes: ['38', '39', '40'],
+  accessories: ['One Size'],
+  outfit: ['One Size'],
+};
+
+function resolvePreviewKind(subcategorySlug?: string): StudioPreviewKind {
+  const slug = (subcategorySlug ?? '').toLowerCase();
+  if (slug === 'tops') return 'tops';
+  if (slug === 'bottoms') return 'bottoms';
+  if (slug === 'shoes') return 'shoes';
+  if (slug === 'accessories') return 'accessories';
+  return 'tops';
+}
+
+function detectAccessoryGroupLabel(productName: string): string {
+  const text = productName.toLowerCase();
+  if (
+    /glass|frame|aviator|optical|sunglass|kacamata|cap|hat|beanie|beret|scarf|topi|syal/.test(
+      text,
+    )
+  ) {
+    return 'Auto: Mannequin Display (Head/Eyewear)';
+  }
+  if (/watch|timepiece|chrono|jam/.test(text)) {
+    return 'Auto: Direct Display (Watches)';
+  }
+  return 'Auto: Direct Display (Bags / Leather)';
+}
 
 export function AdminProductsPage() {
   const queryClient = useQueryClient();
 
+  const [activeSection, setActiveSection] = useState<'list' | 'editor'>('list');
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'ALL' | ProductStatus>('ALL');
   const [editingProductId, setEditingProductId] = useState<string | null>(null);
@@ -32,10 +91,27 @@ export function AdminProductsPage() {
   const [categoryId, setCategoryId] = useState('');
   const [subcategoryId, setSubcategoryId] = useState('');
   const [price, setPrice] = useState('');
-  const [status, setStatus] = useState<ProductStatus>('DRAFT');
-  const [initialSku, setInitialSku] = useState('');
-  const [initialStock, setInitialStock] = useState('10');
+  const [status, setStatus] = useState<ProductStatus>('ACTIVE');
 
+  // Upload-first staged images (available BEFORE creating product, and for pre-cutout when editing)
+  const [stagedImages, setStagedImages] = useState<StagedImage[]>([]);
+  const [selectedStagedId, setSelectedStagedId] = useState<string | null>(null);
+  const [primaryStagedId, setPrimaryStagedId] = useState<string | null>(null);
+  const [isProcessingImage, setIsProcessingImage] = useState(false);
+  const [aiProgress, setAiProgress] = useState<number | null>(null);
+
+  // Quick Variant Chips for 1-click multi-size creation
+  const [quickSizes, setQuickSizes] = useState<string[]>([
+    'S',
+    'M',
+    'L',
+    'XL',
+  ]);
+  const [customQuickSize, setCustomQuickSize] = useState('');
+  const [quickColor, setQuickColor] = useState('Black');
+  const [quickStockPerSize, setQuickStockPerSize] = useState('10');
+
+  // Manual variant editor (in Edit mode)
   const [variantSize, setVariantSize] = useState('');
   const [variantColor, setVariantColor] = useState('');
   const [variantSku, setVariantSku] = useState('');
@@ -60,7 +136,7 @@ export function AdminProductsPage() {
     queryKey: ['admin-products', search, statusFilter],
     queryFn: () =>
       fetchAdminProducts({
-        limit: 50,
+        limit: 100,
         ...(search.trim() ? { search: search.trim() } : {}),
         ...(statusFilter !== 'ALL' ? { status: statusFilter } : {}),
       }),
@@ -73,21 +149,70 @@ export function AdminProductsPage() {
   });
 
   const products = productsResponse?.data ?? [];
-  const selectedCategory = categories.find((c) => c.id === categoryId) ?? categories[0];
-  const subcategories = selectedCategory?.subcategories ?? [];
+  const selectedCategory =
+    categories.find((c) => c.id === categoryId) ?? categories[0];
+  const subcategories = useMemo(
+    () => selectedCategory?.subcategories ?? [],
+    [selectedCategory],
+  );
+  const activeSubcategory =
+    subcategories.find((s) => s.id === subcategoryId) ?? subcategories[0];
+  const previewKind = resolvePreviewKind(activeSubcategory?.slug);
 
-  function resetToCreateMode() {
+  const activeStagedImage =
+    stagedImages.find((img) => img.id === selectedStagedId) ??
+    stagedImages[0] ??
+    null;
+
+  // Cleanup object URLs on unmount
+  useEffect(() => {
+    return () => {
+      stagedImages.forEach((img) => {
+        if (img.previewUrl.startsWith('blob:')) {
+          URL.revokeObjectURL(img.previewUrl);
+        }
+      });
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  function clearStagedImages() {
+    stagedImages.forEach((img) => {
+      if (img.previewUrl.startsWith('blob:')) {
+        URL.revokeObjectURL(img.previewUrl);
+      }
+    });
+    setStagedImages([]);
+    setSelectedStagedId(null);
+    setPrimaryStagedId(null);
+    setAiProgress(null);
+  }
+
+  function applySubcategoryDefaults(nextSubSlug?: string) {
+    const nextKind = resolvePreviewKind(nextSubSlug);
+    setQuickSizes(DEFAULT_SIZES[nextKind]);
+  }
+
+  function resetToCreateMode(openEditor = true) {
     setEditingProductId(null);
     setName('');
     setDescription('');
-    setCategoryId(categories[0]?.id ?? '');
-    setSubcategoryId(categories[0]?.subcategories[0]?.id ?? '');
+    const firstCat = categories[0];
+    const firstSub = firstCat?.subcategories[0];
+    setCategoryId(firstCat?.id ?? '');
+    setSubcategoryId(firstSub?.id ?? '');
     setPrice('');
-    setStatus('DRAFT');
-    setInitialSku('');
-    setInitialStock('10');
+    setStatus('ACTIVE');
+    applySubcategoryDefaults(firstSub?.slug);
+    setQuickColor('Black');
+    setQuickStockPerSize('10');
+    clearStagedImages();
     setFormError(null);
     setFeedback(null);
+    if (openEditor) {
+      setActiveSection('editor');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 
   function startEdit(product: ProductItem) {
@@ -98,15 +223,171 @@ export function AdminProductsPage() {
     setSubcategoryId(product.subcategory.id);
     setPrice(String(product.basePrice));
     setStatus(product.status);
+    clearStagedImages();
     setFormError(null);
     setFeedback(null);
+    setActiveSection('editor');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   async function refreshAll() {
     await queryClient.invalidateQueries({ queryKey: ['admin-products'] });
+    await queryClient.invalidateQueries({
+      queryKey: ['admin-products-for-outfits'],
+    });
     await queryClient.invalidateQueries({ queryKey: ['public-products'] });
+    await queryClient.invalidateQueries({ queryKey: ['products'] });
     if (editingProductId) {
       await refetchEditing();
+    }
+  }
+
+  async function runCutoutOnFile(file: File, mode: CutoutMode) {
+    if (mode === 'ai') {
+      return removeBackgroundWithAI(file, (pct) => setAiProgress(pct));
+    }
+    if (mode === 'instant') {
+      return removeSolidBackgroundInstant(file);
+    }
+    return convertImageToWebp(file);
+  }
+
+  async function handleStageFiles(event: ChangeEvent<HTMLInputElement>) {
+    const files = Array.from(event.target.files ?? []);
+    event.target.value = '';
+    if (files.length === 0) return;
+
+    setFormError(null);
+    setFeedback(null);
+    setIsProcessingImage(true);
+    setAiProgress(null);
+
+    // Tops, Bottoms, Shoes & Accessories all default to Instant transparent cutout
+    // so uploads immediately blend into the 3D hanging rails, LED shoe shelves & dark spotlight alcoves
+    const defaultMode: CutoutMode = 'instant';
+
+    try {
+      const newlyStaged: StagedImage[] = [];
+      for (const rawFile of files.slice(0, 10 - stagedImages.length)) {
+        const processed = await runCutoutOnFile(rawFile, defaultMode);
+        newlyStaged.push({
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+          rawFile,
+          processedFile: processed.file,
+          previewUrl: processed.previewUrl,
+          mode: processed.mode,
+        });
+      }
+
+      if (newlyStaged.length > 0) {
+        setStagedImages((prev) => [...prev, ...newlyStaged]);
+        setSelectedStagedId(newlyStaged[0].id);
+        setPrimaryStagedId((prev) => prev ?? newlyStaged[0].id);
+      }
+    } catch (err) {
+      setFormError(
+        err instanceof Error
+          ? err.message
+          : 'Failed to prepare image. Use JPG, PNG, or WebP up to 5 MB.',
+      );
+    } finally {
+      setIsProcessingImage(false);
+      setAiProgress(null);
+    }
+  }
+
+  async function handleSwitchStagedCutout(nextMode: CutoutMode) {
+    if (!activeStagedImage) return;
+    setFormError(null);
+    setIsProcessingImage(true);
+    setAiProgress(nextMode === 'ai' ? 5 : null);
+    try {
+      const processed = await runCutoutOnFile(
+        activeStagedImage.rawFile,
+        nextMode,
+      );
+      setStagedImages((prev) =>
+        prev.map((item) => {
+          if (item.id !== activeStagedImage.id) return item;
+          if (item.previewUrl.startsWith('blob:')) {
+            URL.revokeObjectURL(item.previewUrl);
+          }
+          return {
+            ...item,
+            processedFile: processed.file,
+            previewUrl: processed.previewUrl,
+            mode: nextMode,
+          };
+        }),
+      );
+    } catch (err) {
+      setFormError(
+        err instanceof Error
+          ? err.message
+          : 'Cutout failed. You can switch to Instant Cutout or Original.',
+      );
+    } finally {
+      setIsProcessingImage(false);
+      setAiProgress(null);
+    }
+  }
+
+  function removeStagedImage(id: string) {
+    setStagedImages((prev) => {
+      const target = prev.find((i) => i.id === id);
+      if (target?.previewUrl.startsWith('blob:')) {
+        URL.revokeObjectURL(target.previewUrl);
+      }
+      const next = prev.filter((i) => i.id !== id);
+      if (selectedStagedId === id) {
+        setSelectedStagedId(next[0]?.id ?? null);
+      }
+      if (primaryStagedId === id) {
+        setPrimaryStagedId(next[0]?.id ?? null);
+      }
+      return next;
+    });
+  }
+
+  function toggleQuickSize(size: string) {
+    setQuickSizes((prev) =>
+      prev.includes(size) ? prev.filter((s) => s !== size) : [...prev, size],
+    );
+  }
+
+  function handleAddCustomQuickSize() {
+    const trimmed = customQuickSize.trim().toUpperCase();
+    if (!trimmed) return;
+    setQuickSizes((prev) =>
+      prev.includes(trimmed) ? prev : [...prev, trimmed],
+    );
+    setCustomQuickSize('');
+  }
+
+  async function handleUploadStagedToExisting() {
+    if (!editingProductId || stagedImages.length === 0) return;
+    setFormError(null);
+    setFeedback(null);
+    setIsBusy(true);
+    try {
+      const ordered = [...stagedImages].sort((a, b) =>
+        a.id === primaryStagedId ? -1 : b.id === primaryStagedId ? 1 : 0,
+      );
+      await uploadProductImages(
+        editingProductId,
+        ordered.map((s) => s.processedFile),
+      );
+      clearStagedImages();
+      setFeedback(`Uploaded ${ordered.length} WebP image(s) to product.`);
+      await refreshAll();
+    } catch (err) {
+      setFormError(
+        err instanceof ApiClientError
+          ? err.message
+          : 'Image upload failed. Use JPG, PNG, or WebP up to 5 MB.',
+      );
+    } finally {
+      setIsBusy(false);
     }
   }
 
@@ -118,11 +399,19 @@ export function AdminProductsPage() {
     const effectiveCategoryId = categoryId || categories[0]?.id || '';
     const effectiveSubcategoryId =
       subcategoryId ||
-      categories.find((c) => c.id === effectiveCategoryId)?.subcategories[0]?.id ||
+      categories.find((c) => c.id === effectiveCategoryId)?.subcategories[0]
+        ?.id ||
       '';
 
-    if (!name.trim() || !description.trim() || !effectiveCategoryId || !effectiveSubcategoryId) {
-      setFormError('Fill in product name, description, category, and subcategory.');
+    if (
+      !name.trim() ||
+      !description.trim() ||
+      !effectiveCategoryId ||
+      !effectiveSubcategoryId
+    ) {
+      setFormError(
+        'Fill in product name, description, category, and subcategory.',
+      );
       return;
     }
 
@@ -143,8 +432,23 @@ export function AdminProductsPage() {
           price: numericPrice,
           status,
         });
+        if (stagedImages.length > 0) {
+          const ordered = [...stagedImages].sort((a, b) =>
+            a.id === primaryStagedId ? -1 : b.id === primaryStagedId ? 1 : 0,
+          );
+          await uploadProductImages(
+            editingProductId,
+            ordered.map((s) => s.processedFile),
+          );
+          clearStagedImages();
+        }
         setFeedback('Product changes saved.');
       } else {
+        const chosenSizes =
+          quickSizes.length > 0 ? quickSizes : ['One Size'];
+        const stockEach = Math.max(0, Number(quickStockPerSize || 0));
+
+        // Create product without default placeholder SKU so Quick Variant Chips create clean exact SKUs
         const created = await createProduct({
           name: name.trim(),
           description: description.trim(),
@@ -152,11 +456,37 @@ export function AdminProductsPage() {
           subcategoryId: effectiveSubcategoryId,
           price: numericPrice,
           status,
-          ...(initialSku.trim() ? { sku: initialSku.trim() } : {}),
-          ...(initialStock.trim() ? { initialStock: Number(initialStock) } : {}),
         });
+
+        // Upload staged WebP images right away (primary image placed first so backend marks it isPrimary)
+        if (stagedImages.length > 0) {
+          const ordered = [...stagedImages].sort((a, b) =>
+            a.id === primaryStagedId ? -1 : b.id === primaryStagedId ? 1 : 0,
+          );
+          await uploadProductImages(
+            created.id,
+            ordered.map((s) => s.processedFile),
+          );
+        }
+
+        // Create all selected quick size/color variants in one pass
+        for (const sz of chosenSizes) {
+          await createProductVariant(created.id, {
+            size: sz,
+            color: quickColor.trim() || 'Default',
+            stockOnHand: stockEach,
+          });
+        }
+
+        clearStagedImages();
         startEdit(created);
-        setFeedback('Product created. You can now upload images and add variants below.');
+        setFeedback(
+          `Created "${created.name}" with ${chosenSizes.length} variant(s)${
+            stagedImages.length > 0
+              ? ` and ${stagedImages.length} WebP image(s)`
+              : ''
+          }.`,
+        );
       }
       await refreshAll();
     } catch (err) {
@@ -170,14 +500,19 @@ export function AdminProductsPage() {
     }
   }
 
-  async function handleStatusChange(productId: string, nextStatus: ProductStatus) {
+  async function handleStatusChange(
+    productId: string,
+    nextStatus: ProductStatus,
+  ) {
     setFormError(null);
     try {
       await updateProductStatus(productId, nextStatus);
       await refreshAll();
     } catch (err) {
       setFormError(
-        err instanceof ApiClientError ? err.message : 'Unable to update status.',
+        err instanceof ApiClientError
+          ? err.message
+          : 'Unable to update status.',
       );
     }
   }
@@ -189,7 +524,8 @@ export function AdminProductsPage() {
       const result = await deleteOrArchiveProduct(productId);
       setConfirmDeleteId(null);
       if (editingProductId === productId) {
-        resetToCreateMode();
+        resetToCreateMode(false);
+        setActiveSection('list');
       }
       setFeedback(
         result.archived
@@ -199,30 +535,10 @@ export function AdminProductsPage() {
       await refreshAll();
     } catch (err) {
       setFormError(
-        err instanceof ApiClientError ? err.message : 'Unable to remove product.',
-      );
-    }
-  }
-
-  async function handleImageUpload(event: ChangeEvent<HTMLInputElement>) {
-    if (!editingProductId || !event.target.files?.length) return;
-    setFormError(null);
-    setFeedback(null);
-    setIsBusy(true);
-    try {
-      const files = Array.from(event.target.files);
-      await uploadProductImages(editingProductId, files);
-      setFeedback(`Uploaded ${files.length} image(s).`);
-      await refreshAll();
-    } catch (err) {
-      setFormError(
         err instanceof ApiClientError
           ? err.message
-          : 'Image upload failed. Use JPG, PNG, or WebP up to 5 MB.',
+          : 'Unable to remove product.',
       );
-    } finally {
-      event.target.value = '';
-      setIsBusy(false);
     }
   }
 
@@ -258,6 +574,22 @@ export function AdminProductsPage() {
     }
   }
 
+  const existingPrimaryUrl = editingProduct
+    ? resolveAssetUrl(
+        editingProduct.images.find((i) => i.isPrimary)?.url ??
+          editingProduct.images[0]?.url,
+      )
+    : null;
+
+  const studioPreviewUrl =
+    activeStagedImage?.previewUrl ?? existingPrimaryUrl ?? null;
+
+  const visiblePresetSizes = useMemo(() => {
+    const base = SIZE_PRESETS[previewKind];
+    const extras = quickSizes.filter((sz) => !base.includes(sz));
+    return [...base, ...extras];
+  }, [previewKind, quickSizes]);
+
   return (
     <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 p-4 md:p-8">
       <header className="flex flex-wrap items-end justify-between gap-4 border-b border-outline pb-6">
@@ -270,25 +602,102 @@ export function AdminProductsPage() {
           </h1>
         </div>
 
-        <button
-          type="button"
-          onClick={resetToCreateMode}
-          className="inline-flex min-h-11 items-center gap-2 bg-primary px-5 py-2.5 text-[12px] font-medium uppercase tracking-[0.08em] text-on-primary transition-colors duration-150 hover:bg-secondary"
-        >
-          <span
-            className="material-symbols-outlined text-[18px]"
-            aria-hidden="true"
+        <div className="flex flex-wrap items-center gap-2">
+          {activeSection === 'editor' ? (
+            <button
+              type="button"
+              onClick={() => setActiveSection('list')}
+              className="inline-flex min-h-11 items-center gap-2 border border-outline bg-surface-container-lowest px-5 py-2.5 text-[12px] font-medium uppercase tracking-[0.08em] text-on-surface transition-colors hover:border-on-surface"
+            >
+              <span
+                className="material-symbols-outlined text-[18px]"
+                aria-hidden="true"
+              >
+                arrow_back
+              </span>
+              Back to Catalog
+            </button>
+          ) : null}
+
+          <button
+            type="button"
+            onClick={() => resetToCreateMode(true)}
+            className="inline-flex min-h-11 items-center gap-2 bg-primary px-5 py-2.5 text-[12px] font-medium uppercase tracking-[0.08em] text-on-primary transition-colors duration-150 hover:bg-secondary"
           >
-            add
-          </span>
-          Add New Product
-        </button>
+            <span
+              className="material-symbols-outlined text-[18px]"
+              aria-hidden="true"
+            >
+              add
+            </span>
+            Add New Product
+          </button>
+        </div>
       </header>
 
-      <div className="grid grid-cols-1 gap-8 xl:grid-cols-12 xl:items-start">
+      {/* Dedicated Section Switcher inside /admin/products */}
+      <div
+        role="tablist"
+        aria-label="Product management sections"
+        className="flex flex-wrap items-center gap-2 border-b border-outline pb-4"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeSection === 'list'}
+          onClick={() => setActiveSection('list')}
+          className={`inline-flex min-h-10 items-center gap-2 border px-4 py-2 text-[12px] font-medium uppercase tracking-[0.08em] transition-colors ${
+            activeSection === 'list'
+              ? 'border-primary bg-primary text-on-primary'
+              : 'border-outline bg-surface-container-lowest text-on-surface-variant hover:border-on-surface hover:text-on-surface'
+          }`}
+        >
+          <span>Catalog Directory</span>
+          <span className="tabular-nums opacity-80">({products.length})</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeSection === 'editor'}
+          onClick={() => {
+            if (activeSection !== 'editor') {
+              setActiveSection('editor');
+            }
+          }}
+          className={`inline-flex min-h-10 items-center gap-2 border px-4 py-2 text-[12px] font-medium uppercase tracking-[0.08em] transition-colors ${
+            activeSection === 'editor'
+              ? 'border-primary bg-primary text-on-primary'
+              : 'border-outline bg-surface-container-lowest text-on-surface-variant hover:border-on-surface hover:text-on-surface'
+          }`}
+        >
+          <span
+            className="material-symbols-outlined text-[16px]"
+            aria-hidden="true"
+          >
+            {editingProductId ? 'edit' : 'add_box'}
+          </span>
+          <span>
+            {editingProductId
+              ? `Edit Product: ${name || 'Selected'}`
+              : 'Add Product Studio'}
+          </span>
+        </button>
+      </div>
+
+      {activeSection === 'list' && feedback ? (
+        <div
+          role="status"
+          className="border border-primary/30 bg-primary-container px-4 py-3 text-[13px] text-on-primary-container"
+        >
+          {feedback}
+        </div>
+      ) : null}
+
+      {activeSection === 'list' ? (
         <section
           aria-labelledby="catalog-directory-heading"
-          className="border border-outline bg-surface-container-lowest p-6 xl:col-span-7"
+          className="border border-outline bg-surface-container-lowest p-6"
         >
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-outline pb-4">
             <div>
@@ -345,11 +754,17 @@ export function AdminProductsPage() {
 
           <div className="mt-4">
             {isLoading ? (
-              <p role="status" className="py-10 text-center text-[14px] text-on-surface-variant">
+              <p
+                role="status"
+                className="py-10 text-center text-[14px] text-on-surface-variant"
+              >
                 Loading product catalog...
               </p>
             ) : error ? (
-              <div role="alert" className="py-8 text-center text-[14px] text-error">
+              <div
+                role="alert"
+                className="py-8 text-center text-[14px] text-error"
+              >
                 <p>
                   {error instanceof ApiClientError
                     ? error.message
@@ -369,7 +784,8 @@ export function AdminProductsPage() {
                   No products match this filter
                 </p>
                 <p className="mt-1 text-[13px] text-on-surface-variant">
-                  Adjust your search or use the editor panel to create a product.
+                  Adjust your search or use the editor panel to create a
+                  product.
                 </p>
               </div>
             ) : (
@@ -381,7 +797,9 @@ export function AdminProductsPage() {
                       <th className="px-3 py-3 font-medium">Price</th>
                       <th className="px-3 py-3 font-medium">Stock</th>
                       <th className="px-3 py-3 font-medium">Status</th>
-                      <th className="px-3 py-3 text-right font-medium">Actions</th>
+                      <th className="px-3 py-3 text-right font-medium">
+                        Actions
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-outline">
@@ -410,7 +828,7 @@ export function AdminProductsPage() {
                                     alt=""
                                     width={44}
                                     height={56}
-                                    className="h-full w-full object-cover"
+                                    className="h-full w-full object-contain"
                                   />
                                 ) : (
                                   <div className="flex h-full w-full items-center justify-center text-[10px] uppercase text-on-surface-variant">
@@ -423,7 +841,8 @@ export function AdminProductsPage() {
                                   {product.name}
                                 </p>
                                 <p className="mt-0.5 text-[11px] uppercase tracking-[0.04em] text-on-surface-variant">
-                                  {product.category.name} / {product.subcategory.name} ·{' '}
+                                  {product.category.name} /{' '}
+                                  {product.subcategory.name} ·{' '}
                                   {product.variants.length} variant(s)
                                 </p>
                               </div>
@@ -504,24 +923,40 @@ export function AdminProductsPage() {
             )}
           </div>
         </section>
-
+      ) : (
         <section
           aria-labelledby="product-editor-heading"
-          className="flex flex-col gap-6 border border-outline bg-surface-container-lowest p-6 xl:sticky xl:top-6 xl:col-span-5"
+          className="flex flex-col gap-6 border border-outline bg-surface-container-lowest p-6 md:p-8"
         >
-          <div className="border-b border-outline pb-4">
-            <p className="text-[11px] font-medium uppercase tracking-[1.2px] text-primary">
-              Product Editor
-            </p>
-            <h2
-              id="product-editor-heading"
-              className="mt-1 font-headline text-[26px] font-medium text-on-surface"
+          <div className="flex flex-wrap items-start justify-between gap-4 border-b border-outline pb-4">
+            <div>
+              <p className="text-[11px] font-medium uppercase tracking-[1.2px] text-primary">
+                Product Studio Editor
+              </p>
+              <h2
+                id="product-editor-heading"
+                className="mt-1 font-headline text-[28px] font-medium text-on-surface"
+              >
+                {editingProductId ? `Edit Product: ${name}` : 'Create New Product'}
+              </h2>
+              <p className="mt-1 text-[13px] text-on-surface-variant">
+                Upload photos on the left to preview them live in 3D &amp; remove
+                backgrounds, then complete product details and sizes on the right.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setActiveSection('list')}
+              className="inline-flex min-h-10 items-center gap-1.5 border border-outline bg-surface px-4 py-2 text-[11px] font-medium uppercase tracking-[0.08em] text-on-surface transition-colors hover:border-on-surface"
             >
-              {editingProductId ? 'Edit Product' : 'Create New Product'}
-            </h2>
-            <p className="mt-1 text-[13px] text-on-surface-variant">
-              Categories are seeded and read-only. Base price is stored in IDR.
-            </p>
+              <span
+                className="material-symbols-outlined text-[16px]"
+                aria-hidden="true"
+              >
+                arrow_back
+              </span>
+              Back to List
+            </button>
           </div>
 
           {feedback ? (
@@ -544,222 +979,407 @@ export function AdminProductsPage() {
 
           <form
             onSubmit={(e) => void handleProductSubmit(e)}
-            className="flex flex-col gap-4"
+            className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start"
             noValidate
           >
-            <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor="prod-name"
-                className="text-[11px] font-medium uppercase tracking-[0.08em] text-on-surface-variant"
-              >
-                Product Name
-              </label>
-              <input
-                id="prod-name"
-                type="text"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="e.g. Heavyweight Wool Coat"
-                className="min-h-11 border border-outline bg-surface-container-lowest px-3.5 py-2 text-[14px] text-on-surface focus:border-primary focus:outline-none"
-              />
-            </div>
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="flex flex-col gap-1.5">
-                <label
-                  htmlFor="prod-category"
-                  className="text-[11px] font-medium uppercase tracking-[0.08em] text-on-surface-variant"
-                >
-                  Category
-                </label>
-                <select
-                  id="prod-category"
-                  value={categoryId || selectedCategory?.id || ''}
-                  onChange={(e) => {
-                    const nextCatId = e.target.value;
-                    setCategoryId(nextCatId);
-                    const nextCat = categories.find((c) => c.id === nextCatId);
-                    setSubcategoryId(nextCat?.subcategories[0]?.id ?? '');
-                  }}
-                  className="min-h-11 border border-outline bg-surface-container-lowest px-3 py-2 text-[14px] text-on-surface focus:border-primary focus:outline-none"
-                >
-                  {categories.map((cat) => (
-                    <option key={cat.id} value={cat.id}>
-                      {cat.name}
-                    </option>
-                  ))}
-                </select>
+            {/* LEFT STUDIO COLUMN: Upload Images First + Large Live 3D Contextual Preview */}
+            <div className="space-y-4 lg:col-span-5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-on-surface">
+                  1. Upload Product Images ({stagedImages.length} staged)
+                </span>
+                {stagedImages.length > 0 ? (
+                  <button
+                    type="button"
+                    onClick={clearStagedImages}
+                    className="text-[11px] font-medium text-error hover:underline"
+                  >
+                    Clear staged
+                  </button>
+                ) : null}
               </div>
 
-              <div className="flex flex-col gap-1.5">
-                <label
-                  htmlFor="prod-subcategory"
-                  className="text-[11px] font-medium uppercase tracking-[0.08em] text-on-surface-variant"
+              <label className="flex min-h-20 cursor-pointer flex-col items-center justify-center gap-1 border border-dashed border-outline bg-surface px-4 py-4 text-center transition-colors hover:border-primary">
+                <span
+                  className="material-symbols-outlined text-[24px] text-primary"
+                  aria-hidden="true"
                 >
-                  Subcategory
-                </label>
-                <select
-                  id="prod-subcategory"
-                  value={subcategoryId || subcategories[0]?.id || ''}
-                  onChange={(e) => setSubcategoryId(e.target.value)}
-                  className="min-h-11 border border-outline bg-surface-container-lowest px-3 py-2 text-[14px] text-on-surface focus:border-primary focus:outline-none"
-                >
-                  {subcategories.map((sub) => (
-                    <option key={sub.id} value={sub.id}>
-                      {sub.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="flex flex-col gap-1.5">
-                <label
-                  htmlFor="prod-price"
-                  className="text-[11px] font-medium uppercase tracking-[0.08em] text-on-surface-variant"
-                >
-                  Base Price (IDR)
-                </label>
+                  upload_file
+                </span>
+                <span className="text-[12px] font-medium text-on-surface">
+                  {stagedImages.length > 0
+                    ? 'Add more angles (JPG, PNG, WebP)'
+                    : 'Drop or click to upload product photo(s)'}
+                </span>
+                <span className="text-[11px] text-on-surface-variant">
+                  Auto-converted to .webp · Up to 10 images (max 5 MB each)
+                </span>
                 <input
-                  id="prod-price"
-                  type="number"
-                  min={0}
-                  step={1000}
-                  required
-                  value={price}
-                  onChange={(e) => setPrice(e.target.value)}
-                  placeholder="350000"
-                  className="min-h-11 border border-outline bg-surface-container-lowest px-3.5 py-2 text-[14px] tabular-nums text-on-surface focus:border-primary focus:outline-none"
+                  type="file"
+                  multiple
+                  accept="image/jpeg,image/png,image/webp"
+                  onChange={(e) => void handleStageFiles(e)}
+                  className="sr-only"
                 />
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <label
-                  htmlFor="prod-status"
-                  className="text-[11px] font-medium uppercase tracking-[0.08em] text-on-surface-variant"
-                >
-                  Status
-                </label>
-                <select
-                  id="prod-status"
-                  value={status}
-                  onChange={(e) => setStatus(e.target.value as ProductStatus)}
-                  className="min-h-11 border border-outline bg-surface-container-lowest px-3 py-2 text-[14px] text-on-surface focus:border-primary focus:outline-none"
-                >
-                  <option value="DRAFT">DRAFT</option>
-                  <option value="ACTIVE">ACTIVE</option>
-                  <option value="ARCHIVED">ARCHIVED</option>
-                </select>
-              </div>
-            </div>
-
-            <div className="flex flex-col gap-1.5">
-              <label
-                htmlFor="prod-description"
-                className="text-[11px] font-medium uppercase tracking-[0.08em] text-on-surface-variant"
-              >
-                Description
               </label>
-              <textarea
-                id="prod-description"
-                rows={3}
-                required
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                placeholder="Fabric weight, fit silhouette, and garment details"
-                className="border border-outline bg-surface-container-lowest px-3.5 py-2.5 text-[14px] text-on-surface focus:border-primary focus:outline-none"
+
+              <AdminImageStudioPreview
+                imageUrl={studioPreviewUrl}
+                kind={previewKind}
+                label={name || 'Product preview'}
+                accessoryHint={
+                  previewKind === 'accessories'
+                    ? detectAccessoryGroupLabel(name)
+                    : undefined
+                }
+                cutoutMode={activeStagedImage?.mode ?? 'original'}
+                isProcessing={isProcessingImage}
+                aiProgress={aiProgress}
+                canRunCutout={Boolean(activeStagedImage)}
+                onSelectCutoutMode={(nextMode) =>
+                  void handleSwitchStagedCutout(nextMode)
+                }
               />
+
+              {stagedImages.length > 0 ? (
+                <div className="space-y-2">
+                  <div className="grid grid-cols-4 gap-2">
+                    {stagedImages.map((img) => {
+                      const isSelected = img.id === activeStagedImage?.id;
+                      const isPrimary = img.id === primaryStagedId;
+                      return (
+                        <div
+                          key={img.id}
+                          className={`relative border bg-surface p-1 ${
+                            isSelected ? 'border-primary' : 'border-outline'
+                          }`}
+                        >
+                          <button
+                            type="button"
+                            onClick={() => setSelectedStagedId(img.id)}
+                            className="block aspect-square w-full overflow-hidden bg-[linear-gradient(45deg,#eceef2_25%,transparent_25%),linear-gradient(-45deg,#eceef2_25%,transparent_25%),linear-gradient(45deg,transparent_75%,#eceef2_75%),linear-gradient(-45deg,transparent_75%,#eceef2_75%)] bg-[length:12px_12px] bg-[position:0_0,0_6px,6px_-6px,-6px_0]"
+                          >
+                            <img
+                              src={img.previewUrl}
+                              alt=""
+                              className="h-full w-full object-contain"
+                            />
+                          </button>
+                          <div className="mt-1 flex items-center justify-between gap-1">
+                            <button
+                              type="button"
+                              onClick={() => setPrimaryStagedId(img.id)}
+                              className={`text-[9px] font-semibold uppercase tracking-[0.05em] ${
+                                isPrimary
+                                  ? 'text-primary'
+                                  : 'text-on-surface-variant hover:text-on-surface'
+                              }`}
+                            >
+                              {isPrimary ? 'Primary' : 'Set Main'}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => removeStagedImage(img.id)}
+                              aria-label="Remove staged image"
+                              className="text-[11px] font-semibold text-error hover:opacity-75"
+                            >
+                              ×
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {editingProductId ? (
+                    <button
+                      type="button"
+                      disabled={isBusy || isProcessingImage}
+                      onClick={() => void handleUploadStagedToExisting()}
+                      className="min-h-10 w-full border border-primary bg-primary-container px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-on-primary-container transition-colors hover:bg-primary hover:text-on-primary disabled:opacity-50"
+                    >
+                      Upload {stagedImages.length} Staged Image(s) Now
+                    </button>
+                  ) : null}
+                </div>
+              ) : null}
             </div>
 
-            {!editingProductId ? (
+            {/* RIGHT STUDIO COLUMN: Category, Product Details, Quick Variant Chips & Submit */}
+            <div className="space-y-5 lg:col-span-7">
+              <div className="space-y-3.5">
+              <span className="block text-[11px] font-semibold uppercase tracking-[0.08em] text-on-surface">
+                2. Product Details
+              </span>
+
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <div className="flex flex-col gap-1.5">
                   <label
-                    htmlFor="prod-init-sku"
+                    htmlFor="prod-category"
                     className="text-[11px] font-medium uppercase tracking-[0.08em] text-on-surface-variant"
                   >
-                    Default SKU (Optional)
+                    Category
                   </label>
-                  <input
-                    id="prod-init-sku"
-                    type="text"
-                    value={initialSku}
-                    onChange={(e) => setInitialSku(e.target.value)}
-                    placeholder="Auto-generated if blank"
-                    className="min-h-11 border border-outline bg-surface-container-lowest px-3.5 py-2 text-[13px] text-on-surface focus:border-primary focus:outline-none"
-                  />
+                  <select
+                    id="prod-category"
+                    value={categoryId || selectedCategory?.id || ''}
+                    onChange={(e) => {
+                      const nextCatId = e.target.value;
+                      setCategoryId(nextCatId);
+                      const nextCat = categories.find(
+                        (c) => c.id === nextCatId,
+                      );
+                      const nextSub = nextCat?.subcategories[0];
+                      setSubcategoryId(nextSub?.id ?? '');
+                      if (!editingProductId) {
+                        applySubcategoryDefaults(nextSub?.slug);
+                      }
+                    }}
+                    className="min-h-11 border border-outline bg-surface-container-lowest px-3 py-2 text-[14px] text-on-surface focus:border-primary focus:outline-none"
+                  >
+                    {categories.map((cat) => (
+                      <option key={cat.id} value={cat.id}>
+                        {cat.name}
+                      </option>
+                    ))}
+                  </select>
                 </div>
+
                 <div className="flex flex-col gap-1.5">
                   <label
-                    htmlFor="prod-init-stock"
+                    htmlFor="prod-subcategory"
                     className="text-[11px] font-medium uppercase tracking-[0.08em] text-on-surface-variant"
                   >
-                    Initial Stock
+                    Subcategory
+                  </label>
+                  <select
+                    id="prod-subcategory"
+                    value={subcategoryId || subcategories[0]?.id || ''}
+                    onChange={(e) => {
+                      const nextId = e.target.value;
+                      setSubcategoryId(nextId);
+                      const nextSub = subcategories.find(
+                        (s) => s.id === nextId,
+                      );
+                      if (!editingProductId) {
+                        applySubcategoryDefaults(nextSub?.slug);
+                      }
+                    }}
+                    className="min-h-11 border border-outline bg-surface-container-lowest px-3 py-2 text-[14px] text-on-surface focus:border-primary focus:outline-none"
+                  >
+                    {subcategories.map((sub) => (
+                      <option key={sub.id} value={sub.id}>
+                        {sub.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="prod-name"
+                  className="text-[11px] font-medium uppercase tracking-[0.08em] text-on-surface-variant"
+                >
+                  Product Name
+                </label>
+                <input
+                  id="prod-name"
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="e.g. Heavyweight Wool Coat"
+                  className="min-h-11 border border-outline bg-surface-container-lowest px-3.5 py-2 text-[14px] text-on-surface focus:border-primary focus:outline-none"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="prod-price"
+                    className="text-[11px] font-medium uppercase tracking-[0.08em] text-on-surface-variant"
+                  >
+                    Base Price (IDR)
                   </label>
                   <input
-                    id="prod-init-stock"
+                    id="prod-price"
                     type="number"
                     min={0}
-                    value={initialStock}
-                    onChange={(e) => setInitialStock(e.target.value)}
-                    className="min-h-11 border border-outline bg-surface-container-lowest px-3.5 py-2 text-[13px] tabular-nums text-on-surface focus:border-primary focus:outline-none"
+                    step={1000}
+                    required
+                    value={price}
+                    onChange={(e) => setPrice(e.target.value)}
+                    placeholder="750000"
+                    className="min-h-11 border border-outline bg-surface-container-lowest px-3.5 py-2 text-[14px] tabular-nums text-on-surface focus:border-primary focus:outline-none"
                   />
+                </div>
+
+                <div className="flex flex-col gap-1.5">
+                  <label
+                    htmlFor="prod-status"
+                    className="text-[11px] font-medium uppercase tracking-[0.08em] text-on-surface-variant"
+                  >
+                    Status
+                  </label>
+                  <select
+                    id="prod-status"
+                    value={status}
+                    onChange={(e) =>
+                      setStatus(e.target.value as ProductStatus)
+                    }
+                    className="min-h-11 border border-outline bg-surface-container-lowest px-3 py-2 text-[14px] text-on-surface focus:border-primary focus:outline-none"
+                  >
+                    <option value="ACTIVE">ACTIVE (Live in Store)</option>
+                    <option value="DRAFT">DRAFT</option>
+                    <option value="ARCHIVED">ARCHIVED</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <label
+                  htmlFor="prod-description"
+                  className="text-[11px] font-medium uppercase tracking-[0.08em] text-on-surface-variant"
+                >
+                  Description
+                </label>
+                <textarea
+                  id="prod-description"
+                  rows={3}
+                  required
+                  value={description}
+                  onChange={(e) => setDescription(e.target.value)}
+                  placeholder="Fabric weight, fit silhouette, and garment details"
+                  className="border border-outline bg-surface-container-lowest px-3.5 py-2.5 text-[14px] text-on-surface focus:border-primary focus:outline-none"
+                />
+              </div>
+            </div>
+
+            {/* STEP 3: Quick Variant Chips (Create Mode: 1-click multi-size setup) */}
+            {!editingProductId ? (
+              <div className="space-y-3 border-t border-outline pt-4">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-on-surface">
+                    3. Quick Sizes &amp; Stock
+                  </span>
+                  <span className="text-[11px] text-on-surface-variant">
+                    {quickSizes.length} size(s) selected
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {visiblePresetSizes.map((sz) => {
+                    const active = quickSizes.includes(sz);
+                    return (
+                      <button
+                        key={sz}
+                        type="button"
+                        onClick={() => toggleQuickSize(sz)}
+                        className={`min-h-9 min-w-11 border px-3 py-1 text-[12px] font-medium transition-colors ${
+                          active
+                            ? 'border-primary bg-primary text-on-primary'
+                            : 'border-outline bg-surface text-on-surface hover:border-on-surface'
+                        }`}
+                      >
+                        {sz}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="flex gap-2">
+                  <input
+                    type="text"
+                    value={customQuickSize}
+                    onChange={(e) => setCustomQuickSize(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        handleAddCustomQuickSize();
+                      }
+                    }}
+                    placeholder="Add custom size (e.g. XL, XXL, 44)"
+                    aria-label="Custom size"
+                    className="min-h-10 flex-1 border border-outline bg-surface-container-lowest px-3 py-1.5 text-[12px] text-on-surface focus:border-primary focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleAddCustomQuickSize}
+                    className="min-h-10 border border-outline bg-surface px-3.5 text-[11px] font-medium uppercase tracking-[0.06em] text-on-surface transition-colors hover:border-primary hover:text-primary"
+                  >
+                    + Add Size
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="flex flex-col gap-1.5">
+                    <label
+                      htmlFor="prod-quick-color"
+                      className="text-[11px] font-medium uppercase tracking-[0.08em] text-on-surface-variant"
+                    >
+                      Color
+                    </label>
+                    <input
+                      id="prod-quick-color"
+                      type="text"
+                      value={quickColor}
+                      onChange={(e) => setQuickColor(e.target.value)}
+                      placeholder="e.g. Black, Ivory, Navy"
+                      className="min-h-11 border border-outline bg-surface-container-lowest px-3.5 py-2 text-[13px] text-on-surface focus:border-primary focus:outline-none"
+                    />
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <label
+                      htmlFor="prod-quick-stock"
+                      className="text-[11px] font-medium uppercase tracking-[0.08em] text-on-surface-variant"
+                    >
+                      Stock per Size
+                    </label>
+                    <input
+                      id="prod-quick-stock"
+                      type="number"
+                      min={0}
+                      value={quickStockPerSize}
+                      onChange={(e) => setQuickStockPerSize(e.target.value)}
+                      className="min-h-11 border border-outline bg-surface-container-lowest px-3.5 py-2 text-[13px] tabular-nums text-on-surface focus:border-primary focus:outline-none"
+                    />
+                  </div>
                 </div>
               </div>
             ) : null}
 
             <button
               type="submit"
-              disabled={isBusy}
-              className="inline-flex min-h-11 w-full items-center justify-center bg-primary px-6 py-2.5 text-[12px] font-medium uppercase tracking-[0.08em] text-on-primary transition-colors duration-150 hover:bg-secondary disabled:opacity-60"
+              disabled={isBusy || isProcessingImage}
+              className="inline-flex min-h-12 w-full items-center justify-center bg-primary px-6 py-3 text-[12px] font-medium uppercase tracking-[0.08em] text-on-primary transition-colors duration-150 hover:bg-secondary disabled:opacity-60"
             >
               {isBusy
                 ? 'Saving...'
                 : editingProductId
                   ? 'Save Product Changes'
-                  : 'Create Product'}
+                  : 'Create Product & Publish'}
             </button>
+            </div>
           </form>
 
+          {/* Existing Images & Variant Manager in Edit Mode */}
           {editingProduct ? (
-            <>
-              <div className="border-t border-outline pt-6">
+            <div className="grid grid-cols-1 gap-8 border-t border-outline pt-6 lg:grid-cols-12">
+              <div className="lg:col-span-5">
                 <div className="flex items-baseline justify-between gap-2">
                   <h3 className="font-headline text-[21px] font-medium text-on-surface">
-                    Multi-Angle Product Images
+                    Saved Product Images
                   </h3>
                   <span className="text-[11px] font-medium uppercase tracking-[0.08em] tabular-nums text-on-surface-variant">
                     {editingProduct.images.length} file(s)
                   </span>
                 </div>
 
-                <label className="mt-3 flex min-h-24 cursor-pointer flex-col items-center justify-center gap-1.5 border border-dashed border-outline bg-surface px-4 py-5 text-center transition-colors hover:border-primary">
-                  <span
-                    className="material-symbols-outlined text-[24px] text-primary"
-                    aria-hidden="true"
-                  >
-                    upload_file
-                  </span>
-                  <span className="text-[12px] font-medium uppercase tracking-[0.08em] text-on-surface">
-                    Upload JPG, PNG, or WebP
-                  </span>
-                  <span className="text-[11px] text-on-surface-variant">
-                    Select one or multiple garment angles (max 5 MB each)
-                  </span>
-                  <input
-                    type="file"
-                    multiple
-                    accept="image/jpeg,image/png,image/webp"
-                    onChange={(e) => void handleImageUpload(e)}
-                    className="sr-only"
-                  />
-                </label>
-
                 {editingProduct.images.length === 0 ? (
                   <p className="mt-3 text-[13px] text-on-surface-variant">
-                    No images uploaded yet.
+                    No images uploaded yet. Use the upload dropzone above to add
+                    images.
                   </p>
                 ) : (
                   <div className="mt-4 grid grid-cols-3 gap-3">
@@ -769,7 +1389,9 @@ export function AdminProductsPage() {
                         <div
                           key={image.id}
                           className={`border bg-surface p-2 ${
-                            image.isPrimary ? 'border-primary' : 'border-outline'
+                            image.isPrimary
+                              ? 'border-primary'
+                              : 'border-outline'
                           }`}
                         >
                           <div className="relative aspect-[3/4] overflow-hidden bg-surface-container-low">
@@ -779,7 +1401,7 @@ export function AdminProductsPage() {
                                 alt=""
                                 width={160}
                                 height={213}
-                                className="h-full w-full object-cover"
+                                className="h-full w-full object-contain"
                               />
                             ) : null}
                             {image.isPrimary ? (
@@ -825,7 +1447,7 @@ export function AdminProductsPage() {
                 )}
               </div>
 
-              <div className="border-t border-outline pt-6">
+              <div className="lg:col-span-7">
                 <div className="flex items-baseline justify-between gap-2">
                   <h3 className="font-headline text-[21px] font-medium text-on-surface">
                     Variants &amp; Stock
@@ -843,7 +1465,8 @@ export function AdminProductsPage() {
                     >
                       <div>
                         <p className="font-medium text-on-surface">
-                          {variant.color || 'Default'} / {variant.size || 'One Size'}
+                          {variant.color || 'Default'} /{' '}
+                          {variant.size || 'One Size'}
                         </p>
                         <p className="mt-0.5 text-[11px] tabular-nums text-on-surface-variant">
                           {variant.sku} · {formatIDR(variant.price)} · Avail:{' '}
@@ -923,10 +1546,10 @@ export function AdminProductsPage() {
                   </button>
                 </form>
               </div>
-            </>
+            </div>
           ) : null}
         </section>
-      </div>
+      )}
     </div>
   );
 }

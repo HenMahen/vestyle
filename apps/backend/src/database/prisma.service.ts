@@ -8,6 +8,15 @@ export class PrismaService
 {
   private readonly logger = new Logger(PrismaService.name);
 
+  constructor() {
+    super({
+      transactionOptions: {
+        maxWait: 15_000,
+        timeout: 30_000,
+      },
+    });
+  }
+
   async onModuleInit(): Promise<void> {
     try {
       await this.$connect();

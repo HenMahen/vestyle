@@ -133,9 +133,19 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
     const lowStockAlerts: LowStockAlertItem[] = [];
 
     const createdOrder = await this.prisma.$transaction(async (tx) => {
-      const address = await tx.address.findUnique({
-        where: { id: dto.addressId },
-      });
+      const variantIds = requestedItems.map((i) => i.variantId);
+      const [address, variants, setting] = await Promise.all([
+        tx.address.findUnique({
+          where: { id: dto.addressId },
+        }),
+        tx.productVariant.findMany({
+          where: { id: { in: variantIds } },
+          include: {
+            product: true,
+          },
+        }),
+        tx.storeSetting.findFirst(),
+      ]);
 
       if (!address) {
         throw new NotFoundException('Shipping address not found');
@@ -146,14 +156,6 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
           'You cannot use another customer shipping address',
         );
       }
-
-      const variantIds = requestedItems.map((i) => i.variantId);
-      const variants = await tx.productVariant.findMany({
-        where: { id: { in: variantIds } },
-        include: {
-          product: true,
-        },
-      });
 
       const variantMap = new Map(variants.map((v) => [v.id, v]));
 
@@ -250,7 +252,6 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
         });
       }
 
-      const setting = await tx.storeSetting.findFirst();
       const shippingFee = setting
         ? Number(setting.flatShippingFee)
         : DEFAULT_FLAT_SHIPPING_FEE;
@@ -290,24 +291,26 @@ export class OrdersService implements OnModuleInit, OnModuleDestroy {
         include: ORDER_INCLUDE,
       });
 
-      for (const item of preparedItems) {
-        await tx.productVariant.update({
-          where: { id: item.variantId },
-          data: {
-            stockReserved: { increment: item.quantity },
-          },
-        });
+      await Promise.all(
+        preparedItems.map(async (item) => {
+          await tx.productVariant.update({
+            where: { id: item.variantId },
+            data: {
+              stockReserved: { increment: item.quantity },
+            },
+          });
 
-        await tx.inventoryMovement.create({
-          data: {
-            variantId: item.variantId,
-            movementType: InventoryMovementType.STOCK_RESERVED,
-            quantity: item.quantity,
-            referenceKey: `ORDER_RESERVE_${order.id}_${item.variantId}`,
-            note: `Reserved for order ${order.orderNumber}`,
-          },
-        });
-      }
+          await tx.inventoryMovement.create({
+            data: {
+              variantId: item.variantId,
+              movementType: InventoryMovementType.STOCK_RESERVED,
+              quantity: item.quantity,
+              referenceKey: `ORDER_RESERVE_${order.id}_${item.variantId}`,
+              note: `Reserved for order ${order.orderNumber}`,
+            },
+          });
+        }),
+      );
 
       return order;
     });

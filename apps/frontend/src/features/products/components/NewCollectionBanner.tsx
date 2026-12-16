@@ -12,7 +12,7 @@ interface BannerSlide {
 const NEW_COLLECTION_SLIDES: BannerSlide[] = [
   {
     id: 'nc-women-1',
-    image: '/images/banners/new-collection-1.png',
+    image: '/images/banners/new-collection-1.webp',
     alt: 'New Collection look 1',
     bgHex: '#E9E6DD',
     width: 896,
@@ -20,7 +20,7 @@ const NEW_COLLECTION_SLIDES: BannerSlide[] = [
   },
   {
     id: 'nc-men-1',
-    image: '/images/banners/new-collection-2.png',
+    image: '/images/banners/new-collection-2.webp',
     alt: 'New Collection look 2',
     bgHex: '#DBE0E4',
     width: 896,
@@ -28,7 +28,7 @@ const NEW_COLLECTION_SLIDES: BannerSlide[] = [
   },
   {
     id: 'nc-women-2',
-    image: '/images/banners/new-collection-3.png',
+    image: '/images/banners/new-collection-3.webp',
     alt: 'New Collection look 3',
     bgHex: '#E3E6EA',
     width: 896,
@@ -36,7 +36,7 @@ const NEW_COLLECTION_SLIDES: BannerSlide[] = [
   },
   {
     id: 'nc-men-2',
-    image: '/images/banners/new-collection-4.png?v=2',
+    image: '/images/banners/new-collection-4.webp',
     alt: 'New Collection look 4',
     bgHex: '#E8EDF4',
     width: 896,

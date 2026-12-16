@@ -85,21 +85,40 @@ export class EmailService {
   private readonly transporter: Transporter | null;
   private readonly fromAddress: string;
   private readonly adminNotificationEmail: string;
+  private readonly frontendUrl: string;
+  private readonly isDevMode: boolean;
 
   constructor(private readonly configService: ConfigService) {
-    const host = this.configService.get<string>('SMTP_HOST');
+    const host = this.configService.get<string>('SMTP_HOST')?.trim();
     const port = Number(this.configService.get<string>('SMTP_PORT') || 2525);
-    const user = this.configService.get<string>('SMTP_USER');
-    const pass = this.configService.get<string>('SMTP_PASSWORD');
+    const user = this.configService.get<string>('SMTP_USER')?.trim();
+    const rawPass = this.configService.get<string>('SMTP_PASSWORD');
+    const pass = rawPass ? rawPass.replace(/\s+/g, '') : '';
     const nodeEnv = this.configService.get<string>('NODE_ENV');
+    this.isDevMode = nodeEnv !== 'production' && nodeEnv !== 'test';
 
-    this.fromAddress =
-      this.configService.get<string>('SMTP_FROM') ||
-      'VESTYLE <no-reply@vestyle.local>';
+    this.frontendUrl = (
+      this.configService.get<string>('FRONTEND_URL') || 'http://localhost:5173'
+    ).replace(/\/$/, '');
 
+    const configuredFrom = this.configService.get<string>('SMTP_FROM')?.trim();
+    const isGmailHost = Boolean(host && host.toLowerCase().includes('gmail.com'));
+    if (isGmailHost && user && (!configuredFrom || configuredFrom.includes('@vestyle.local'))) {
+      this.fromAddress = `VESTYLE <${user}>`;
+    } else {
+      this.fromAddress = configuredFrom || 'VESTYLE <no-reply@vestyle.local>';
+    }
+
+    const configuredAdminEmail = this.configService
+      .get<string>('ADMIN_NOTIFICATION_EMAIL')
+      ?.trim();
+    const seedAdminEmail = this.configService
+      .get<string>('ADMIN_SEED_EMAIL')
+      ?.trim();
     this.adminNotificationEmail =
-      this.configService.get<string>('ADMIN_NOTIFICATION_EMAIL') ||
-      this.configService.get<string>('ADMIN_SEED_EMAIL') ||
+      configuredAdminEmail ||
+      (isGmailHost && user ? user : undefined) ||
+      seedAdminEmail ||
       'admin@vestyle.local';
 
     if (nodeEnv !== 'test' && host && user && pass) {
@@ -109,8 +128,14 @@ export class EmailService {
         secure: port === 465,
         auth: { user, pass },
       });
+      this.logger.log(`SMTP transporter configured via ${host}:${port}`);
     } else {
       this.transporter = null;
+      if (this.isDevMode) {
+        this.logger.warn(
+          'SMTP credentials (SMTP_USER / SMTP_PASSWORD) are empty in apps/backend/.env. Emails will be logged in console until Gmail App Password is configured.',
+        );
+      }
     }
   }
 
@@ -122,15 +147,25 @@ export class EmailService {
     to: string,
     name: string,
   ): Promise<EmailDispatchResult> {
-    const subject = 'Welcome to VESTYLE';
+    const subject = 'Welcome to VESTYLE: Your Account Is Ready';
     const html = this.renderLayout({
       title: 'Welcome to VESTYLE',
       greeting: `Hello ${this.escapeHtml(name)},`,
       bodyHtml: `
-        <p style="margin: 0 0 14px; color: #5F5E5B;">
-          Your VESTYLE account is active and ready to use. You can now save items to your wishlist, manage shipping addresses, and place orders.
+        <p style="margin: 0 0 14px; color: #5F5E5B; line-height: 1.6;">
+          Thank you for registering with <strong>VESTYLE</strong>. Your customer account is now active and ready to use.
+        </p>
+        <p style="margin: 0 0 18px; color: #5F5E5B; line-height: 1.6;">
+          Explore curated head-to-toe looks in Try the Look, save favorites to your wishlist, and enjoy seamless checkout.
+        </p>
+        <p style="margin: 22px 0;">
+          <a href="${this.escapeHtml(this.frontendUrl)}" style="display: inline-block; background: #141416; color: #FFFFFF; text-decoration: none; padding: 12px 24px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;">
+            Explore VESTYLE
+          </a>
         </p>
       `,
+      footerNote:
+        'You received this notification because your email was just registered on VESTYLE.',
     });
 
     return this.safeSend(to, subject, html, 'welcome');
@@ -146,20 +181,32 @@ export class EmailService {
       title: 'Password Reset Request',
       greeting: `Hello ${this.escapeHtml(name)},`,
       bodyHtml: `
-        <p style="margin: 0 0 16px; color: #5F5E5B;">
-          We received a request to reset your password. This link expires in 5 minutes and can only be used once.
+        <p style="margin: 0 0 16px; color: #5F5E5B; line-height: 1.6;">
+          We received a request to reset your VESTYLE password. Click the button below within <strong>5 minutes</strong> (single-use link).
         </p>
         <p style="margin: 24px 0;">
-          <a href="${this.escapeHtml(resetUrl)}" style="display: inline-block; background: #68745E; color: #FFFFFF; text-decoration: none; padding: 12px 24px; font-size: 13px; letter-spacing: 0.04em; text-transform: uppercase;">
+          <a href="${this.escapeHtml(resetUrl)}" style="display: inline-block; background: #141416; color: #FFFFFF; text-decoration: none; padding: 12px 24px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase;">
             Reset Password
           </a>
+        </p>
+        <p style="margin: 0 0 8px; font-size: 12px; color: #5F5E5B;">
+          Or copy and paste this link into your browser:
+        </p>
+        <p style="margin: 0; font-size: 12px; word-break: break-all;">
+          <a href="${this.escapeHtml(resetUrl)}" style="color: #2F54EB;">${this.escapeHtml(resetUrl)}</a>
         </p>
       `,
       footerNote:
         'If you did not request a password reset, you can safely ignore this email.',
     });
 
-    return this.safeSend(to, subject, html, 'password-reset');
+    const result = await this.safeSend(to, subject, html, 'password-reset');
+    if (result.skipped && this.isDevMode) {
+      this.logger.warn(
+        `[DEV FALLBACK] Password reset link for ${to}: ${resetUrl}`,
+      );
+    }
+    return result;
   }
 
   async sendOrderConfirmationEmail(

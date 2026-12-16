@@ -5,6 +5,7 @@ import {
 } from '@nestjs/common';
 import { Prisma, ProductStatus } from '@prisma/client';
 import { randomBytes } from 'crypto';
+import { MAX_OUTFIT_PRODUCTS } from '../../common/constants/app.constants';
 import { PrismaService } from '../../database/prisma.service';
 import { UploadsService } from '../uploads/uploads.service';
 import {
@@ -103,9 +104,12 @@ export class OutfitsService {
 
   async createOutfit(adminId: string, dto: CreateOutfitDto) {
     const uniqueProductIds = Array.from(new Set(dto.productIds));
-    if (uniqueProductIds.length < 1 || uniqueProductIds.length > 4) {
+    if (
+      uniqueProductIds.length < 1 ||
+      uniqueProductIds.length > MAX_OUTFIT_PRODUCTS
+    ) {
       throw new BadRequestException(
-        'An outfit must contain between 1 and 4 unique products',
+        `An outfit must contain between 1 and ${MAX_OUTFIT_PRODUCTS} unique products`,
       );
     }
 
@@ -156,9 +160,12 @@ export class OutfitsService {
 
       if (dto.productIds) {
         const uniqueProductIds = Array.from(new Set(dto.productIds));
-        if (uniqueProductIds.length < 1 || uniqueProductIds.length > 4) {
+        if (
+          uniqueProductIds.length < 1 ||
+          uniqueProductIds.length > MAX_OUTFIT_PRODUCTS
+        ) {
           throw new BadRequestException(
-            'An outfit must contain between 1 and 4 unique products',
+            `An outfit must contain between 1 and ${MAX_OUTFIT_PRODUCTS} unique products`,
           );
         }
 

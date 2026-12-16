@@ -165,6 +165,51 @@ export class AuthService {
     };
   }
 
+  async loginAdmin(dto: LoginDto): Promise<LoginResult> {
+    const user = await this.prisma.user.findUnique({
+      where: { email: dto.email },
+    });
+
+    if (!user || user.role !== UserRole.ADMIN) {
+      throw new UnauthorizedException('Invalid admin email or password');
+    }
+
+    const validPassword = await argon2.verify(user.passwordHash, dto.password);
+    if (!validPassword) {
+      throw new UnauthorizedException('Invalid admin email or password');
+    }
+
+    const accessToken = await this.signAccessToken(
+      user.id,
+      user.email,
+      user.role,
+    );
+    const { rawToken, tokenId, tokenHash, expiresAt } =
+      this.createOpaqueToken(this.refreshExpiresMs);
+
+    await this.prisma.refreshToken.create({
+      data: {
+        id: tokenId,
+        userId: user.id,
+        tokenHash,
+        expiresAt,
+      },
+    });
+
+    return {
+      accessToken,
+      refreshToken: rawToken,
+      refreshMaxAgeMs: this.refreshExpiresMs,
+      rememberMe: dto.rememberMe ?? false,
+      user: {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role,
+      },
+    };
+  }
+
   async refresh(rawRefreshToken: string | undefined): Promise<RefreshResult> {
     const parsed = this.parseOpaqueToken(rawRefreshToken);
     if (!parsed) {

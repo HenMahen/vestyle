@@ -10,6 +10,7 @@ import { OrdersPage } from '@/pages/OrdersPage';
 import { OutfitsPage } from '@/pages/OutfitsPage';
 import { ProductDetailPage } from '@/pages/ProductDetailPage';
 import { WishlistPage } from '@/pages/WishlistPage';
+import { AdminLoginPage } from '@/pages/auth/AdminLoginPage';
 import { ForgotPasswordPage } from '@/pages/auth/ForgotPasswordPage';
 import { LoginPage } from '@/pages/auth/LoginPage';
 import { RegisterPage } from '@/pages/auth/RegisterPage';
@@ -118,6 +119,16 @@ export function AppRoutes() {
           <GuestOnlyRoute>
             <AuthLayout>
               <LoginPage />
+            </AuthLayout>
+          </GuestOnlyRoute>
+        }
+      />
+      <Route
+        path="/admin/login"
+        element={
+          <GuestOnlyRoute>
+            <AuthLayout>
+              <AdminLoginPage />
             </AuthLayout>
           </GuestOnlyRoute>
         }

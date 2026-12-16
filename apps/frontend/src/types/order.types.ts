@@ -137,6 +137,18 @@ export interface SimulatePaymentResult {
   orderStatus: OrderStatus;
 }
 
+export interface MidtransSnapSession {
+  token: string;
+  redirectUrl: string;
+  clientKey: string;
+  isProduction: boolean;
+  orderNumber: string;
+}
+
+export interface MidtransSyncResult extends SimulatePaymentResult {
+  midtransStatus: string;
+}
+
 export interface RefundRecord {
   id: string;
   orderId: string;

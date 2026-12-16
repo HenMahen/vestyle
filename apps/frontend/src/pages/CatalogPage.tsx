@@ -100,7 +100,7 @@ export function CatalogPage() {
   ];
 
   const queryParamsBase: Omit<ProductQueryParams, 'page'> = {
-    limit: activeSubcategory === 'accessories' ? 40 : 12,
+    limit: activeSubcategory ? 50 : 12,
     ...(urlSearch ? { search: urlSearch } : {}),
     ...(categorySlug !== 'all' ? { categorySlug } : {}),
     ...(activeSubcategory ? { subcategorySlug: activeSubcategory } : {}),
@@ -292,7 +292,7 @@ export function CatalogPage() {
               {/* Right Column: Dual-Model 3/4 Editorial Cutouts (Fits 100% Desktop Viewport) */}
               <div className="relative z-10 flex h-[400px] w-full items-end justify-center overflow-hidden px-4 pt-3 pb-0 sm:h-[470px] lg:col-span-6 lg:h-full lg:pt-4">
                 <img
-                  src="/images/hero-model-light.png?v=hd2"
+                  src="/images/hero-model-light.webp?v=webp1"
                   alt="VESTYLE model in houndstooth off-shoulder dress"
                   width={514}
                   height={1122}
@@ -304,7 +304,7 @@ export function CatalogPage() {
                   }`}
                 />
                 <img
-                  src="/images/hero-model-dark.png?v=hd5"
+                  src="/images/hero-model-dark.webp?v=webp1"
                   alt="VESTYLE model in tailored black wool coat, white turtleneck, and coffee cup"
                   width={603}
                   height={1200}
@@ -359,15 +359,15 @@ export function CatalogPage() {
                           to={`/outfits?lookId=${encodeURIComponent(outfit.id)}`}
                           className="press-scale group flex h-full flex-col gap-3.5 transition-transform duration-200 hover:-translate-y-1"
                         >
-                          <div className="aspect-[3/4] overflow-hidden rounded-2xl bg-[#F7F8FA] transition-shadow duration-200 group-hover:shadow-[0_14px_34px_rgba(20,20,22,0.07)]">
+                          <div className="aspect-[3/4] overflow-hidden rounded-2xl bg-[#F7F8FA] pt-2 pb-1 transition-shadow duration-200 group-hover:shadow-[0_14px_34px_rgba(20,20,22,0.07)]">
                             {coverUrl ? (
                               <img
                                 src={coverUrl}
                                 alt={outfit.name}
-                                width={540}
-                                height={720}
+                                width={600}
+                                height={900}
                                 loading="lazy"
-                                className="h-full w-full object-cover object-top mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.03]"
+                                className="h-full w-full object-contain object-bottom transition-transform duration-300 group-hover:scale-[1.03]"
                               />
                             ) : (
                               <div className="flex h-full w-full flex-col items-center justify-center px-6 text-center">

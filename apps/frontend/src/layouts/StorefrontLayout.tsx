@@ -1,8 +1,9 @@
-import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ToastContainer } from '@/components/shared/ToastContainer';
 import { useAuthStore } from '@/stores/auth.store';
 import { useCartStore } from '@/stores/cart.store';
+import { useToastStore } from '@/stores/toast.store';
 import { useWishlistStore } from '@/stores/wishlist.store';
 
 interface StorefrontLayoutProps {
@@ -27,11 +28,16 @@ export function StorefrontLayout({
   const location = useLocation();
   const user = useAuthStore((state) => state.user);
   const status = useAuthStore((state) => state.status);
+  const logout = useAuthStore((state) => state.logout);
   const cartItems = useCartStore((state) => state.items);
   const wishlistItems = useWishlistStore((state) => state.items);
+  const pushToast = useToastStore((state) => state.pushToast);
 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
+  const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
+  const [isSigningOut, setIsSigningOut] = useState(false);
+  const accountMenuRef = useRef<HTMLDivElement | null>(null);
 
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
   const isHome = location.pathname === '/' && !location.search;
@@ -50,6 +56,45 @@ export function StorefrontLayout({
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [isSearchOpen]);
+
+  useEffect(() => {
+    setIsAccountMenuOpen(false);
+  }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    if (!isAccountMenuOpen) return;
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === 'Escape') {
+        setIsAccountMenuOpen(false);
+      }
+    }
+    function onPointerDown(event: MouseEvent) {
+      if (
+        accountMenuRef.current &&
+        !accountMenuRef.current.contains(event.target as Node)
+      ) {
+        setIsAccountMenuOpen(false);
+      }
+    }
+    window.addEventListener('keydown', onKeyDown);
+    document.addEventListener('mousedown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('mousedown', onPointerDown);
+    };
+  }, [isAccountMenuOpen]);
+
+  async function handleQuickLogout() {
+    setIsSigningOut(true);
+    try {
+      await logout();
+      setIsAccountMenuOpen(false);
+      pushToast('Signed out successfully.', 'info');
+      navigate('/', { replace: true });
+    } finally {
+      setIsSigningOut(false);
+    }
+  }
 
   function handleSearchSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -219,23 +264,142 @@ export function StorefrontLayout({
                   </>
                 )}
 
-                <Link
-                  to="/account"
-                  aria-label="Account"
-                  aria-current={isAccount ? 'page' : undefined}
-                  className={`inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-150 ${
-                    isAccount
-                      ? 'bg-primary text-on-primary'
-                      : 'text-on-surface hover:bg-surface-container-low'
-                  }`}
-                >
-                  <span
-                    className="material-symbols-outlined text-[20px]"
-                    aria-hidden="true"
+                <div ref={accountMenuRef} className="relative">
+                  <button
+                    type="button"
+                    onClick={() => setIsAccountMenuOpen((prev) => !prev)}
+                    aria-label="Account menu"
+                    aria-expanded={isAccountMenuOpen}
+                    aria-haspopup="menu"
+                    className={`inline-flex h-11 w-11 items-center justify-center rounded-full transition-colors duration-150 ${
+                      isAccount || isAccountMenuOpen
+                        ? 'bg-primary text-on-primary'
+                        : 'text-on-surface hover:bg-surface-container-low'
+                    }`}
                   >
-                    person
-                  </span>
-                </Link>
+                    <span
+                      className="material-symbols-outlined text-[20px]"
+                      aria-hidden="true"
+                    >
+                      person
+                    </span>
+                  </button>
+
+                  {isAccountMenuOpen ? (
+                    <div
+                      role="menu"
+                      aria-label="User account summary"
+                      className="motion-dropdown absolute right-0 top-[calc(100%+10px)] z-50 w-72 overflow-hidden rounded-2xl border border-outline/90 bg-surface-container-lowest shadow-[0_18px_42px_rgba(20,20,22,0.12)]"
+                    >
+                      <div className="flex items-center gap-3 border-b border-outline/70 bg-surface px-4 py-3.5">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-[14px] font-semibold uppercase text-on-primary">
+                          {(user.name || user.email).charAt(0)}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-center gap-1.5">
+                            <p className="truncate text-[13px] font-semibold text-on-surface">
+                              {user.name}
+                            </p>
+                            <span className="shrink-0 rounded-full bg-surface-container-low px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.06em] text-on-surface-variant">
+                              {user.role === 'ADMIN' ? 'Admin' : 'Customer'}
+                            </span>
+                          </div>
+                          <p className="truncate text-[12px] text-on-surface-variant">
+                            {user.email}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-col py-1.5">
+                        <Link
+                          to="/account"
+                          role="menuitem"
+                          onClick={() => setIsAccountMenuOpen(false)}
+                          className="flex min-h-10 items-center gap-2.5 px-4 py-2 text-[13px] font-medium text-on-surface transition-colors hover:bg-surface-container-low"
+                        >
+                          <span
+                            className="material-symbols-outlined text-[18px] text-on-surface-variant"
+                            aria-hidden="true"
+                          >
+                            manage_accounts
+                          </span>
+                          <span>My Account</span>
+                        </Link>
+
+                        {user.role === 'ADMIN' ? (
+                          <Link
+                            to="/admin/dashboard"
+                            role="menuitem"
+                            onClick={() => setIsAccountMenuOpen(false)}
+                            className="flex min-h-10 items-center gap-2.5 px-4 py-2 text-[13px] font-medium text-on-surface transition-colors hover:bg-surface-container-low"
+                          >
+                            <span
+                              className="material-symbols-outlined text-[18px] text-on-surface-variant"
+                              aria-hidden="true"
+                            >
+                              dashboard
+                            </span>
+                            <span>Admin Console</span>
+                          </Link>
+                        ) : (
+                          <>
+                            <Link
+                              to="/orders"
+                              role="menuitem"
+                              onClick={() => setIsAccountMenuOpen(false)}
+                              className="flex min-h-10 items-center gap-2.5 px-4 py-2 text-[13px] font-medium text-on-surface transition-colors hover:bg-surface-container-low"
+                            >
+                              <span
+                                className="material-symbols-outlined text-[18px] text-on-surface-variant"
+                                aria-hidden="true"
+                              >
+                                receipt_long
+                              </span>
+                              <span>My Orders</span>
+                            </Link>
+                            <Link
+                              to="/wishlist"
+                              role="menuitem"
+                              onClick={() => setIsAccountMenuOpen(false)}
+                              className="flex min-h-10 items-center justify-between gap-2.5 px-4 py-2 text-[13px] font-medium text-on-surface transition-colors hover:bg-surface-container-low"
+                            >
+                              <span className="flex items-center gap-2.5">
+                                <span
+                                  className="material-symbols-outlined text-[18px] text-on-surface-variant"
+                                  aria-hidden="true"
+                                >
+                                  favorite
+                                </span>
+                                <span>Wishlist</span>
+                              </span>
+                              <span className="rounded-full bg-surface-container-low px-2 py-0.5 text-[11px] tabular-nums text-on-surface-variant">
+                                {wishlistItems.length}
+                              </span>
+                            </Link>
+                          </>
+                        )}
+                      </div>
+
+                      <div className="border-t border-outline/70 p-2">
+                        <button
+                          type="button"
+                          role="menuitem"
+                          disabled={isSigningOut}
+                          onClick={() => void handleQuickLogout()}
+                          className="flex min-h-10 w-full items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium text-error transition-colors hover:bg-error/10 disabled:opacity-50"
+                        >
+                          <span
+                            className="material-symbols-outlined text-[18px]"
+                            aria-hidden="true"
+                          >
+                            logout
+                          </span>
+                          <span>{isSigningOut ? 'Signing out...' : 'Sign Out'}</span>
+                        </button>
+                      </div>
+                    </div>
+                  ) : null}
+                </div>
               </>
             ) : (
               <>

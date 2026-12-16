@@ -22,7 +22,7 @@ import { resolveAssetUrl } from '@/utils/media';
 const DEFAULT_SHIPPING_FEE = 15000;
 
 const BANK_CHANNELS = ['BCA', 'Mandiri', 'BNI', 'BRI'] as const;
-const EWALLET_CHANNELS = ['GoPay', 'OVO', 'DANA'] as const;
+const EWALLET_CHANNELS = ['QRIS', 'GoPay', 'ShopeePay'] as const;
 
 const EMPTY_ADDRESS_FORM: CreateAddressInput = {
   label: 'Home',
@@ -48,8 +48,8 @@ export function CheckoutPage() {
     null,
   );
   const [paymentMethod, setPaymentMethod] =
-    useState<PaymentMethod>('BANK_TRANSFER');
-  const [simulatedChannel, setSimulatedChannel] = useState<string>('BCA');
+    useState<PaymentMethod>('E_WALLET');
+  const [simulatedChannel, setSimulatedChannel] = useState<string>('QRIS');
 
   const [showAddAddress, setShowAddAddress] = useState(false);
   const [addressForm, setAddressForm] =
@@ -192,12 +192,15 @@ export function CheckoutPage() {
         });
       }
       pushToast(
-        `Order ${order.orderNumber} created. Complete simulated payment within 1 hour.`,
+        `Order ${order.orderNumber} created. Opening Midtrans Sandbox payment...`,
         'success',
       );
-      navigate(`/orders?orderId=${encodeURIComponent(order.id)}`, {
-        replace: true,
-      });
+      navigate(
+        `/orders?orderId=${encodeURIComponent(order.id)}&payNow=1&channel=${encodeURIComponent(simulatedChannel)}`,
+        {
+          replace: true,
+        },
+      );
     },
     onError: (error) => {
       if (error instanceof ApiClientError) {
@@ -771,9 +774,26 @@ export function CheckoutPage() {
 
                 <div
                   role="tablist"
-                  aria-label="Simulated payment methods"
+                  aria-label="Midtrans Sandbox payment methods"
                   className="grid grid-cols-2 gap-2"
                 >
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={paymentMethod === 'E_WALLET'}
+                    onClick={() => {
+                      setPaymentMethod('E_WALLET');
+                      setSimulatedChannel('QRIS');
+                    }}
+                    className={`min-h-12 border px-4 py-2.5 text-[12px] font-medium uppercase tracking-[0.08em] transition-colors duration-150 ${
+                      paymentMethod === 'E_WALLET'
+                        ? 'border-on-surface bg-secondary text-on-secondary'
+                        : 'border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface'
+                    }`}
+                  >
+                    QRIS &amp; E-Wallet
+                  </button>
+
                   <button
                     type="button"
                     role="tab"
@@ -790,34 +810,17 @@ export function CheckoutPage() {
                   >
                     Bank Transfer (VA)
                   </button>
-
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={paymentMethod === 'E_WALLET'}
-                    onClick={() => {
-                      setPaymentMethod('E_WALLET');
-                      setSimulatedChannel('GoPay');
-                    }}
-                    className={`min-h-12 border px-4 py-2.5 text-[12px] font-medium uppercase tracking-[0.08em] transition-colors duration-150 ${
-                      paymentMethod === 'E_WALLET'
-                        ? 'border-on-surface bg-secondary text-on-secondary'
-                        : 'border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface'
-                    }`}
-                  >
-                    E-Wallet
-                  </button>
                 </div>
 
                 <div className="flex flex-col gap-4 border border-outline bg-surface-container-lowest p-6">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-[11px] font-medium uppercase tracking-[1.1px] text-on-surface-variant">
-                      {paymentMethod === 'BANK_TRANSFER'
-                        ? 'Select Simulated Virtual Account Bank'
-                        : 'Select Simulated Digital Wallet'}
+                      {paymentMethod === 'E_WALLET'
+                        ? 'Preferred Midtrans QRIS / Digital Wallet'
+                        : 'Preferred Midtrans Virtual Account Bank'}
                     </span>
                     <span className="bg-primary-container px-2.5 py-1 text-[10px] font-medium uppercase tracking-[1px] text-on-primary-container">
-                      Simulated Verification
+                      Midtrans Sandbox
                     </span>
                   </div>
 
@@ -845,11 +848,22 @@ export function CheckoutPage() {
                   </div>
 
                   <p className="text-[13px] leading-[1.6] text-on-surface-variant">
-                    Payment is simulated for testing and does not charge real
-                    funds. Placing your order reserves stock for 60 minutes, and
-                    you can complete simulated payment on the Order Details
-                    drawer next.
+                    Powered by Midtrans Sandbox (test environment, no real funds
+                    charged). Clicking Place Order reserves stock for 60 minutes
+                    and opens the Midtrans Snap QRIS / Virtual Account payment
+                    pop-up.
                   </p>
+                  {paymentMethod === 'E_WALLET' && total > 10_000_000 ? (
+                    <p
+                      role="note"
+                      className="border border-outline bg-surface px-3.5 py-2 text-[12px] leading-[1.5] text-on-surface"
+                    >
+                      QRIS / E-Wallet transactions in Indonesia are capped at{' '}
+                      <strong>Rp 10.000.000</strong>. Midtrans Snap will
+                      automatically provide Bank Virtual Account options for this{' '}
+                      <strong>{formatIDR(total)}</strong> order.
+                    </p>
+                  ) : null}
                 </div>
               </section>
             </div>

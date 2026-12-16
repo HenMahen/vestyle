@@ -2,6 +2,8 @@ import { apiRequest } from './api-client';
 import type { PaginationMeta } from '@/types/api.types';
 import type {
   CreateOrderInput,
+  MidtransSnapSession,
+  MidtransSyncResult,
   OrderDetail,
   OrdersQueryParams,
   OrderStatus,
@@ -60,6 +62,33 @@ export async function cancelOrder(
     method: 'PATCH',
     body: JSON.stringify(reason ? { reason } : {}),
   });
+  return response.data;
+}
+
+export async function createMidtransToken(
+  paymentId: string,
+  channelHint?: string,
+): Promise<MidtransSnapSession> {
+  const response = await apiRequest<MidtransSnapSession>(
+    `/payments/${paymentId}/midtrans-token`,
+    {
+      method: 'POST',
+      body: JSON.stringify(channelHint ? { channelHint } : {}),
+    },
+  );
+  return response.data;
+}
+
+export async function syncMidtransPayment(
+  paymentId: string,
+): Promise<MidtransSyncResult> {
+  const response = await apiRequest<MidtransSyncResult>(
+    `/payments/${paymentId}/sync-midtrans`,
+    {
+      method: 'POST',
+      body: JSON.stringify({}),
+    },
+  );
   return response.data;
 }
 

@@ -81,8 +81,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1850000,
     images: [
       {
-        fileName: 'prod-navy-wool-blazer.png',
-        filePath: 'catalog/prod-navy-wool-blazer.png',
+        fileName: 'prod-navy-wool-blazer.webp',
+        filePath: 'catalog/prod-navy-wool-blazer.webp',
         isPrimary: true,
       },
     ],
@@ -103,8 +103,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 950000,
     images: [
       {
-        fileName: 'prod-raw-silk-shirt.jpg',
-        filePath: 'catalog/prod-raw-silk-shirt.jpg',
+        fileName: 'prod-raw-silk-shirt.webp',
+        filePath: 'catalog/prod-raw-silk-shirt.webp',
         isPrimary: true,
       },
     ],
@@ -125,8 +125,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1350000,
     images: [
       {
-        fileName: 'prod-espresso-cardigan.jpg',
-        filePath: 'catalog/prod-espresso-cardigan.jpg',
+        fileName: 'prod-espresso-cardigan.webp',
+        filePath: 'catalog/prod-espresso-cardigan.webp',
         isPrimary: true,
       },
     ],
@@ -147,8 +147,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1150000,
     images: [
       {
-        fileName: 'prod-black-wool-trouser.jpg',
-        filePath: 'catalog/prod-black-wool-trouser.jpg',
+        fileName: 'prod-black-wool-trouser.webp',
+        filePath: 'catalog/prod-black-wool-trouser.webp',
         isPrimary: true,
       },
     ],
@@ -169,8 +169,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1490000,
     images: [
       {
-        fileName: 'prod-leather-loafer.png',
-        filePath: 'catalog/prod-leather-loafer.png',
+        fileName: 'prod-leather-loafer.webp',
+        filePath: 'catalog/prod-leather-loafer.webp',
         isPrimary: true,
       },
     ],
@@ -191,13 +191,13 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1750000,
     images: [
       {
-        fileName: 'prod-chelsea-boot.jpg',
-        filePath: 'catalog/prod-chelsea-boot.jpg',
+        fileName: 'prod-chelsea-boot.webp',
+        filePath: 'catalog/prod-chelsea-boot.webp',
         isPrimary: true,
       },
       {
-        fileName: 'prod-chelsea-boot-side.png',
-        filePath: 'catalog/prod-chelsea-boot-side.png',
+        fileName: 'prod-chelsea-boot-side.webp',
+        filePath: 'catalog/prod-chelsea-boot-side.webp',
         isPrimary: false,
       },
     ],
@@ -217,8 +217,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1950000,
     images: [
       {
-        fileName: 'prod-espresso-calf-tote.jpg',
-        filePath: 'catalog/prod-espresso-calf-tote.jpg',
+        fileName: 'prod-espresso-calf-tote.webp',
+        filePath: 'catalog/prod-espresso-calf-tote.webp',
         isPrimary: true,
       },
     ],
@@ -237,8 +237,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 650000,
     images: [
       {
-        fileName: 'prod-navy-silk-scarf.jpg',
-        filePath: 'catalog/prod-navy-silk-scarf.jpg',
+        fileName: 'prod-navy-silk-scarf.webp',
+        filePath: 'catalog/prod-navy-silk-scarf.webp',
         isPrimary: true,
       },
     ],
@@ -258,8 +258,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1290000,
     images: [
       {
-        fileName: 'prod-houndstooth-off-shoulder-dress.jpg',
-        filePath: 'catalog/prod-houndstooth-off-shoulder-dress.jpg',
+        fileName: 'prod-houndstooth-off-shoulder-dress.webp',
+        filePath: 'catalog/prod-houndstooth-off-shoulder-dress.webp',
         isPrimary: true,
       },
     ],
@@ -280,8 +280,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1890000,
     images: [
       {
-        fileName: 'prod-slouchy-knee-high-boot.jpg',
-        filePath: 'catalog/prod-slouchy-knee-high-boot.jpg',
+        fileName: 'prod-slouchy-knee-high-boot.webp',
+        filePath: 'catalog/prod-slouchy-knee-high-boot.webp',
         isPrimary: true,
       },
     ],
@@ -303,8 +303,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 2250000,
     images: [
       {
-        fileName: 'prod-tailored-black-wool-overcoat.jpg',
-        filePath: 'catalog/prod-tailored-black-wool-overcoat.jpg',
+        fileName: 'prod-tailored-black-wool-overcoat.webp',
+        filePath: 'catalog/prod-tailored-black-wool-overcoat.webp',
         isPrimary: true,
       },
     ],
@@ -325,8 +325,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 590000,
     images: [
       {
-        fileName: 'prod-ivory-ribbed-turtleneck.jpg',
-        filePath: 'catalog/prod-ivory-ribbed-turtleneck.jpg',
+        fileName: 'prod-ivory-ribbed-turtleneck.webp',
+        filePath: 'catalog/prod-ivory-ribbed-turtleneck.webp',
         isPrimary: true,
       },
     ],
@@ -347,8 +347,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 690000,
     images: [
       {
-        fileName: 'prod-black-wool-mini-skirt.jpg',
-        filePath: 'catalog/prod-black-wool-mini-skirt.jpg',
+        fileName: 'prod-black-wool-mini-skirt.webp',
+        filePath: 'catalog/prod-black-wool-mini-skirt.webp',
         isPrimary: true,
       },
     ],
@@ -369,8 +369,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1650000,
     images: [
       {
-        fileName: 'prod-quilted-chain-shoulder-bag.jpg',
-        filePath: 'catalog/prod-quilted-chain-shoulder-bag.jpg',
+        fileName: 'prod-quilted-chain-shoulder-bag.webp',
+        filePath: 'catalog/prod-quilted-chain-shoulder-bag.webp',
         isPrimary: true,
       },
     ],
@@ -389,8 +389,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1950000,
     images: [
       {
-        fileName: 'prod-pointed-knee-high-boot.jpg',
-        filePath: 'catalog/prod-pointed-knee-high-boot.jpg',
+        fileName: 'prod-pointed-knee-high-boot.webp',
+        filePath: 'catalog/prod-pointed-knee-high-boot.webp',
         isPrimary: true,
       },
     ],
@@ -411,8 +411,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 650000,
     images: [
       {
-        fileName: 'prod-asymmetric-tie-waist-top.jpg',
-        filePath: 'catalog/prod-asymmetric-tie-waist-top.jpg',
+        fileName: 'prod-asymmetric-tie-waist-top.webp',
+        filePath: 'catalog/prod-asymmetric-tie-waist-top.webp',
         isPrimary: true,
       },
     ],
@@ -433,8 +433,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1190000,
     images: [
       {
-        fileName: 'prod-cream-embellished-wide-trouser.jpg',
-        filePath: 'catalog/prod-cream-embellished-wide-trouser.jpg',
+        fileName: 'prod-cream-embellished-wide-trouser.webp',
+        filePath: 'catalog/prod-cream-embellished-wide-trouser.webp',
         isPrimary: true,
       },
     ],
@@ -455,8 +455,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1850000,
     images: [
       {
-        fileName: 'prod-monogram-leather-shopper-tote.jpg',
-        filePath: 'catalog/prod-monogram-leather-shopper-tote.jpg',
+        fileName: 'prod-monogram-leather-shopper-tote.webp',
+        filePath: 'catalog/prod-monogram-leather-shopper-tote.webp',
         isPrimary: true,
       },
     ],
@@ -475,8 +475,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 890000,
     images: [
       {
-        fileName: 'prod-ivory-cross-strap-sandal.jpg',
-        filePath: 'catalog/prod-ivory-cross-strap-sandal.jpg',
+        fileName: 'prod-ivory-cross-strap-sandal.webp',
+        filePath: 'catalog/prod-ivory-cross-strap-sandal.webp',
         isPrimary: true,
       },
     ],
@@ -497,8 +497,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1450000,
     images: [
       {
-        fileName: 'prod-washed-charcoal-zip-blouson.jpg',
-        filePath: 'catalog/prod-washed-charcoal-zip-blouson.jpg',
+        fileName: 'prod-washed-charcoal-zip-blouson.webp',
+        filePath: 'catalog/prod-washed-charcoal-zip-blouson.webp',
         isPrimary: true,
       },
     ],
@@ -519,8 +519,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 990000,
     images: [
       {
-        fileName: 'prod-relaxed-black-wide-trouser.jpg',
-        filePath: 'catalog/prod-relaxed-black-wide-trouser.jpg',
+        fileName: 'prod-relaxed-black-wide-trouser.webp',
+        filePath: 'catalog/prod-relaxed-black-wide-trouser.webp',
         isPrimary: true,
       },
     ],
@@ -541,8 +541,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 850000,
     images: [
       {
-        fileName: 'prod-matte-black-crossbody-sling.jpg',
-        filePath: 'catalog/prod-matte-black-crossbody-sling.jpg',
+        fileName: 'prod-matte-black-crossbody-sling.webp',
+        filePath: 'catalog/prod-matte-black-crossbody-sling.webp',
         isPrimary: true,
       },
     ],
@@ -561,8 +561,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1550000,
     images: [
       {
-        fileName: 'prod-chunky-black-leather-derby.jpg',
-        filePath: 'catalog/prod-chunky-black-leather-derby.jpg',
+        fileName: 'prod-chunky-black-leather-derby.webp',
+        filePath: 'catalog/prod-chunky-black-leather-derby.webp',
         isPrimary: true,
       },
     ],
@@ -583,8 +583,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 690000,
     images: [
       {
-        fileName: 'prod-off-shoulder-cream-knit-top.jpg',
-        filePath: 'catalog/prod-off-shoulder-cream-knit-top.jpg',
+        fileName: 'prod-off-shoulder-cream-knit-top.webp',
+        filePath: 'catalog/prod-off-shoulder-cream-knit-top.webp',
         isPrimary: true,
       },
     ],
@@ -604,8 +604,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 650000,
     images: [
       {
-        fileName: 'prod-pleated-cream-knit-mini-skirt.jpg',
-        filePath: 'catalog/prod-pleated-cream-knit-mini-skirt.jpg',
+        fileName: 'prod-pleated-cream-knit-mini-skirt.webp',
+        filePath: 'catalog/prod-pleated-cream-knit-mini-skirt.webp',
         isPrimary: true,
       },
     ],
@@ -625,8 +625,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1150000,
     images: [
       {
-        fileName: 'prod-cream-mini-shoulder-bag.jpg',
-        filePath: 'catalog/prod-cream-mini-shoulder-bag.jpg',
+        fileName: 'prod-cream-mini-shoulder-bag.webp',
+        filePath: 'catalog/prod-cream-mini-shoulder-bag.webp',
         isPrimary: true,
       },
     ],
@@ -645,8 +645,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1250000,
     images: [
       {
-        fileName: 'prod-cream-low-top-court-sneaker.jpg',
-        filePath: 'catalog/prod-cream-low-top-court-sneaker.jpg',
+        fileName: 'prod-cream-low-top-court-sneaker.webp',
+        filePath: 'catalog/prod-cream-low-top-court-sneaker.webp',
         isPrimary: true,
       },
     ],
@@ -667,8 +667,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 980000,
     images: [
       {
-        fileName: 'prod-navy-half-zip-knit-polo.jpg',
-        filePath: 'catalog/prod-navy-half-zip-knit-polo.jpg',
+        fileName: 'prod-navy-half-zip-knit-polo.webp',
+        filePath: 'catalog/prod-navy-half-zip-knit-polo.webp',
         isPrimary: true,
       },
     ],
@@ -689,8 +689,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1090000,
     images: [
       {
-        fileName: 'prod-double-pleated-black-trouser.jpg',
-        filePath: 'catalog/prod-double-pleated-black-trouser.jpg',
+        fileName: 'prod-double-pleated-black-trouser.webp',
+        filePath: 'catalog/prod-double-pleated-black-trouser.webp',
         isPrimary: true,
       },
     ],
@@ -710,8 +710,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 2150000,
     images: [
       {
-        fileName: 'prod-steel-chrono-dress-watch.jpg',
-        filePath: 'catalog/prod-steel-chrono-dress-watch.jpg',
+        fileName: 'prod-steel-chrono-dress-watch.webp',
+        filePath: 'catalog/prod-steel-chrono-dress-watch.webp',
         isPrimary: true,
       },
     ],
@@ -730,8 +730,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1350000,
     images: [
       {
-        fileName: 'prod-crisp-white-leather-sneaker.jpg',
-        filePath: 'catalog/prod-crisp-white-leather-sneaker.jpg',
+        fileName: 'prod-crisp-white-leather-sneaker.webp',
+        filePath: 'catalog/prod-crisp-white-leather-sneaker.webp',
         isPrimary: true,
       },
     ],
@@ -752,8 +752,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1290000,
     images: [
       {
-        fileName: 'prod-black-tailored-trouser.jpg',
-        filePath: 'catalog/prod-black-tailored-trouser.jpg',
+        fileName: 'prod-black-tailored-trouser.webp',
+        filePath: 'catalog/prod-black-tailored-trouser.webp',
         isPrimary: true,
       },
     ],
@@ -774,8 +774,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1190000,
     images: [
       {
-        fileName: 'prod-beige-linen-trouser.jpg',
-        filePath: 'catalog/prod-beige-linen-trouser.jpg',
+        fileName: 'prod-beige-linen-trouser.webp',
+        filePath: 'catalog/prod-beige-linen-trouser.webp',
         isPrimary: true,
       },
     ],
@@ -796,8 +796,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1250000,
     images: [
       {
-        fileName: 'prod-ivory-midi-skirt.jpg',
-        filePath: 'catalog/prod-ivory-midi-skirt.jpg',
+        fileName: 'prod-ivory-midi-skirt.webp',
+        filePath: 'catalog/prod-ivory-midi-skirt.webp',
         isPrimary: true,
       },
     ],
@@ -818,8 +818,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1150000,
     images: [
       {
-        fileName: 'prod-navy-selvedge-denim.jpg',
-        filePath: 'catalog/prod-navy-selvedge-denim.jpg',
+        fileName: 'prod-navy-selvedge-denim.webp',
+        filePath: 'catalog/prod-navy-selvedge-denim.webp',
         isPrimary: true,
       },
     ],
@@ -840,8 +840,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1390000,
     images: [
       {
-        fileName: 'prod-grey-wool-flannel-trouser.jpg',
-        filePath: 'catalog/prod-grey-wool-flannel-trouser.jpg',
+        fileName: 'prod-grey-wool-flannel-trouser.webp',
+        filePath: 'catalog/prod-grey-wool-flannel-trouser.webp',
         isPrimary: true,
       },
     ],
@@ -862,8 +862,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 980000,
     images: [
       {
-        fileName: 'prod-espresso-cotton-chino.jpg',
-        filePath: 'catalog/prod-espresso-cotton-chino.jpg',
+        fileName: 'prod-espresso-cotton-chino.webp',
+        filePath: 'catalog/prod-espresso-cotton-chino.webp',
         isPrimary: true,
       },
     ],
@@ -885,8 +885,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1150000,
     images: [
       {
-        fileName: 'prod-acetate-frames.jpg',
-        filePath: 'catalog/prod-acetate-frames.jpg',
+        fileName: 'prod-acetate-frames.webp',
+        filePath: 'catalog/prod-acetate-frames.webp',
         isPrimary: true,
       },
     ],
@@ -905,8 +905,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 650000,
     images: [
       {
-        fileName: 'prod-sand-wool-cap.jpg',
-        filePath: 'catalog/prod-sand-wool-cap.jpg',
+        fileName: 'prod-sand-wool-cap.webp',
+        filePath: 'catalog/prod-sand-wool-cap.webp',
         isPrimary: true,
       },
     ],
@@ -925,8 +925,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 590000,
     images: [
       {
-        fileName: 'prod-espresso-beanie.jpg',
-        filePath: 'catalog/prod-espresso-beanie.jpg',
+        fileName: 'prod-espresso-beanie.webp',
+        filePath: 'catalog/prod-espresso-beanie.webp',
         isPrimary: true,
       },
     ],
@@ -945,8 +945,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1450000,
     images: [
       {
-        fileName: 'prod-optical-and-scarf.jpg',
-        filePath: 'catalog/prod-optical-and-scarf.jpg',
+        fileName: 'prod-optical-and-scarf.webp',
+        filePath: 'catalog/prod-optical-and-scarf.webp',
         isPrimary: true,
       },
     ],
@@ -965,8 +965,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1290000,
     images: [
       {
-        fileName: 'prod-tortoise-aviators.jpg',
-        filePath: 'catalog/prod-tortoise-aviators.jpg',
+        fileName: 'prod-tortoise-aviators.webp',
+        filePath: 'catalog/prod-tortoise-aviators.webp',
         isPrimary: true,
       },
     ],
@@ -985,8 +985,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 690000,
     images: [
       {
-        fileName: 'prod-navy-twill-hat.jpg',
-        filePath: 'catalog/prod-navy-twill-hat.jpg',
+        fileName: 'prod-navy-twill-hat.webp',
+        filePath: 'catalog/prod-navy-twill-hat.webp',
         isPrimary: true,
       },
     ],
@@ -1005,8 +1005,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 620000,
     images: [
       {
-        fileName: 'prod-black-wool-beret.jpg',
-        filePath: 'catalog/prod-black-wool-beret.jpg',
+        fileName: 'prod-black-wool-beret.webp',
+        filePath: 'catalog/prod-black-wool-beret.webp',
         isPrimary: true,
       },
     ],
@@ -1025,8 +1025,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 640000,
     images: [
       {
-        fileName: 'prod-ivory-studio-cap.jpg',
-        filePath: 'catalog/prod-ivory-studio-cap.jpg',
+        fileName: 'prod-ivory-studio-cap.webp',
+        filePath: 'catalog/prod-ivory-studio-cap.webp',
         isPrimary: true,
       },
     ],
@@ -1045,8 +1045,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 2650000,
     images: [
       {
-        fileName: 'prod-atelier-steel-watch.jpg',
-        filePath: 'catalog/prod-atelier-steel-watch.jpg',
+        fileName: 'prod-atelier-steel-watch.webp',
+        filePath: 'catalog/prod-atelier-steel-watch.webp',
         isPrimary: true,
       },
     ],
@@ -1064,8 +1064,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 2850000,
     images: [
       {
-        fileName: 'prod-espresso-timepiece.jpg',
-        filePath: 'catalog/prod-espresso-timepiece.jpg',
+        fileName: 'prod-espresso-timepiece.webp',
+        filePath: 'catalog/prod-espresso-timepiece.webp',
         isPrimary: true,
       },
     ],
@@ -1083,8 +1083,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 2950000,
     images: [
       {
-        fileName: 'prod-noir-ceramic-watch.jpg',
-        filePath: 'catalog/prod-noir-ceramic-watch.jpg',
+        fileName: 'prod-noir-ceramic-watch.webp',
+        filePath: 'catalog/prod-noir-ceramic-watch.webp',
         isPrimary: true,
       },
     ],
@@ -1102,8 +1102,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 2490000,
     images: [
       {
-        fileName: 'prod-champagne-mesh-watch.jpg',
-        filePath: 'catalog/prod-champagne-mesh-watch.jpg',
+        fileName: 'prod-champagne-mesh-watch.webp',
+        filePath: 'catalog/prod-champagne-mesh-watch.webp',
         isPrimary: true,
       },
     ],
@@ -1121,8 +1121,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1990000,
     images: [
       {
-        fileName: 'prod-olive-leather-tote.jpg',
-        filePath: 'catalog/prod-olive-leather-tote.jpg',
+        fileName: 'prod-olive-leather-tote.webp',
+        filePath: 'catalog/prod-olive-leather-tote.webp',
         isPrimary: true,
       },
     ],
@@ -1141,8 +1141,8 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 1690000,
     images: [
       {
-        fileName: 'prod-navy-crossbody-bag.jpg',
-        filePath: 'catalog/prod-navy-crossbody-bag.jpg',
+        fileName: 'prod-navy-crossbody-bag.webp',
+        filePath: 'catalog/prod-navy-crossbody-bag.webp',
         isPrimary: true,
       },
     ],
@@ -1161,14 +1161,303 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
     basePrice: 2350000,
     images: [
       {
-        fileName: 'prod-sand-canvas-weekender.jpg',
-        filePath: 'catalog/prod-sand-canvas-weekender.jpg',
+        fileName: 'prod-sand-canvas-weekender.webp',
+        filePath: 'catalog/prod-sand-canvas-weekender.webp',
         isPrimary: true,
       },
     ],
     variants: [
       { sku: 'VST-SCW-SND-OS', size: 'One Size', color: 'Sand', stockOnHand: 8 },
       { sku: 'VST-SCW-ESP-OS', size: 'One Size', color: 'Espresso', stockOnHand: 5 },
+    ],
+  },
+  // --- Extracted Pieces from the 4 Primary Try-the-Look & Popular Outfits Models ---
+  {
+    name: 'Heather Off-Shoulder Knit',
+    slug: 'heather-off-shoulder-knit',
+    description:
+      'Oversized chunky-ribbed heather grey sweater with an asymmetric off-shoulder neckline and relaxed folded cuffs.',
+    categorySlug: 'women',
+    subcategorySlug: 'tops',
+    basePrice: 890000,
+    images: [
+      {
+        fileName: 'prod-heather-off-shoulder-knit.webp',
+        filePath: 'catalog/prod-heather-off-shoulder-knit.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-HOK-GRY-S', size: 'S', color: 'Heather Grey', stockOnHand: 12 },
+      { sku: 'VST-HOK-GRY-M', size: 'M', color: 'Heather Grey', stockOnHand: 14 },
+      { sku: 'VST-HOK-GRY-L', size: 'L', color: 'Heather Grey', stockOnHand: 8 },
+    ],
+  },
+  {
+    name: 'Midnight Navy Oxford Shirt',
+    slug: 'midnight-navy-oxford-shirt',
+    description:
+      'Crisp heavyweight cotton Oxford button-down in deep midnight navy with pearlescent white buttons, chest pocket, and rolled-sleeve styling.',
+    categorySlug: 'men',
+    subcategorySlug: 'tops',
+    basePrice: 780000,
+    images: [
+      {
+        fileName: 'prod-midnight-navy-oxford-shirt.webp',
+        filePath: 'catalog/prod-midnight-navy-oxford-shirt.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-MNO-NVY-S', size: 'S', color: 'Midnight Navy', stockOnHand: 10 },
+      { sku: 'VST-MNO-NVY-M', size: 'M', color: 'Midnight Navy', stockOnHand: 16 },
+      { sku: 'VST-MNO-NVY-L', size: 'L', color: 'Midnight Navy', stockOnHand: 12 },
+    ],
+  },
+  {
+    name: 'Sky Blue Poplin Knit Set',
+    slug: 'sky-blue-poplin-knit-shirt',
+    description:
+      'Tailored sky-blue cotton poplin shirt paired with a soft draped cream merino knit knotted effortlessly over the shoulders.',
+    categorySlug: 'women',
+    subcategorySlug: 'tops',
+    basePrice: 1120000,
+    images: [
+      {
+        fileName: 'prod-sky-blue-poplin-knit-shirt.webp',
+        filePath: 'catalog/prod-sky-blue-poplin-knit-shirt.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-SBP-SKY-S', size: 'S', color: 'Sky Blue', stockOnHand: 10 },
+      { sku: 'VST-SBP-SKY-M', size: 'M', color: 'Sky Blue', stockOnHand: 14 },
+      { sku: 'VST-SBP-SKY-L', size: 'L', color: 'Sky Blue', stockOnHand: 9 },
+    ],
+  },
+  {
+    name: 'Matte Black Harrington Jacket',
+    slug: 'matte-black-harrington-jacket',
+    description:
+      'Structured matte-black cotton-twill Harrington zip blouson featuring a sharp spread collar, brushed silver front zipper, and zipped chest pocket.',
+    categorySlug: 'men',
+    subcategorySlug: 'tops',
+    basePrice: 1590000,
+    images: [
+      {
+        fileName: 'prod-matte-black-harrington-jacket.webp',
+        filePath: 'catalog/prod-matte-black-harrington-jacket.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-MBH-BLK-M', size: 'M', color: 'Black', stockOnHand: 11 },
+      { sku: 'VST-MBH-BLK-L', size: 'L', color: 'Black', stockOnHand: 14 },
+      { sku: 'VST-MBH-BLK-XL', size: 'XL', color: 'Black', stockOnHand: 7 },
+    ],
+  },
+  {
+    name: 'Pleated Black Mini Skirt',
+    slug: 'pleated-black-mini-skirt',
+    description:
+      'High-waisted matte-black box-pleated mini skirt tailored from structured suiting twill for crisp A-line movement.',
+    categorySlug: 'women',
+    subcategorySlug: 'bottoms',
+    basePrice: 680000,
+    images: [
+      {
+        fileName: 'prod-pleated-black-mini-skirt.webp',
+        filePath: 'catalog/prod-pleated-black-mini-skirt.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-PBM-BLK-S', size: 'S', color: 'Black', stockOnHand: 14 },
+      { sku: 'VST-PBM-BLK-M', size: 'M', color: 'Black', stockOnHand: 16 },
+      { sku: 'VST-PBM-BLK-L', size: 'L', color: 'Black', stockOnHand: 9 },
+    ],
+  },
+  {
+    name: 'Ivory Straight Chino Trouser',
+    slug: 'ivory-straight-chino-trouser',
+    description:
+      'Clean straight-leg cotton twill chinos in warm ivory with a relaxed tailored rise and minimalist tonal stitching.',
+    categorySlug: 'men',
+    subcategorySlug: 'bottoms',
+    basePrice: 920000,
+    images: [
+      {
+        fileName: 'prod-ivory-straight-chino-trouser.webp',
+        filePath: 'catalog/prod-ivory-straight-chino-trouser.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-ISC-IVR-M', size: 'M', color: 'Ivory', stockOnHand: 13 },
+      { sku: 'VST-ISC-IVR-L', size: 'L', color: 'Ivory', stockOnHand: 15 },
+      { sku: 'VST-ISC-IVR-XL', size: 'XL', color: 'Ivory', stockOnHand: 8 },
+    ],
+  },
+  {
+    name: 'White Flared Wide Trouser',
+    slug: 'white-flared-wide-trouser',
+    description:
+      'High-waisted crisp white tailored flared wide-leg trousers finished with elongated front seams and a slim cognac leather waist belt.',
+    categorySlug: 'women',
+    subcategorySlug: 'bottoms',
+    basePrice: 1180000,
+    images: [
+      {
+        fileName: 'prod-white-flared-wide-trouser.webp',
+        filePath: 'catalog/prod-white-flared-wide-trouser.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-WFW-WHT-S', size: 'S', color: 'White', stockOnHand: 11 },
+      { sku: 'VST-WFW-WHT-M', size: 'M', color: 'White', stockOnHand: 14 },
+      { sku: 'VST-WFW-WHT-L', size: 'L', color: 'White', stockOnHand: 7 },
+    ],
+  },
+  {
+    name: 'Washed Charcoal Wide Denim',
+    slug: 'washed-charcoal-wide-denim',
+    description:
+      'Relaxed wide-leg vintage-washed charcoal denim jeans cut from heavyweight 13oz cotton with subtle faded thigh whiskers.',
+    categorySlug: 'men',
+    subcategorySlug: 'bottoms',
+    basePrice: 1090000,
+    images: [
+      {
+        fileName: 'prod-washed-charcoal-wide-denim.webp',
+        filePath: 'catalog/prod-washed-charcoal-wide-denim.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-WCW-CHR-M', size: 'M', color: 'Charcoal', stockOnHand: 12 },
+      { sku: 'VST-WCW-CHR-L', size: 'L', color: 'Charcoal', stockOnHand: 16 },
+      { sku: 'VST-WCW-CHR-XL', size: 'XL', color: 'Charcoal', stockOnHand: 9 },
+    ],
+  },
+  {
+    name: 'Round Wire Optical Frames',
+    slug: 'round-wire-optical-frames',
+    description:
+      'Featherweight gunmetal titanium round wire-frame optical glasses fitted with clear anti-reflective lenses.',
+    categorySlug: 'men',
+    subcategorySlug: 'accessories',
+    basePrice: 820000,
+    images: [
+      {
+        fileName: 'prod-round-wire-optical-frames.webp',
+        filePath: 'catalog/prod-round-wire-optical-frames.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-RWO-GNM-OS', size: 'One Size', color: 'Gunmetal', stockOnHand: 14 },
+      { sku: 'VST-RWO-SLV-OS', size: 'One Size', color: 'Silver', stockOnHand: 9 },
+    ],
+  },
+  {
+    name: 'Mini Black Flap Crossbody',
+    slug: 'mini-black-flap-crossbody',
+    description:
+      'Compact rounded smooth black calfskin saddle crossbody bag featuring a silver clasp closure and dark chain-and-leather strap.',
+    categorySlug: 'women',
+    subcategorySlug: 'accessories',
+    basePrice: 1380000,
+    images: [
+      {
+        fileName: 'prod-mini-black-flap-crossbody.webp',
+        filePath: 'catalog/prod-mini-black-flap-crossbody.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-MBF-BLK-OS', size: 'One Size', color: 'Black', stockOnHand: 12 },
+    ],
+  },
+  {
+    name: 'Structured Black Mini Bag',
+    slug: 'structured-black-top-handle-bag',
+    description:
+      'Architectural glossy black calfskin mini top-handle handbag finished with twin rolled handles and a sculptural silver turn-lock clasp.',
+    categorySlug: 'women',
+    subcategorySlug: 'accessories',
+    basePrice: 1950000,
+    images: [
+      {
+        fileName: 'prod-structured-black-top-handle-bag.webp',
+        filePath: 'catalog/prod-structured-black-top-handle-bag.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-SBT-BLK-OS', size: 'One Size', color: 'Black', stockOnHand: 10 },
+    ],
+  },
+  {
+    name: 'Black Leather Keychain Belt',
+    slug: 'black-leather-keychain-belt',
+    description:
+      'Full-grain matte black Italian leather dress belt with a brushed silver buckle and detachable leather keychain tag fob.',
+    categorySlug: 'men',
+    subcategorySlug: 'accessories',
+    basePrice: 640000,
+    images: [
+      {
+        fileName: 'prod-black-leather-keychain-belt.webp',
+        filePath: 'catalog/prod-black-leather-keychain-belt.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-BKB-BLK-M', size: 'M', color: 'Black', stockOnHand: 14 },
+      { sku: 'VST-BKB-BLK-L', size: 'L', color: 'Black', stockOnHand: 12 },
+    ],
+  },
+  {
+    name: 'Chunky Lace-Up Platform Boot',
+    slug: 'chunky-lace-up-platform-boot',
+    description:
+      'Matte black calfskin lace-up ankle platform boots grounded on a bold lugged rubber tread and architectural block heel.',
+    categorySlug: 'women',
+    subcategorySlug: 'shoes',
+    basePrice: 1790000,
+    images: [
+      {
+        fileName: 'prod-chunky-lace-up-platform-boot.webp',
+        filePath: 'catalog/prod-chunky-lace-up-platform-boot.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-CLP-BLK-37', size: '37', color: 'Black', stockOnHand: 8 },
+      { sku: 'VST-CLP-BLK-38', size: '38', color: 'Black', stockOnHand: 10 },
+      { sku: 'VST-CLP-BLK-39', size: '39', color: 'Black', stockOnHand: 8 },
+    ],
+  },
+  {
+    name: 'Pointed Ivory Stiletto Pump',
+    slug: 'pointed-ivory-stiletto-pump',
+    description:
+      'Sleek pointed-toe stiletto pump sculpted from crisp ivory calfskin leather with a slender balanced 85mm heel.',
+    categorySlug: 'women',
+    subcategorySlug: 'shoes',
+    basePrice: 1540000,
+    images: [
+      {
+        fileName: 'prod-pointed-ivory-stiletto-pump.webp',
+        filePath: 'catalog/prod-pointed-ivory-stiletto-pump.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-PIS-IVR-37', size: '37', color: 'Ivory', stockOnHand: 9 },
+      { sku: 'VST-PIS-IVR-38', size: '38', color: 'Ivory', stockOnHand: 11 },
+      { sku: 'VST-PIS-IVR-39', size: '39', color: 'Ivory', stockOnHand: 7 },
     ],
   },
 ];
@@ -1342,11 +1631,24 @@ async function main() {
       });
     }
 
-    // Ensure reference studio images are attached cleanly
+    // Ensure reference studio images are synced cleanly (remove stale non-WebP paths)
+    const desiredPaths = new Set(item.images.map((img) => img.filePath));
     const existingImages = await prisma.productImage.findMany({
       where: { productId },
     });
-    const existingPaths = new Set(existingImages.map((img) => img.filePath));
+    const staleIds = existingImages
+      .filter((img) => !desiredPaths.has(img.filePath))
+      .map((img) => img.id);
+    if (staleIds.length > 0) {
+      await prisma.productImage.deleteMany({
+        where: { id: { in: staleIds } },
+      });
+    }
+    const existingPaths = new Set(
+      existingImages
+        .filter((img) => desiredPaths.has(img.filePath))
+        .map((img) => img.filePath),
+    );
     for (let imgIdx = 0; imgIdx < item.images.length; imgIdx += 1) {
       const imgSpec = item.images[imgIdx];
       if (!existingPaths.has(imgSpec.filePath)) {
@@ -1386,57 +1688,60 @@ async function main() {
     }> = [
       {
         slug: 'ivory-silk-look',
-        name: 'Ivory Silk Look',
+        name: 'Heather Knit Edit',
         description:
-          'Luminous raw ivory silk paired with architectural leather tote and tonal footwear.',
+          'Relaxed off-shoulder heather-grey rib knit layered over a pleated black mini skirt, leather crossbody bag, and chunky platform boots.',
         genderTag: GenderTag.WOMEN,
-        coverImagePath: 'catalog/outfit-ivory-silk-look.jpg',
+        coverImagePath: 'catalog/outfit-ivory-silk-look.webp',
         productSlugs: [
-          'raw-silk-shirt',
-          'espresso-calf-tote',
-          'chelsea-boot',
+          'heather-off-shoulder-knit',
+          'pleated-black-mini-skirt',
+          'mini-black-flap-crossbody',
+          'chunky-lace-up-platform-boot',
         ],
       },
       {
         slug: 'charcoal-tailoring',
-        name: 'Charcoal Tailoring',
+        name: 'Navy Ivory Daily',
         description:
-          'Structured wool tailoring balanced with wide-leg matte black trousers and Italian leather loafers.',
+          'Crisp midnight navy button-down with rolled sleeves paired with relaxed ivory straight trousers, round wire frames, steel watch, and clean white leather sneakers.',
         genderTag: GenderTag.MEN,
-        coverImagePath: 'catalog/outfit-charcoal-tailoring.jpg',
+        coverImagePath: 'catalog/outfit-charcoal-tailoring.webp',
         productSlugs: [
-          'navy-wool-blazer',
-          'black-wool-trouser',
-          'leather-loafer',
-          'navy-silk-scarf',
+          'midnight-navy-oxford-shirt',
+          'ivory-straight-chino-trouser',
+          'round-wire-optical-frames',
+          'atelier-steel-watch',
+          'crisp-white-leather-sneaker',
         ],
       },
       {
         slug: 'midnight-navy-edit',
-        name: 'Midnight Navy Edit',
+        name: 'Sky Ivory Tailoring',
         description:
-          'Sharp midnight navy layering over crisp ivory silk and tailored wool suiting.',
-        genderTag: GenderTag.MEN,
-        coverImagePath: 'catalog/outfit-midnight-navy-edit.jpg',
+          'Breezy sky-blue shirting with a draped cream knit, crisp white flared wide-leg trousers, structured mini top-handle bag, and pointed ivory heels.',
+        genderTag: GenderTag.WOMEN,
+        coverImagePath: 'catalog/outfit-midnight-navy-edit.webp',
         productSlugs: [
-          'navy-wool-blazer',
-          'raw-silk-shirt',
-          'black-wool-trouser',
-          'leather-loafer',
+          'sky-blue-poplin-knit-shirt',
+          'white-flared-wide-trouser',
+          'structured-black-top-handle-bag',
+          'pointed-ivory-stiletto-pump',
         ],
       },
       {
         slug: 'oatmeal-cashmere',
-        name: 'Oatmeal Cashmere',
+        name: 'Noir Blouson Edit',
         description:
-          'Fine-gauge knitwear paired with relaxed tailored black wool trousers and sculpted leather accents.',
-        genderTag: GenderTag.WOMEN,
-        coverImagePath: 'catalog/outfit-oatmeal-cashmere.jpg',
+          'Matte black zip Harrington blouson over a crisp white tee, washed charcoal wide denim, leather keychain belt, acetate optical frames, and white leather sneakers.',
+        genderTag: GenderTag.MEN,
+        coverImagePath: 'catalog/outfit-oatmeal-cashmere.webp',
         productSlugs: [
-          'espresso-cardigan',
-          'black-wool-trouser',
-          'leather-loafer',
-          'espresso-calf-tote',
+          'matte-black-harrington-jacket',
+          'washed-charcoal-wide-denim',
+          'black-leather-keychain-belt',
+          'acetate-frames',
+          'crisp-white-leather-sneaker',
         ],
       },
       // --- Hero & New Collection Banner Extracted Outfits ---
@@ -1446,7 +1751,7 @@ async function main() {
         description:
           'Signature Hero day edit pairing our houndstooth off-shoulder mini dress with slouchy knee-high leather boots.',
         genderTag: GenderTag.WOMEN,
-        coverImagePath: 'catalog/outfit-houndstooth-studio-look.jpg',
+        coverImagePath: 'catalog/outfit-houndstooth-studio-look.webp',
         productSlugs: [
           'houndstooth-off-shoulder-dress',
           'slouchy-knee-high-boot',
@@ -1458,7 +1763,7 @@ async function main() {
         description:
           'Evening monochrome layering combining a longline black wool overcoat, ivory ribbed turtleneck, mini skirt, quilted chain bag, and pointed boots.',
         genderTag: GenderTag.WOMEN,
-        coverImagePath: 'catalog/outfit-noir-overcoat-edit.jpg',
+        coverImagePath: 'catalog/outfit-noir-overcoat-edit.webp',
         productSlugs: [
           'tailored-black-wool-overcoat',
           'ivory-ribbed-turtleneck',
@@ -1473,7 +1778,7 @@ async function main() {
         description:
           'Draped black asymmetric tie-waist top contrasted with fluid embellished cream wide-leg trousers, monogram tote, and ivory leather sandals.',
         genderTag: GenderTag.WOMEN,
-        coverImagePath: 'catalog/outfit-asymmetric-ivory-edit.jpg',
+        coverImagePath: 'catalog/outfit-asymmetric-ivory-edit.webp',
         productSlugs: [
           'asymmetric-tie-waist-top',
           'cream-embellished-wide-trouser',
@@ -1487,7 +1792,7 @@ async function main() {
         description:
           'Relaxed Seoul streetwear uniform anchored by a washed charcoal zip blouson, black wide-leg trousers, matte nylon sling, and chunky derbies.',
         genderTag: GenderTag.MEN,
-        coverImagePath: 'catalog/outfit-charcoal-street-edit.jpg',
+        coverImagePath: 'catalog/outfit-charcoal-street-edit.webp',
         productSlugs: [
           'washed-charcoal-zip-blouson',
           'relaxed-black-wide-trouser',
@@ -1501,7 +1806,7 @@ async function main() {
         description:
           'Tonal monochrome cream knit ensemble featuring an off-shoulder cropped sweater, pleated knit mini skirt, mini shoulder bag, and court sneakers.',
         genderTag: GenderTag.WOMEN,
-        coverImagePath: 'catalog/outfit-soft-cream-knit-look.jpg',
+        coverImagePath: 'catalog/outfit-soft-cream-knit-look.webp',
         productSlugs: [
           'off-shoulder-cream-knit-top',
           'pleated-cream-knit-mini-skirt',
@@ -1515,7 +1820,7 @@ async function main() {
         description:
           'Clean smart-casual tailoring pairing a midnight navy half-zip knit polo, double-pleated black trousers, steel dress chronograph, and crisp white leather sneakers.',
         genderTag: GenderTag.MEN,
-        coverImagePath: 'catalog/outfit-navy-preppy-edit.jpg',
+        coverImagePath: 'catalog/outfit-navy-preppy-edit.webp',
         productSlugs: [
           'navy-half-zip-knit-polo',
           'double-pleated-black-trouser',

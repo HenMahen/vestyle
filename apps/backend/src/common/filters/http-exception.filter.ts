@@ -75,6 +75,9 @@ export class GlobalHttpExceptionFilter implements ExceptionFilter {
         `Unhandled error on ${request.method} ${request.url}`,
         errorStack,
       );
+      if (process.env.NODE_ENV !== 'production' && exception instanceof Error) {
+        message = `Internal server error: ${exception.message}`;
+      }
     }
 
     const payload: StandardErrorResponse = {

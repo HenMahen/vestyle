@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router-dom';
 import {
@@ -14,10 +14,12 @@ import {
 import { ApiClientError } from '@/services/api-client';
 import {
   cancelOrder,
+  createMidtransToken,
   fetchMyOrders,
   fetchOrderDetail,
   requestRefund,
   simulatePaymentSuccess,
+  syncMidtransPayment,
 } from '@/services/orders.service';
 import {
   createReview,
@@ -31,6 +33,7 @@ import type {
   OrderStatus,
 } from '@/types/order.types';
 import { formatIDR } from '@/utils/currency';
+import { openMidtransSnapPopup } from '@/utils/midtrans-snap';
 
 const STATUS_FILTER_PILLS: Array<{ label: string; value: OrderStatus | 'ALL' }> =
   [
@@ -72,6 +75,9 @@ export function OrdersPage() {
   const [page, setPage] = useState(1);
 
   const selectedOrderId = searchParams.get('orderId');
+  const payNowFlag = searchParams.get('payNow') === '1';
+  const channelHint = searchParams.get('channel') || undefined;
+  const autoOpenedOrderRef = useRef<string | null>(null);
 
   const [activeActionMode, setActiveActionMode] = useState<
     'none' | 'cancel' | 'refund'
@@ -163,6 +169,108 @@ export function OrdersPage() {
     }
     void queryClient.invalidateQueries({ queryKey: ['products'] });
   }
+
+  const syncMidtransMutation = useMutation({
+    mutationFn: (paymentId: string) => syncMidtransPayment(paymentId),
+    onSuccess: (result) => {
+      setDrawerError(null);
+      invalidateOrderQueries(result.orderId);
+      if (result.orderStatus === 'PAID') {
+        pushToast(
+          'Midtrans payment confirmed! Order status is now PAID.',
+          'success',
+        );
+      } else {
+        pushToast(
+          `Midtrans status: ${result.midtransStatus}. Complete payment in Snap/Simulator then click Check Status.`,
+          'info',
+        );
+      }
+    },
+    onError: (error) => {
+      if (error instanceof ApiClientError) {
+        setDrawerError(error.message);
+      } else {
+        setDrawerError('Unable to check Midtrans payment status.');
+      }
+    },
+  });
+
+  const payMidtransMutation = useMutation({
+    mutationFn: ({
+      paymentId,
+      channel,
+    }: {
+      paymentId: string;
+      channel?: string;
+    }) => createMidtransToken(paymentId, channel),
+    onSuccess: async (session, variables) => {
+      setDrawerError(null);
+      await openMidtransSnapPopup({
+        token: session.token,
+        redirectUrl: session.redirectUrl,
+        clientKey: session.clientKey,
+        isProduction: session.isProduction,
+        callbacks: {
+          onSuccess: () => {
+            syncMidtransMutation.mutate(variables.paymentId);
+          },
+          onPending: () => {
+            syncMidtransMutation.mutate(variables.paymentId);
+          },
+          onError: () => {
+            setDrawerError(
+              'Midtrans payment was not completed. Please try again.',
+            );
+          },
+          onClose: () => {
+            syncMidtransMutation.mutate(variables.paymentId);
+          },
+        },
+      });
+    },
+    onError: (error) => {
+      if (error instanceof ApiClientError) {
+        setDrawerError(error.message);
+      } else {
+        setDrawerError('Unable to start Midtrans Snap payment.');
+      }
+    },
+  });
+
+  const triggerMidtransPay = useCallback(
+    (paymentId: string, channel?: string) => {
+      payMidtransMutation.mutate({ paymentId, channel });
+    },
+    [payMidtransMutation],
+  );
+
+  useEffect(() => {
+    if (
+      !payNowFlag ||
+      !activeOrder ||
+      activeOrder.status !== 'UNPAID' ||
+      !activeOrder.payment
+    ) {
+      return;
+    }
+    if (autoOpenedOrderRef.current === activeOrder.id) {
+      return;
+    }
+    autoOpenedOrderRef.current = activeOrder.id;
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.delete('payNow');
+    nextParams.delete('channel');
+    setSearchParams(nextParams, { replace: true });
+    triggerMidtransPay(activeOrder.payment.id, channelHint);
+  }, [
+    payNowFlag,
+    activeOrder,
+    channelHint,
+    searchParams,
+    setSearchParams,
+    triggerMidtransPay,
+  ]);
 
   const simulatePaymentMutation = useMutation({
     mutationFn: (paymentId: string) => simulatePaymentSuccess(paymentId),
@@ -792,8 +900,8 @@ export function OrdersPage() {
                     </div>
                     <p className="mt-2 text-[13px] text-on-surface-variant">
                       Method: {formatPaymentMethod(activeOrder.payment.method)}.
-                      Complete simulated payment before the 1-hour reservation
-                      expires.
+                      Pay using Midtrans Sandbox (QRIS / Virtual Account) before
+                      the 1-hour reservation expires.
                     </p>
                     {activeCountdown?.expired ? (
                       <button
@@ -804,20 +912,56 @@ export function OrdersPage() {
                         Refresh Expired Order Status
                       </button>
                     ) : (
-                      <button
-                        type="button"
-                        disabled={simulatePaymentMutation.isPending}
-                        onClick={() =>
-                          simulatePaymentMutation.mutate(
-                            activeOrder.payment!.id,
-                          )
-                        }
-                        className="mt-4 min-h-12 w-full bg-primary px-4 py-2.5 text-[12px] font-medium uppercase tracking-[0.08em] text-on-primary transition-colors duration-150 hover:bg-secondary disabled:opacity-50"
-                      >
-                        {simulatePaymentMutation.isPending
-                          ? 'Processing Simulation...'
-                          : 'Simulate Successful Payment'}
-                      </button>
+                      <div className="mt-4 flex flex-col gap-2">
+                        <button
+                          type="button"
+                          disabled={
+                            payMidtransMutation.isPending ||
+                            syncMidtransMutation.isPending
+                          }
+                          onClick={() =>
+                            triggerMidtransPay(
+                              activeOrder.payment!.id,
+                              activeOrder.payment!.method === 'E_WALLET'
+                                ? 'QRIS'
+                                : undefined,
+                            )
+                          }
+                          className="min-h-12 w-full bg-primary px-4 py-2.5 text-[12px] font-medium uppercase tracking-[0.08em] text-on-primary transition-colors duration-150 hover:bg-secondary disabled:opacity-50"
+                        >
+                          {payMidtransMutation.isPending
+                            ? 'Opening Midtrans Snap...'
+                            : 'Pay with Midtrans (QRIS / VA)'}
+                        </button>
+
+                        <button
+                          type="button"
+                          disabled={syncMidtransMutation.isPending}
+                          onClick={() =>
+                            syncMidtransMutation.mutate(activeOrder.payment!.id)
+                          }
+                          className="min-h-10 w-full border border-on-surface bg-surface-container-lowest px-4 py-2 text-[11px] font-medium uppercase tracking-[0.08em] text-on-surface transition-colors hover:bg-surface disabled:opacity-50"
+                        >
+                          {syncMidtransMutation.isPending
+                            ? 'Checking Midtrans Status...'
+                            : 'Check Midtrans Payment Status'}
+                        </button>
+
+                        <button
+                          type="button"
+                          disabled={simulatePaymentMutation.isPending}
+                          onClick={() =>
+                            simulatePaymentMutation.mutate(
+                              activeOrder.payment!.id,
+                            )
+                          }
+                          className="min-h-9 w-full px-3 py-1.5 text-[11px] font-medium text-on-surface-variant underline-offset-4 transition-colors hover:text-on-surface hover:underline disabled:opacity-50"
+                        >
+                          {simulatePaymentMutation.isPending
+                            ? 'Processing Simulation...'
+                            : 'Simulate Instant Payment (Offline Test)'}
+                        </button>
+                      </div>
                     )}
                   </div>
                 ) : null}

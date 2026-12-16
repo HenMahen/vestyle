@@ -3,10 +3,12 @@ import { Link, useNavigate } from 'react-router-dom';
 import { ApiClientError } from '@/services/api-client';
 import { loginUser, registerUser } from '@/services/auth.service';
 import { useAuthStore } from '@/stores/auth.store';
+import { useToastStore } from '@/stores/toast.store';
 
 export function RegisterPage() {
   const navigate = useNavigate();
   const setAuthenticated = useAuthStore((state) => state.setAuthenticated);
+  const pushToast = useToastStore((state) => state.pushToast);
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -58,6 +60,10 @@ export function RegisterPage() {
       });
 
       setAuthenticated(loginResult.user, loginResult.accessToken);
+      pushToast(
+        'Welcome to VESTYLE! A welcome notification has been sent to your email.',
+        'success',
+      );
       navigate('/account', { replace: true });
     } catch (error) {
       if (error instanceof ApiClientError) {

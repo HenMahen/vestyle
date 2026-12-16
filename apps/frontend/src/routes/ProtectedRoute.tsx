@@ -31,9 +31,12 @@ export function ProtectedRoute({
   }
 
   if (!user) {
+    const isAdminOnlyRoute =
+      Boolean(allowedRoles?.includes('ADMIN')) &&
+      !allowedRoles?.includes('CUSTOMER');
     return (
       <Navigate
-        to="/login"
+        to={isAdminOnlyRoute ? '/admin/login' : '/login'}
         replace
         state={{ from: location.pathname }}
       />

@@ -179,14 +179,32 @@ export function LoginPage() {
         </button>
       </form>
 
-      <div className="flex items-center justify-between gap-3 border-t border-outline pt-4 text-[14px]">
-        <span className="text-on-surface-variant">New to VESTYLE?</span>
-        <Link
-          to="/register"
-          className="inline-flex min-h-11 items-center border-b border-on-surface text-[13px] font-medium uppercase tracking-[0.08em] text-on-surface transition-colors duration-150 hover:border-primary hover:text-primary"
-        >
-          Create Account
-        </Link>
+      <div className="flex flex-col gap-3 border-t border-outline pt-4 text-[14px]">
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-on-surface-variant">New to VESTYLE?</span>
+          <Link
+            to="/register"
+            className="inline-flex min-h-11 items-center border-b border-on-surface text-[13px] font-medium uppercase tracking-[0.08em] text-on-surface transition-colors duration-150 hover:border-primary hover:text-primary"
+          >
+            Create Account
+          </Link>
+        </div>
+
+        <div className="flex items-center justify-between gap-2 pt-1 text-[12px] text-on-surface-variant">
+          <span>Store Administrator?</span>
+          <Link
+            to="/admin/login"
+            className="inline-flex items-center gap-1 font-medium text-on-surface-variant transition-colors duration-150 hover:text-on-surface"
+          >
+            <span
+              className="material-symbols-outlined text-[15px]"
+              aria-hidden="true"
+            >
+              shield_person
+            </span>
+            <span>Admin Portal</span>
+          </Link>
+        </div>
       </div>
     </section>
   );
