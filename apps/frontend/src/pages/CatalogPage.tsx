@@ -764,7 +764,7 @@ export function CatalogPage() {
                     step={10000}
                     value={maxPrice}
                     onChange={(e) => setMaxPrice(e.target.value)}
-                    placeholder="2000000"
+                    placeholder="900000"
                     className="min-h-10 w-36 rounded-xl border border-outline bg-surface-container-lowest px-3.5 py-2 text-[13px] tabular-nums text-on-surface focus:border-on-surface focus:outline-none"
                   />
                 </div>
@@ -953,7 +953,7 @@ export function CatalogPage() {
                           step={50000}
                           value={maxPrice}
                           onChange={(e) => setMaxPrice(e.target.value)}
-                          placeholder="2500000"
+                          placeholder="900000"
                           className="min-h-10 w-36 rounded-lg border border-outline bg-surface-container-lowest px-3.5 py-2 text-[13px] tabular-nums text-on-surface focus:border-on-surface focus:outline-none"
                         />
                       </div>

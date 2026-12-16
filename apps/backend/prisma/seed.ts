@@ -78,7 +78,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Half-canvas tailoring in superfine midnight navy wool twill with crisp structured lapels.',
     categorySlug: 'men',
     subcategorySlug: 'tops',
-    basePrice: 1850000,
+    basePrice: 799000,
     images: [
       {
         fileName: 'prod-navy-wool-blazer.webp',
@@ -99,7 +99,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Matte 22-momme mulberry silk button-down shirt finished with tonal mother-of-pearl buttons.',
     categorySlug: 'women',
     subcategorySlug: 'tops',
-    basePrice: 950000,
+    basePrice: 449000,
     images: [
       {
         fileName: 'prod-raw-silk-shirt.webp',
@@ -120,7 +120,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Fine-gauge cashmere-wool V-neck button cardigan knitted in rich espresso brown.',
     categorySlug: 'women',
     subcategorySlug: 'tops',
-    basePrice: 1350000,
+    basePrice: 599000,
     images: [
       {
         fileName: 'prod-espresso-cardigan.webp',
@@ -141,7 +141,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Architectural wide-leg pleated trouser tailored in 320gsm matte black virgin wool.',
     categorySlug: 'men',
     subcategorySlug: 'bottoms',
-    basePrice: 1150000,
+    basePrice: 549000,
     images: [
       {
         fileName: 'prod-black-wool-trouser.webp',
@@ -162,7 +162,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Hand-stitched Italian calfskin penny loafer set on a sculpted stacked rubber-leather sole.',
     categorySlug: 'men',
     subcategorySlug: 'shoes',
-    basePrice: 1490000,
+    basePrice: 699000,
     images: [
       {
         fileName: 'prod-leather-loafer.webp',
@@ -183,7 +183,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Matte black calfskin ankle boot with Goodyear welt construction and tonal elastic side gussets.',
     categorySlug: 'women',
     subcategorySlug: 'shoes',
-    basePrice: 1750000,
+    basePrice: 799000,
     images: [
       {
         fileName: 'prod-chelsea-boot.webp',
@@ -209,7 +209,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Structured architectural vertical tote crafted in supple espresso calfskin leather with suede lining.',
     categorySlug: 'women',
     subcategorySlug: 'accessories',
-    basePrice: 1950000,
+    basePrice: 629000,
     images: [
       {
         fileName: 'prod-espresso-calf-tote.webp',
@@ -228,7 +228,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Hand-rolled Como silk twill square scarf in midnight navy with crisp ivory border lines.',
     categorySlug: 'men',
     subcategorySlug: 'accessories',
-    basePrice: 650000,
+    basePrice: 229000,
     images: [
       {
         fileName: 'prod-navy-silk-scarf.webp',
@@ -248,7 +248,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Sculpted black mini dress with structured grey-and-black houndstooth fold-over off-shoulder collar and long sleeves.',
     categorySlug: 'women',
     subcategorySlug: 'tops',
-    basePrice: 1290000,
+    basePrice: 579000,
     images: [
       {
         fileName: 'prod-houndstooth-off-shoulder-dress.webp',
@@ -269,7 +269,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Matte black calfskin knee-high boot crafted with soft slouchy shaft folds, square toe, and sculptural block heel.',
     categorySlug: 'women',
     subcategorySlug: 'shoes',
-    basePrice: 1890000,
+    basePrice: 879000,
     images: [
       {
         fileName: 'prod-slouchy-knee-high-boot.webp',
@@ -292,7 +292,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Longline double-breasted overcoat tailored in dense matte black virgin wool with structured shoulders and notched lapels.',
     categorySlug: 'women',
     subcategorySlug: 'tops',
-    basePrice: 2250000,
+    basePrice: 899000,
     images: [
       {
         fileName: 'prod-tailored-black-wool-overcoat.webp',
@@ -313,7 +313,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Second-skin fine-ribbed turtleneck knitted in breathable ivory cotton-cashmere yarn for sleek monochrome layering.',
     categorySlug: 'women',
     subcategorySlug: 'tops',
-    basePrice: 590000,
+    basePrice: 319000,
     images: [
       {
         fileName: 'prod-ivory-ribbed-turtleneck.webp',
@@ -334,7 +334,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Clean high-waisted A-line mini skirt cut in smooth matte black wool-blend suiting with invisible side zip.',
     categorySlug: 'women',
     subcategorySlug: 'bottoms',
-    basePrice: 690000,
+    basePrice: 349000,
     images: [
       {
         fileName: 'prod-black-wool-mini-skirt.webp',
@@ -355,7 +355,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Compact quilted matte black lambskin flap shoulder bag finished with interwoven antique gold chain strap.',
     categorySlug: 'women',
     subcategorySlug: 'accessories',
-    basePrice: 1650000,
+    basePrice: 529000,
     images: [
       {
         fileName: 'prod-quilted-chain-shoulder-bag.webp',
@@ -374,7 +374,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Sleek glossy black calfskin knee-high boot sculpted with a sharp pointed toe and slender evening heel.',
     categorySlug: 'women',
     subcategorySlug: 'shoes',
-    basePrice: 1950000,
+    basePrice: 899000,
     images: [
       {
         fileName: 'prod-pointed-knee-high-boot.webp',
@@ -396,7 +396,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Fitted matte black boat-neck short-sleeve top sculpted with an elongated side-knot draped asymmetric hem.',
     categorySlug: 'women',
     subcategorySlug: 'tops',
-    basePrice: 650000,
+    basePrice: 349000,
     images: [
       {
         fileName: 'prod-asymmetric-tie-waist-top.webp',
@@ -417,7 +417,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'High-waisted wide-leg cotton-twill trouser in warm cream accented with tonal shimmer side-panel detailing.',
     categorySlug: 'women',
     subcategorySlug: 'bottoms',
-    basePrice: 1190000,
+    basePrice: 549000,
     images: [
       {
         fileName: 'prod-cream-embellished-wide-trouser.webp',
@@ -438,7 +438,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Structured espresso brown patterned leather carryall finished with natural tan shoulder straps and detachable bag charm.',
     categorySlug: 'women',
     subcategorySlug: 'accessories',
-    basePrice: 1850000,
+    basePrice: 599000,
     images: [
       {
         fileName: 'prod-monogram-leather-shopper-tote.webp',
@@ -457,7 +457,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Minimalist flat open-toe slide sandal crafted in supple ivory nappa leather with crossover straps and cushioned footbed.',
     categorySlug: 'women',
     subcategorySlug: 'shoes',
-    basePrice: 890000,
+    basePrice: 449000,
     images: [
       {
         fileName: 'prod-ivory-cross-strap-sandal.webp',
@@ -479,7 +479,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Garment-washed dark charcoal heavy cotton twill zip jacket featuring structured spread collar, chest yoke, and ribbed cuffs.',
     categorySlug: 'men',
     subcategorySlug: 'tops',
-    basePrice: 1450000,
+    basePrice: 649000,
     images: [
       {
         fileName: 'prod-washed-charcoal-zip-blouson.webp',
@@ -500,7 +500,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Full-length straight wide-leg cotton-twill trouser in deep matte black cut with a crisp mid-rise waist and effortless drape.',
     categorySlug: 'men',
     subcategorySlug: 'bottoms',
-    basePrice: 990000,
+    basePrice: 469000,
     images: [
       {
         fileName: 'prod-relaxed-black-wide-trouser.webp',
@@ -521,7 +521,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Everyday minimalist messenger sling constructed in water-repellent matte black nylon with wide adjustable shoulder strap.',
     categorySlug: 'men',
     subcategorySlug: 'accessories',
-    basePrice: 850000,
+    basePrice: 349000,
     images: [
       {
         fileName: 'prod-matte-black-crossbody-sling.webp',
@@ -540,7 +540,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Round-toe lace-up derby crafted in smooth matte black calfskin mounted on a grounded lightweight lug rubber sole.',
     categorySlug: 'men',
     subcategorySlug: 'shoes',
-    basePrice: 1550000,
+    basePrice: 749000,
     images: [
       {
         fileName: 'prod-chunky-black-leather-derby.webp',
@@ -562,7 +562,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Soft cropped cream fine-gauge sweater designed with off-shoulder sleeves, delicate raw-edge knit trim, and ribbed cuffs.',
     categorySlug: 'women',
     subcategorySlug: 'tops',
-    basePrice: 690000,
+    basePrice: 369000,
     images: [
       {
         fileName: 'prod-off-shoulder-cream-knit-top.webp',
@@ -582,7 +582,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'High-waisted fine-ribbed cream knit pleated mini skirt shaped for an airy flared drape and matching tonal knit texture.',
     categorySlug: 'women',
     subcategorySlug: 'bottoms',
-    basePrice: 650000,
+    basePrice: 329000,
     images: [
       {
         fileName: 'prod-pleated-cream-knit-mini-skirt.webp',
@@ -603,7 +603,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Compact curved shoulder bag in smooth warm cream calfskin finished with subtle brushed gold buckle hardware.',
     categorySlug: 'women',
     subcategorySlug: 'accessories',
-    basePrice: 1150000,
+    basePrice: 399000,
     images: [
       {
         fileName: 'prod-cream-mini-shoulder-bag.webp',
@@ -622,7 +622,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Tonal off-white leather low-top court sneaker styled with ribbed cream knit leg warmers and cushioned everyday sole.',
     categorySlug: 'women',
     subcategorySlug: 'shoes',
-    basePrice: 1250000,
+    basePrice: 599000,
     images: [
       {
         fileName: 'prod-cream-low-top-court-sneaker.webp',
@@ -644,7 +644,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Midnight navy combed cotton quarter-zip polo knit sweater finished with crisp fold-down collar and structured ribbed cuffs.',
     categorySlug: 'men',
     subcategorySlug: 'tops',
-    basePrice: 980000,
+    basePrice: 469000,
     images: [
       {
         fileName: 'prod-navy-half-zip-knit-polo.webp',
@@ -665,7 +665,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Relaxed wide-leg tailored black twill trouser detailed with deep front double pleats and crisp pressed center creases.',
     categorySlug: 'men',
     subcategorySlug: 'bottoms',
-    basePrice: 1090000,
+    basePrice: 499000,
     images: [
       {
         fileName: 'prod-double-pleated-black-trouser.webp',
@@ -686,7 +686,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Brushed stainless steel dress chronograph wristwatch with matte slate dial, sapphire crystal, and linked steel bracelet.',
     categorySlug: 'men',
     subcategorySlug: 'accessories',
-    basePrice: 2150000,
+    basePrice: 699000,
     images: [
       {
         fileName: 'prod-steel-chrono-dress-watch.webp',
@@ -705,7 +705,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Minimalist pure white full-grain calfskin low-top court sneaker built on a clean tonal stitched rubber cupsole.',
     categorySlug: 'men',
     subcategorySlug: 'shoes',
-    basePrice: 1350000,
+    basePrice: 649000,
     images: [
       {
         fileName: 'prod-crisp-white-leather-sneaker.webp',
@@ -727,7 +727,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'High-waisted wide-leg trouser tailored in fluid matte black tropical wool with pressed center creases.',
     categorySlug: 'women',
     subcategorySlug: 'bottoms',
-    basePrice: 1290000,
+    basePrice: 599000,
     images: [
       {
         fileName: 'prod-black-tailored-trouser.webp',
@@ -748,7 +748,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Double-pleated tailored trouser woven from breathable Belgian flax linen in warm sand-beige with extended waist tab.',
     categorySlug: 'men',
     subcategorySlug: 'bottoms',
-    basePrice: 1190000,
+    basePrice: 529000,
     images: [
       {
         fileName: 'prod-beige-linen-trouser.webp',
@@ -769,7 +769,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Fluid bias-cut A-line midi skirt in matte ivory crepe with soft architectural movement and concealed zip closure.',
     categorySlug: 'women',
     subcategorySlug: 'bottoms',
-    basePrice: 1250000,
+    basePrice: 549000,
     images: [
       {
         fileName: 'prod-ivory-midi-skirt.webp',
@@ -790,7 +790,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Straight-leg 14oz raw indigo-navy Japanese selvedge denim cut with clean tonal stitching and classic five-pocket build.',
     categorySlug: 'men',
     subcategorySlug: 'bottoms',
-    basePrice: 1150000,
+    basePrice: 549000,
     images: [
       {
         fileName: 'prod-navy-selvedge-denim.webp',
@@ -811,7 +811,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Tailored mid-rise heather grey virgin wool flannel trouser finished with crisp turn-up cuffs and extended waist tab.',
     categorySlug: 'women',
     subcategorySlug: 'bottoms',
-    basePrice: 1390000,
+    basePrice: 649000,
     images: [
       {
         fileName: 'prod-grey-wool-flannel-trouser.webp',
@@ -832,7 +832,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Relaxed tapered trouser crafted in brushed espresso brown Japanese cotton twill with clean slash side pockets.',
     categorySlug: 'men',
     subcategorySlug: 'bottoms',
-    basePrice: 980000,
+    basePrice: 449000,
     images: [
       {
         fileName: 'prod-espresso-cotton-chino.webp',
@@ -854,7 +854,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Architectural rectangular sunglasses milled from matte black Italian Mazzucchelli acetate with UV400 tinted lenses.',
     categorySlug: 'men',
     subcategorySlug: 'accessories',
-    basePrice: 1150000,
+    basePrice: 349000,
     images: [
       {
         fileName: 'prod-acetate-frames.webp',
@@ -873,7 +873,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Structured six-panel baseball cap crafted in brushed warm sand wool blend with tonal stitched visor.',
     categorySlug: 'men',
     subcategorySlug: 'accessories',
-    basePrice: 650000,
+    basePrice: 229000,
     images: [
       {
         fileName: 'prod-sand-wool-cap.webp',
@@ -892,7 +892,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Fine-ribbed turn-up cuff beanie knitted in soft espresso brown cashmere-merino yarn for clean winter layering.',
     categorySlug: 'men',
     subcategorySlug: 'accessories',
-    basePrice: 590000,
+    basePrice: 199000,
     images: [
       {
         fileName: 'prod-espresso-beanie.webp',
@@ -911,7 +911,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Slim dark-tortoise optical frames curated together with a hand-rolled midnight navy printed silk neckerchief.',
     categorySlug: 'women',
     subcategorySlug: 'accessories',
-    basePrice: 1450000,
+    basePrice: 449000,
     images: [
       {
         fileName: 'prod-optical-and-scarf.webp',
@@ -930,7 +930,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Sculpted warm amber tortoise-shell aviator sunglasses fitted with gradient smoked mineral lenses.',
     categorySlug: 'women',
     subcategorySlug: 'accessories',
-    basePrice: 1290000,
+    basePrice: 389000,
     images: [
       {
         fileName: 'prod-tortoise-aviators.webp',
@@ -949,7 +949,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Minimalist structured bucket hat tailored in water-repellent midnight navy Japanese cotton twill.',
     categorySlug: 'men',
     subcategorySlug: 'accessories',
-    basePrice: 690000,
+    basePrice: 249000,
     images: [
       {
         fileName: 'prod-navy-twill-hat.webp',
@@ -968,7 +968,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Classic Parisian silhouette beret felted from 100% Australian merino wool in deep matte black.',
     categorySlug: 'women',
     subcategorySlug: 'accessories',
-    basePrice: 620000,
+    basePrice: 209000,
     images: [
       {
         fileName: 'prod-black-wool-beret.webp',
@@ -987,7 +987,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Unstructured tonal ivory cotton twill studio cap featuring curved brim and brushed metal rear buckle.',
     categorySlug: 'women',
     subcategorySlug: 'accessories',
-    basePrice: 640000,
+    basePrice: 219000,
     images: [
       {
         fileName: 'prod-ivory-studio-cap.webp',
@@ -1006,7 +1006,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Brushed 316L stainless steel minimalist dress watch with crisp silver sunburst dial and sapphire glass.',
     categorySlug: 'men',
     subcategorySlug: 'accessories',
-    basePrice: 2650000,
+    basePrice: 849000,
     images: [
       {
         fileName: 'prod-atelier-steel-watch.webp',
@@ -1025,7 +1025,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Warm brushed gold bezel timepiece with ivory minimalist dial paired with hand-stitched espresso calfskin strap.',
     categorySlug: 'women',
     subcategorySlug: 'accessories',
-    basePrice: 2850000,
+    basePrice: 879000,
     images: [
       {
         fileName: 'prod-espresso-timepiece.webp',
@@ -1044,7 +1044,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Stealth monochrome timepiece sculpted in scratch-resistant matte black ceramic with tonal hands and matte strap.',
     categorySlug: 'men',
     subcategorySlug: 'accessories',
-    basePrice: 2950000,
+    basePrice: 899000,
     images: [
       {
         fileName: 'prod-noir-ceramic-watch.webp',
@@ -1063,7 +1063,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Ultra-slim dress watch pairing a warm champagne sunburst dial with a fine woven silver Milanese steel mesh band.',
     categorySlug: 'women',
     subcategorySlug: 'accessories',
-    basePrice: 2490000,
+    basePrice: 799000,
     images: [
       {
         fileName: 'prod-champagne-mesh-watch.webp',
@@ -1082,7 +1082,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Architectural structured tote crafted in supple muted olive-green pebbled calfskin with dual rolled handles.',
     categorySlug: 'women',
     subcategorySlug: 'accessories',
-    basePrice: 1990000,
+    basePrice: 649000,
     images: [
       {
         fileName: 'prod-olive-leather-tote.webp',
@@ -1101,7 +1101,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Compact vertical flap crossbody bag cut from smooth midnight navy calfskin leather with brushed silver clasp.',
     categorySlug: 'men',
     subcategorySlug: 'accessories',
-    basePrice: 1690000,
+    basePrice: 549000,
     images: [
       {
         fileName: 'prod-navy-crossbody-bag.webp',
@@ -1120,7 +1120,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Overnight travel duffel constructed from heavyweight warm sand cotton canvas reinforced with espresso leather handles and base.',
     categorySlug: 'men',
     subcategorySlug: 'accessories',
-    basePrice: 2350000,
+    basePrice: 749000,
     images: [
       {
         fileName: 'prod-sand-canvas-weekender.webp',
@@ -1140,7 +1140,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Oversized chunky-ribbed heather grey sweater with an asymmetric off-shoulder neckline and relaxed folded cuffs.',
     categorySlug: 'women',
     subcategorySlug: 'tops',
-    basePrice: 890000,
+    basePrice: 429000,
     images: [
       {
         fileName: 'prod-heather-off-shoulder-knit.webp',
@@ -1161,7 +1161,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Crisp heavyweight cotton Oxford button-down in deep midnight navy with pearlescent white buttons, chest pocket, and rolled-sleeve styling.',
     categorySlug: 'men',
     subcategorySlug: 'tops',
-    basePrice: 780000,
+    basePrice: 399000,
     images: [
       {
         fileName: 'prod-midnight-navy-oxford-shirt.webp',
@@ -1182,7 +1182,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Tailored sky-blue cotton poplin shirt paired with a soft draped cream merino knit knotted effortlessly over the shoulders.',
     categorySlug: 'women',
     subcategorySlug: 'tops',
-    basePrice: 1120000,
+    basePrice: 529000,
     images: [
       {
         fileName: 'prod-sky-blue-poplin-knit-shirt.webp',
@@ -1203,7 +1203,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Structured matte-black cotton-twill Harrington zip blouson featuring a sharp spread collar, brushed silver front zipper, and zipped chest pocket.',
     categorySlug: 'men',
     subcategorySlug: 'tops',
-    basePrice: 1590000,
+    basePrice: 699000,
     images: [
       {
         fileName: 'prod-matte-black-harrington-jacket.webp',
@@ -1224,7 +1224,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'High-waisted matte-black box-pleated mini skirt tailored from structured suiting twill for crisp A-line movement.',
     categorySlug: 'women',
     subcategorySlug: 'bottoms',
-    basePrice: 680000,
+    basePrice: 339000,
     images: [
       {
         fileName: 'prod-pleated-black-mini-skirt.webp',
@@ -1245,7 +1245,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Clean straight-leg cotton twill chinos in warm ivory with a relaxed tailored rise and minimalist tonal stitching.',
     categorySlug: 'men',
     subcategorySlug: 'bottoms',
-    basePrice: 920000,
+    basePrice: 429000,
     images: [
       {
         fileName: 'prod-ivory-straight-chino-trouser.webp',
@@ -1266,7 +1266,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'High-waisted crisp white tailored flared wide-leg trousers finished with elongated front seams and a slim cognac leather waist belt.',
     categorySlug: 'women',
     subcategorySlug: 'bottoms',
-    basePrice: 1180000,
+    basePrice: 529000,
     images: [
       {
         fileName: 'prod-white-flared-wide-trouser.webp',
@@ -1287,7 +1287,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Relaxed wide-leg vintage-washed charcoal denim jeans cut from heavyweight 13oz cotton with subtle faded thigh whiskers.',
     categorySlug: 'men',
     subcategorySlug: 'bottoms',
-    basePrice: 1090000,
+    basePrice: 499000,
     images: [
       {
         fileName: 'prod-washed-charcoal-wide-denim.webp',
@@ -1308,7 +1308,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Featherweight gunmetal titanium round wire-frame optical glasses fitted with clear anti-reflective lenses.',
     categorySlug: 'men',
     subcategorySlug: 'accessories',
-    basePrice: 820000,
+    basePrice: 319000,
     images: [
       {
         fileName: 'prod-round-wire-optical-frames.webp',
@@ -1327,7 +1327,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Compact rounded smooth black calfskin saddle crossbody bag featuring a silver clasp closure and dark chain-and-leather strap.',
     categorySlug: 'women',
     subcategorySlug: 'accessories',
-    basePrice: 1380000,
+    basePrice: 449000,
     images: [
       {
         fileName: 'prod-mini-black-flap-crossbody.webp',
@@ -1346,7 +1346,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Architectural glossy black calfskin mini top-handle handbag finished with twin rolled handles and a sculptural silver turn-lock clasp.',
     categorySlug: 'women',
     subcategorySlug: 'accessories',
-    basePrice: 1950000,
+    basePrice: 629000,
     images: [
       {
         fileName: 'prod-structured-black-top-handle-bag.webp',
@@ -1365,7 +1365,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Full-grain matte black Italian leather dress belt with a brushed silver buckle and detachable leather keychain tag fob.',
     categorySlug: 'men',
     subcategorySlug: 'accessories',
-    basePrice: 640000,
+    basePrice: 219000,
     images: [
       {
         fileName: 'prod-black-leather-keychain-belt.webp',
@@ -1385,7 +1385,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Matte black calfskin lace-up ankle platform boots grounded on a bold lugged rubber tread and architectural block heel.',
     categorySlug: 'women',
     subcategorySlug: 'shoes',
-    basePrice: 1790000,
+    basePrice: 849000,
     images: [
       {
         fileName: 'prod-chunky-lace-up-platform-boot.webp',
@@ -1406,7 +1406,7 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       'Sleek pointed-toe stiletto pump sculpted from crisp ivory calfskin leather with a slender balanced 85mm heel.',
     categorySlug: 'women',
     subcategorySlug: 'shoes',
-    basePrice: 1540000,
+    basePrice: 729000,
     images: [
       {
         fileName: 'prod-pointed-ivory-stiletto-pump.webp',

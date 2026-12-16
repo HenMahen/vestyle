@@ -8,7 +8,6 @@ import {
 import { createPortal } from 'react-dom';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '@/stores/auth.store';
-import { useCartStore } from '@/stores/cart.store';
 import { useMotionStore } from '@/stores/motion.store';
 import { useToastStore } from '@/stores/toast.store';
 import { useWishlistStore } from '@/stores/wishlist.store';
@@ -223,10 +222,8 @@ export function AccessoriesShowcase({
 }: AccessoriesShowcaseProps) {
   const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
-  const addItemToCart = useCartStore((state) => state.addItem);
   const wishlistItems = useWishlistStore((state) => state.items);
   const toggleWishlist = useWishlistStore((state) => state.toggleItem);
-  const triggerFlyToBag = useMotionStore((state) => state.triggerFlyToBag);
   const triggerWishlistLove = useMotionStore(
     (state) => state.triggerWishlistLove,
   );
@@ -236,7 +233,6 @@ export function AccessoriesShowcase({
   const [focusedIndex, setFocusedIndex] = useState<number | null>(null);
   const [activeAngleIdx, setActiveAngleIdx] = useState(0);
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
-  const [selectedSize, setSelectedSize] = useState<string | null>(null);
 
   const sortedItems = useMemo(() => {
     const orderMap = new Map(PREFERRED_ORDER.map((slug, idx) => [slug, idx]));
@@ -284,14 +280,12 @@ export function AccessoriesShowcase({
     setActiveAngleIdx(0);
     if (!focusedProduct) {
       setSelectedColor(null);
-      setSelectedSize(null);
       return;
     }
     const firstAvailable =
       focusedProduct.variants.find((v) => v.availableStock > 0) ??
       focusedProduct.variants[0];
     setSelectedColor(firstAvailable?.color ?? null);
-    setSelectedSize(firstAvailable?.size ?? null);
   }, [focusedProduct]);
 
   const stepFocus = useCallback(
@@ -352,34 +346,6 @@ export function AccessoriesShowcase({
     );
   }, [focusedProduct]);
 
-  const focusedSizes = useMemo(() => {
-    if (!focusedProduct) return [];
-    const matching = selectedColor
-      ? focusedProduct.variants.filter((v) => v.color === selectedColor)
-      : focusedProduct.variants;
-    return Array.from(
-      new Set(
-        matching.map((v) => v.size).filter((s): s is string => Boolean(s)),
-      ),
-    );
-  }, [focusedProduct, selectedColor]);
-
-  const activeVariant = useMemo(() => {
-    if (!focusedProduct) return null;
-    return (
-      focusedProduct.variants.find(
-        (v) =>
-          (v.color ?? null) === (selectedColor ?? null) &&
-          (v.size ?? null) === (selectedSize ?? null),
-      ) ??
-      focusedProduct.variants.find(
-        (v) => (v.color ?? null) === (selectedColor ?? null),
-      ) ??
-      focusedProduct.variants[0] ??
-      null
-    );
-  }, [focusedProduct, selectedColor, selectedSize]);
-
   function handleWishlistToggle(
     product: ProductItem,
     event?: ReactMouseEvent<HTMLButtonElement>,
@@ -406,37 +372,6 @@ export function AccessoriesShowcase({
     }
   }
 
-  function handleAddFocusedToBag(event: ReactMouseEvent<HTMLButtonElement>) {
-    if (!focusedProduct || !activeVariant) return;
-    if (!user) {
-      setFocusedIndex(null);
-      pushToast('Sign in to add items to your bag.', 'info');
-      navigate('/login');
-      return;
-    }
-    if (user.role !== 'CUSTOMER') {
-      pushToast('Shopping bag is available for customer accounts only.', 'error');
-      return;
-    }
-    const res = addItemToCart({
-      productId: focusedProduct.id,
-      variantId: activeVariant.id,
-      quantity: 1,
-      maxStock: activeVariant.availableStock,
-      currentPrice: activeVariant.price,
-    });
-    if (!res.ok) {
-      pushToast(res.reason || 'Unable to add item.', 'error');
-    } else {
-      triggerFlyToBag({
-        imageUrl: focusedImageUrl,
-        productName: focusedProduct.name,
-        price: activeVariant.price,
-        sourceEl: event.currentTarget,
-      });
-    }
-  }
-
   const tabs: Array<{ key: AccessoryGroup; label: string }> = [
     { key: 'all', label: `All Pieces (${counts.all})` },
     { key: 'eyewear', label: `Eyewear (${counts.eyewear})` },
@@ -448,372 +383,227 @@ export function AccessoriesShowcase({
   const focusedImageUrl = resolveAssetUrl(
     focusedImages[activeAngleIdx]?.url ?? focusedImages[0]?.url,
   );
-  const focusedAvailableStock = activeVariant?.availableStock ?? 0;
-  const focusedDisplayPrice = activeVariant
-    ? activeVariant.price
-    : (focusedProduct?.price ?? 0);
-  const focusedIsSaved = focusedProduct
-    ? wishlistItems.some((item) => item.productId === focusedProduct.id)
-    : false;
 
+  // Unified Zero-Scroll Viewport-Centered Modal (Matches Tops & Bottoms Focus View 1:1)
   const focusModal =
     focusedProduct && focusedMeta && focusedIndex !== null ? (
       <div
         role="presentation"
         onClick={() => setFocusedIndex(null)}
-        className="motion-backdrop-in fixed inset-0 z-[100] flex items-center justify-center bg-black/48 p-3 backdrop-blur-[4px] sm:p-6"
+        className="motion-backdrop-in fixed inset-0 z-[100] flex items-center justify-center bg-black/45 p-3 backdrop-blur-[4px] sm:p-6"
       >
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby="accessory-focus-title"
           onClick={(e) => e.stopPropagation()}
-          className="stage-focus-enter relative grid max-h-[90vh] w-full max-w-[940px] grid-cols-1 overflow-hidden rounded-[26px] border border-outline bg-surface-container-lowest shadow-[0_28px_80px_rgba(16,16,20,0.3)] lg:grid-cols-12"
+          className="stage-focus-enter relative flex max-h-[92vh] w-full max-w-[780px] flex-col justify-between overflow-hidden rounded-[28px] border border-outline bg-gradient-to-b from-[#FAF9F7] via-[#FFFFFF] to-[#F7F6F4] px-5 py-5 shadow-[0_28px_80px_rgba(16,16,20,0.28)] sm:px-8 sm:py-6"
         >
-          {/* Left: Enlarged 3D Architectural Recessed Plaster Alcove */}
-          <div className="boutique-wall-stage relative flex flex-col justify-between p-5 sm:p-7 lg:col-span-7">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <span className="rounded-full border border-[#D8D3CA] bg-white/85 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-on-surface">
-                  {focusedMeta.eyebrow}
-                  {focusedMeta.isMannequin ? ' · Mannequin' : ' · Studio'}
-                </span>
-                <span className="text-[11px] font-medium tabular-nums text-on-surface-variant">
-                  {String(focusedIndex + 1).padStart(2, '0')} /{' '}
-                  {String(filteredItems.length).padStart(2, '0')}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => stepFocus(-1)}
-                  aria-label="Previous accessory"
-                  className="press-scale inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D8D3CA] bg-white/90 text-on-surface shadow-xs hover:border-on-surface"
-                >
-                  <span
-                    className="material-symbols-outlined text-[18px]"
-                    aria-hidden="true"
-                  >
-                    arrow_back
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => stepFocus(1)}
-                  aria-label="Next accessory"
-                  className="press-scale inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D8D3CA] bg-white/90 text-on-surface shadow-xs hover:border-on-surface"
-                >
-                  <span
-                    className="material-symbols-outlined text-[18px]"
-                    aria-hidden="true"
-                  >
-                    arrow_forward
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setFocusedIndex(null)}
-                  aria-label="Close accessory view"
-                  className="press-scale inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#D8D3CA] bg-white/90 text-on-surface shadow-xs hover:border-on-surface lg:hidden"
-                >
-                  <span
-                    className="material-symbols-outlined text-[18px]"
-                    aria-hidden="true"
-                  >
-                    close
-                  </span>
-                </button>
-              </div>
+          {/* Focus Header Bar */}
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <span className="rounded-full border border-outline bg-white/90 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-on-surface">
+                {focusedProduct.category.name} · {focusedMeta.eyebrow}
+              </span>
+              <span className="text-[11px] font-medium tabular-nums text-on-surface-variant">
+                {String(focusedIndex + 1).padStart(2, '0')} /{' '}
+                {String(filteredItems.length).padStart(2, '0')}
+              </span>
             </div>
 
-            {/* Hero 3D Carved Alcove Frame */}
-            <div className="my-auto flex flex-col items-center justify-center py-4">
-              <div className="alcove-hero-3d mannequin-slot relative flex h-[280px] w-full max-w-[360px] flex-col justify-between overflow-hidden rounded-[22px] border border-[#D2CCC0] sm:h-[340px]">
-                {/* Overhead Warm Downlight Strip */}
-                <div
-                  aria-hidden="true"
-                  className="mx-auto h-1 w-28 rounded-b-full bg-gradient-to-r from-transparent via-white to-transparent shadow-[0_6px_22px_5px_rgba(255,248,232,0.9)]"
+            <button
+              type="button"
+              onClick={() => setFocusedIndex(null)}
+              aria-label="Exit focused accessory view"
+              className="press-scale inline-flex min-h-9 items-center gap-1.5 rounded-full border border-outline bg-white/95 px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-on-surface shadow-xs hover:border-on-surface"
+            >
+              <span>Close</span>
+              <span
+                className="material-symbols-outlined text-[16px]"
+                aria-hidden="true"
+              >
+                close
+              </span>
+            </button>
+          </div>
+
+          {/* Center Expanded Accessory + Floating Prev/Next Arrows */}
+          <div className="relative my-2 flex flex-1 items-center justify-center py-2">
+            <button
+              type="button"
+              disabled={filteredItems.length <= 1}
+              onClick={() => stepFocus(-1)}
+              aria-label="Previous accessory"
+              className="press-scale absolute left-0 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline bg-white/95 text-on-surface shadow-sm hover:border-on-surface disabled:opacity-30 sm:h-11 sm:w-11"
+            >
+              <span
+                className="material-symbols-outlined text-[20px]"
+                aria-hidden="true"
+              >
+                arrow_back
+              </span>
+            </button>
+
+            <div className="relative flex flex-col items-center justify-center">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-2 left-1/2 h-5 w-48 -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(20,20,24,0.14)_0%,transparent_72%)]"
+              />
+
+              {focusedImageUrl ? (
+                <img
+                  key={`${focusedProduct.id}-${activeAngleIdx}`}
+                  src={focusedImageUrl}
+                  alt={focusedProduct.name}
+                  draggable={false}
+                  className="rail-garment-shadow-active relative z-10 h-[250px] w-auto max-w-[290px] object-contain sm:h-[315px] sm:max-w-[350px]"
                 />
-
-                <div className="relative z-10 flex flex-1 items-end justify-center px-6 pt-4 pb-1">
-                  {/* Grounded Contact Shadow on Stone Plinth */}
-                  <div
-                    aria-hidden="true"
-                    className="shoe-sole-shadow pointer-events-none absolute bottom-1 left-1/2 h-4 w-[58%] -translate-x-1/2 rounded-full"
-                  />
-                  {focusedImageUrl ? (
-                    <img
-                      key={`${focusedProduct.id}-${activeAngleIdx}`}
-                      src={focusedImageUrl}
-                      alt={focusedProduct.name}
-                      className="mannequin-bust relative z-10 max-h-[225px] w-auto max-w-[84%] object-contain object-bottom sm:max-h-[280px]"
-                    />
-                  ) : null}
-                </div>
-
-                {/* 3D Projecting Travertine Plinth */}
-                <div aria-hidden="true" className="w-full shrink-0">
-                  <div className="alcove-plinth-top" />
-                  <div className="alcove-plinth-front" />
-                </div>
-              </div>
+              ) : null}
             </div>
 
-            <div className="flex min-h-8 items-center justify-center">
+            <button
+              type="button"
+              disabled={filteredItems.length <= 1}
+              onClick={() => stepFocus(1)}
+              aria-label="Next accessory"
+              className="press-scale absolute right-0 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline bg-white/95 text-on-surface shadow-sm hover:border-on-surface disabled:opacity-30 sm:h-11 sm:w-11"
+            >
+              <span
+                className="material-symbols-outlined text-[20px]"
+                aria-hidden="true"
+              >
+                arrow_forward
+              </span>
+            </button>
+          </div>
+
+          {/* Bottom Focus Control Dock: Angle Tabs, Color Info, Title/Price, See Availability + Full Details */}
+          <div className="mx-auto flex w-full max-w-[560px] flex-col items-center gap-2.5 text-center">
+            <div className="flex flex-wrap items-center justify-center gap-2.5">
               {focusedImages.length >= 2 ? (
                 <div
                   role="tablist"
                   aria-label="Accessory viewing angle"
-                  className="inline-flex items-center rounded-full border border-[#D8D3CA] bg-white/90 p-0.5 shadow-xs"
+                  className="inline-flex items-center rounded-full border border-outline bg-white/95 p-0.5 shadow-xs"
                 >
-                  {focusedImages.slice(0, 4).map((img, idx) => (
-                    <button
-                      key={img.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={activeAngleIdx === idx}
-                      onClick={() => setActiveAngleIdx(idx)}
-                      className={`min-h-7 rounded-full px-3.5 py-0.5 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors ${
-                        activeAngleIdx === idx
-                          ? 'bg-primary text-on-primary'
-                          : 'text-on-surface-variant hover:text-on-surface'
-                      }`}
-                    >
-                      {idx === 0 ? 'Front' : idx === 1 ? 'Detail' : `View ${idx + 1}`}
-                    </button>
-                  ))}
-                </div>
-              ) : (
-                <span className="text-[11px] text-on-surface-variant">
-                  Hover piece for 3D depth · Use ← / → to browse
-                </span>
-              )}
-            </div>
-          </div>
-
-          {/* Right: Clean Single-Screen Specs & Purchase Card */}
-          <div className="flex max-h-[50vh] flex-col justify-between overflow-y-auto p-5 sm:p-6 lg:col-span-5 lg:max-h-[90vh]">
-            <div className="flex flex-col gap-3.5">
-              <div className="hidden items-center justify-between border-b border-outline/80 pb-3 lg:flex">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-on-surface-variant">
-                  VESTYLE {focusedMeta.eyebrow}
-                </span>
-                <button
-                  type="button"
-                  onClick={() => setFocusedIndex(null)}
-                  aria-label="Close accessory view"
-                  className="press-scale inline-flex h-8 w-8 items-center justify-center rounded-full text-on-surface hover:bg-surface-container-low"
-                >
-                  <span
-                    className="material-symbols-outlined text-[19px]"
-                    aria-hidden="true"
-                  >
-                    close
-                  </span>
-                </button>
-              </div>
-
-              <div>
-                <h2
-                  id="accessory-focus-title"
-                  className="font-headline text-[21px] font-semibold leading-[1.2] tracking-[-0.02em] text-on-surface sm:text-[24px]"
-                >
-                  {focusedProduct.name}
-                </h2>
-                <p className="mt-1 text-[17px] font-semibold tabular-nums text-on-surface">
-                  {formatIDR(focusedDisplayPrice)}
-                </p>
-                <p className="mt-2 line-clamp-3 text-[13px] leading-[1.55] text-on-surface-variant">
-                  {focusedProduct.description}
-                </p>
-              </div>
-
-              {/* Color Information (Read-Only when 1 color; selectable only when >= 2 real colors exist) */}
-              {focusedColors.length > 0 ? (
-                <div className="flex flex-col gap-2 border-t border-outline/80 pt-3">
-                  <div className="flex items-center justify-between text-[12px]">
-                    <span className="font-medium text-on-surface-variant">
-                      Color
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 font-medium text-on-surface">
-                      <span
-                        style={{
-                          backgroundColor: resolveColorHex(
-                            selectedColor ?? focusedColors[0],
-                          ),
-                        }}
-                        className="h-3 w-3 rounded-full border border-black/15"
-                        aria-hidden="true"
-                      />
-                      <span>{selectedColor ?? focusedColors[0]}</span>
-                    </span>
-                  </div>
-
-                  {focusedColors.length > 1 ? (
-                    <div
-                      className="flex flex-wrap items-center gap-2"
-                      role="radiogroup"
-                      aria-label="Color selection"
-                    >
-                      {focusedColors.map((color) => {
-                        const active = color === selectedColor;
-                        return (
-                          <button
-                            key={color}
-                            type="button"
-                            role="radio"
-                            aria-checked={active}
-                            onClick={() => {
-                              setSelectedColor(color);
-                              const match = focusedProduct.variants.find(
-                                (v) => v.color === color && v.size === selectedSize,
-                              );
-                              if (!match) {
-                                const first = focusedProduct.variants.find(
-                                  (v) => v.color === color,
-                                );
-                                setSelectedSize(first?.size ?? null);
-                              }
-                            }}
-                            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-medium transition-colors ${
-                              active
-                                ? 'border-on-surface bg-surface-container-low text-on-surface'
-                                : 'border-outline bg-white text-on-surface-variant hover:border-on-surface'
-                            }`}
-                          >
-                            <span
-                              style={{ backgroundColor: resolveColorHex(color) }}
-                              className="h-2.5 w-2.5 rounded-full border border-black/15"
-                              aria-hidden="true"
-                            />
-                            <span>{color}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  ) : null}
+                  {focusedImages.slice(0, 4).map((img, idx) => {
+                    const label =
+                      idx === 0
+                        ? 'Front'
+                        : idx === 1
+                          ? 'Back'
+                          : `View ${idx + 1}`;
+                    const active = activeAngleIdx === idx;
+                    return (
+                      <button
+                        key={img.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setActiveAngleIdx(idx)}
+                        className={`min-h-8 rounded-full px-3.5 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] transition-colors ${
+                          active
+                            ? 'bg-primary text-on-primary'
+                            : 'text-on-surface-variant hover:text-on-surface'
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    );
+                  })}
                 </div>
               ) : null}
 
-              {/* Size Selector */}
-              {focusedSizes.length > 0 ? (
-                <div className="flex flex-col gap-2 border-t border-outline/80 pt-3">
-                  <div className="flex items-center justify-between text-[12px]">
-                    <span className="font-medium text-on-surface-variant">
-                      Size
-                    </span>
-                    <span className="font-medium tabular-nums text-on-surface">
-                      {focusedAvailableStock <= 0
-                        ? 'Sold Out'
-                        : focusedAvailableStock < 5
-                          ? `Low Stock (${focusedAvailableStock} left)`
-                          : `In Stock (${focusedAvailableStock} ready)`}
-                    </span>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2">
-                    {focusedSizes.map((size) => {
-                      const variantForSize = focusedProduct.variants.find(
-                        (v) =>
-                          (v.color ?? null) === (selectedColor ?? null) &&
-                          v.size === size,
-                      );
-                      const isSelected = size === selectedSize;
-                      const out = (variantForSize?.availableStock ?? 0) === 0;
-                      return (
-                        <button
-                          key={size}
-                          type="button"
-                          onClick={() => setSelectedSize(size)}
-                          className={`min-h-9 rounded-xl border px-3.5 py-1.5 text-[12px] font-medium transition-colors ${
-                            isSelected
-                              ? 'border-on-surface bg-primary text-on-primary'
-                              : 'border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface'
-                          } ${out ? 'bg-surface-container-low text-on-surface-variant line-through' : ''}`}
-                        >
-                          {size}
-                        </button>
-                      );
-                    })}
-                  </div>
+              {/* Read-only Color Info when 1 color; selectable only if multiple colors exist */}
+              {focusedColors.length === 1 ? (
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-outline bg-white/95 px-3 py-1 text-[11px] font-medium text-on-surface shadow-xs">
+                  <span className="text-on-surface-variant">Color:</span>
+                  <span
+                    style={{
+                      backgroundColor: resolveColorHex(focusedColors[0]),
+                    }}
+                    className="h-2.5 w-2.5 rounded-full border border-black/15"
+                    aria-hidden="true"
+                  />
+                  <span>{focusedColors[0]}</span>
+                </div>
+              ) : focusedColors.length > 1 ? (
+                <div
+                  className="inline-flex flex-wrap items-center gap-1.5 rounded-full border border-outline bg-white/95 px-2.5 py-1 shadow-xs"
+                  aria-label="Available colors"
+                >
+                  {focusedColors.map((color) => {
+                    const active = selectedColor === color;
+                    return (
+                      <button
+                        key={color}
+                        type="button"
+                        onClick={() => setSelectedColor(color)}
+                        className={`inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-medium transition-colors ${
+                          active
+                            ? 'bg-surface-container-low text-on-surface'
+                            : 'text-on-surface-variant hover:text-on-surface'
+                        }`}
+                      >
+                        <span
+                          style={{
+                            backgroundColor: resolveColorHex(color),
+                          }}
+                          className="h-2.5 w-2.5 rounded-full border border-black/15"
+                          aria-hidden="true"
+                        />
+                        <span>{color}</span>
+                      </button>
+                    );
+                  })}
                 </div>
               ) : null}
             </div>
 
-            {/* Bottom Actions */}
-            <div className="mt-5 flex flex-col gap-2 border-t border-outline/80 pt-4">
-              <div className="flex items-stretch gap-2">
-                <button
-                  type="button"
-                  disabled={!activeVariant || focusedAvailableStock <= 0}
-                  onClick={handleAddFocusedToBag}
-                  className="press-scale inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 text-[12px] font-semibold uppercase tracking-[0.1em] text-on-primary hover:bg-secondary disabled:opacity-40"
-                >
-                  <span
-                    className="material-symbols-outlined text-[17px]"
-                    aria-hidden="true"
-                  >
-                    shopping_bag
-                  </span>
-                  <span>
-                    {focusedAvailableStock <= 0 ? 'Sold Out' : 'Add to Bag'}
-                  </span>
-                </button>
+            <div>
+              <h2
+                id="accessory-focus-title"
+                className="font-headline text-[21px] font-semibold tracking-[-0.02em] text-on-surface sm:text-[24px]"
+              >
+                {focusedProduct.name}
+              </h2>
+              <p className="mt-0.5 text-[15px] font-medium tabular-nums text-on-surface-variant">
+                {formatIDR(focusedProduct.price)}
+              </p>
+            </div>
 
-                <button
-                  type="button"
-                  onClick={(e) => handleWishlistToggle(focusedProduct, e)}
-                  aria-label={
-                    focusedIsSaved ? 'Remove from wishlist' : 'Save to wishlist'
-                  }
-                  aria-pressed={focusedIsSaved}
-                  className={`press-scale inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border ${
-                    focusedIsSaved
-                      ? 'border-[#D9385A]/45 bg-[#D9385A]/10 text-[#D9385A]'
-                      : 'border-outline bg-surface-container-lowest text-on-surface hover:border-on-surface'
-                  }`}
+            <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  const p = focusedProduct;
+                  setFocusedIndex(null);
+                  onQuickView(p);
+                }}
+                className="press-scale inline-flex min-h-11 items-center gap-2 rounded-full bg-[#141416] px-7 py-2.5 text-[12px] font-semibold uppercase tracking-[0.12em] text-white shadow-md hover:bg-[#27272A]"
+              >
+                <span>See Availability</span>
+                <span
+                  className="material-symbols-outlined text-[16px]"
+                  aria-hidden="true"
                 >
-                  <span
-                    className="material-symbols-outlined text-[19px]"
-                    aria-hidden="true"
-                    style={
-                      focusedIsSaved
-                        ? { fontVariationSettings: "'FILL' 1" }
-                        : undefined
-                    }
-                  >
-                    favorite
-                  </span>
-                </button>
-              </div>
+                  shopping_bag
+                </span>
+              </button>
 
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    const p = focusedProduct;
-                    setFocusedIndex(null);
-                    onQuickView(p);
-                  }}
-                  className="inline-flex min-h-9 flex-1 items-center justify-center rounded-full border border-outline bg-surface-container-lowest px-3.5 py-1.5 text-[11px] font-medium text-on-surface hover:border-on-surface"
+              <Link
+                to={`/products/${focusedProduct.slug}`}
+                onClick={() => setFocusedIndex(null)}
+                className="press-scale inline-flex min-h-11 items-center gap-1.5 rounded-full border border-outline bg-white/95 px-5 py-2.5 text-[12px] font-medium text-on-surface hover:border-on-surface"
+              >
+                <span>Full Details</span>
+                <span
+                  className="material-symbols-outlined text-[16px]"
+                  aria-hidden="true"
                 >
-                  Quick View
-                </button>
-                <Link
-                  to={`/products/${focusedProduct.slug}`}
-                  onClick={() => setFocusedIndex(null)}
-                  className="inline-flex min-h-9 flex-1 items-center justify-center gap-1 rounded-full border border-outline bg-surface-container-lowest px-3.5 py-1.5 text-[11px] font-medium text-on-surface hover:border-on-surface"
-                >
-                  <span>Full Details</span>
-                  <span
-                    className="material-symbols-outlined text-[14px]"
-                    aria-hidden="true"
-                  >
-                    arrow_forward
-                  </span>
-                </Link>
-              </div>
+                  arrow_forward
+                </span>
+              </Link>
             </div>
           </div>
         </div>

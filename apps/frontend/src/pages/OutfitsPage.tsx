@@ -644,16 +644,16 @@ export function OutfitsPage() {
                 <button
                   type="button"
                   onClick={() => setIsFullScreen(true)}
+                  title="Full Screen"
                   aria-label={`Spotlight ${activeOutfit.name} in full screen`}
-                  className="press-scale inline-flex min-h-10 items-center gap-1.5 rounded-full border border-outline bg-surface-container-lowest px-4 py-1.5 text-[12px] font-semibold text-on-surface shadow-xs hover:border-on-surface hover:bg-primary hover:text-on-primary"
+                  className="press-scale inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline bg-surface-container-lowest text-on-surface shadow-xs hover:border-on-surface hover:bg-primary hover:text-on-primary"
                 >
                   <span
-                    className="material-symbols-outlined text-[17px]"
+                    className="material-symbols-outlined text-[18px]"
                     aria-hidden="true"
                   >
                     open_in_full
                   </span>
-                  <span>Full Screen</span>
                 </button>
               </div>
             </div>
