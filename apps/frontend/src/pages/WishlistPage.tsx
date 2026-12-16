@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQueries } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
+import { VestyleWaveLoader } from '@/components/shared/VestyleWaveLoader';
 import { GarmentDetailsDrawer } from '@/features/products/components/GarmentDetailsDrawer';
 import { fetchPublicProductDetail } from '@/services/products.service';
 import { useToastStore } from '@/stores/toast.store';
@@ -74,9 +75,13 @@ export function WishlistPage() {
             </Link>
           </section>
         ) : isLoading ? (
-          <p role="status" className="text-[14px] text-on-surface-variant">
-            Loading live product details for your wishlist...
-          </p>
+          <div
+            role="status"
+            aria-label="Loading live product details for your wishlist"
+            className="flex min-h-[360px] items-center justify-center rounded-2xl bg-surface-container-lowest px-6 py-14"
+          >
+            <VestyleWaveLoader size="lg" />
+          </div>
         ) : (
           <section
             aria-label="Saved products"

@@ -134,6 +134,8 @@ function RouteTitleSync() {
   const location = useLocation();
 
   useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+
     const exact = STATIC_ROUTE_TITLES[location.pathname];
     if (exact) {
       document.title = exact;

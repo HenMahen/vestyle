@@ -11,6 +11,7 @@ import {
 import { createPortal } from 'react-dom';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { VestyleWaveLoader } from '@/components/shared/VestyleWaveLoader';
 import { fetchPublicOutfits } from '@/services/outfits.service';
 import { useAuthStore } from '@/stores/auth.store';
 import { useCartStore } from '@/stores/cart.store';
@@ -520,29 +521,9 @@ export function OutfitsPage() {
         <div
           role="status"
           aria-label="Loading curated looks"
-          className="mx-auto grid max-w-[1440px] grid-cols-1 gap-8 px-4 py-10 sm:px-8 lg:grid-cols-12 lg:px-12"
+          className="mx-auto flex min-h-[calc(100dvh-5rem)] max-w-[1440px] items-center justify-center px-4 py-12 sm:px-8 lg:px-12"
         >
-          <div className="flex flex-col gap-5 lg:col-span-8">
-            <div className="boutique-shimmer h-10 w-52 rounded-xl" />
-            <div className="flex h-[480px] items-end justify-center gap-8 rounded-[28px] bg-[#FAF9F7] p-8">
-              <div className="boutique-shimmer hidden h-[330px] w-[140px] rounded-3xl sm:block" />
-              <div className="boutique-shimmer h-[410px] w-[190px] rounded-3xl" />
-              <div className="boutique-shimmer hidden h-[330px] w-[140px] rounded-3xl sm:block" />
-            </div>
-          </div>
-          <div className="flex flex-col gap-4 rounded-2xl border border-outline/80 p-6 lg:col-span-4">
-            <div className="boutique-shimmer h-5 w-32 rounded-full" />
-            {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="flex items-center gap-3">
-                <div className="boutique-shimmer h-16 w-14 rounded-xl" />
-                <div className="flex-1 space-y-2">
-                  <div className="boutique-shimmer h-3.5 w-3/4 rounded-full" />
-                  <div className="boutique-shimmer h-3 w-1/3 rounded-full" />
-                </div>
-              </div>
-            ))}
-            <div className="boutique-shimmer mt-auto h-12 w-full rounded-full" />
-          </div>
+          <VestyleWaveLoader size="lg" />
         </div>
       ) : outfitsQuery.isError ? (
         <div className="mx-auto max-w-xl px-4 py-16">
