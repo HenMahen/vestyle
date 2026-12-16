@@ -8,7 +8,8 @@ export interface ProcessedImageResult {
   height: number;
 }
 
-const MAX_DIMENSION = 1400;
+const MAX_DIMENSION = 1800;
+const HD_WEBP_QUALITY = 0.94;
 
 function toWebpFileName(originalName: string, suffix?: string): string {
   const cleanBase =
@@ -38,7 +39,7 @@ function loadBitmapFromBlob(blob: Blob): Promise<HTMLImageElement> {
 
 function canvasToWebpBlob(
   canvas: HTMLCanvasElement,
-  quality = 0.9,
+  quality = HD_WEBP_QUALITY,
 ): Promise<Blob> {
   return new Promise((resolve, reject) => {
     canvas.toBlob(
@@ -120,20 +121,22 @@ function drawScaledToCanvas(
   canvas.height = h;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (ctx) {
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(img, 0, 0, w, h);
   }
   return canvas;
 }
 
 /**
- * Converts any uploaded image to an optimized WebP file without altering background.
+ * Converts any uploaded image to an HD WebP file without altering background.
  */
 export async function convertImageToWebp(
   file: File,
 ): Promise<ProcessedImageResult> {
   const img = await loadBitmapFromBlob(file);
   const canvas = drawScaledToCanvas(img);
-  const blob = await canvasToWebpBlob(canvas, 0.9);
+  const blob = await canvasToWebpBlob(canvas, HD_WEBP_QUALITY);
   const webpFile = new File([blob], toWebpFileName(file.name), {
     type: 'image/webp',
   });
@@ -155,7 +158,7 @@ export async function removeSolidBackgroundInstant(
   tolerance = 28,
 ): Promise<ProcessedImageResult> {
   const img = await loadBitmapFromBlob(file);
-  const canvas = drawScaledToCanvas(img, 1280);
+  const canvas = drawScaledToCanvas(img, 1600);
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (!ctx) {
     return convertImageToWebp(file);
@@ -173,7 +176,7 @@ export async function removeSolidBackgroundInstant(
   }
   if (alreadyTransparent / total > 0.15) {
     const trimmed = trimTransparentCanvas(canvas, 10);
-    const blob = await canvasToWebpBlob(trimmed, 0.9);
+    const blob = await canvasToWebpBlob(trimmed, HD_WEBP_QUALITY);
     const webpFile = new File([blob], toWebpFileName(file.name, 'cutout'), {
       type: 'image/webp',
     });
@@ -319,7 +322,7 @@ export async function removeSolidBackgroundInstant(
 
   ctx.putImageData(imgData, 0, 0);
   const trimmed = trimTransparentCanvas(canvas, 12);
-  const blob = await canvasToWebpBlob(trimmed, 0.9);
+  const blob = await canvasToWebpBlob(trimmed, HD_WEBP_QUALITY);
   const webpFile = new File([blob], toWebpFileName(file.name, 'cutout'), {
     type: 'image/webp',
   });
@@ -357,7 +360,7 @@ export async function removeBackgroundWithAI(
   const img = await loadBitmapFromBlob(pngBlob);
   const canvas = drawScaledToCanvas(img, MAX_DIMENSION);
   const trimmed = trimTransparentCanvas(canvas, 12);
-  const webpBlob = await canvasToWebpBlob(trimmed, 0.9);
+  const webpBlob = await canvasToWebpBlob(trimmed, HD_WEBP_QUALITY);
   const webpFile = new File([webpBlob], toWebpFileName(file.name, 'ai-cutout'), {
     type: 'image/webp',
   });

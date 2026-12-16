@@ -68,6 +68,10 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  img {
+    image-rendering: auto;
+  }
+
   ::selection {
     background-color: var(--color-primary);
     color: var(--color-on-primary);
