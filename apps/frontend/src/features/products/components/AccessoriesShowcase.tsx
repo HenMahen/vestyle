@@ -140,6 +140,51 @@ const SLUG_CLASSIFICATION: Record<string, AccessoryClassification> = {
     eyebrow: 'Leather Goods',
     isMannequin: false,
   },
+  'matte-black-square-glasses': {
+    group: 'eyewear',
+    eyebrow: 'Eyewear',
+    isMannequin: true,
+  },
+  'gloss-black-optical-glasses': {
+    group: 'eyewear',
+    eyebrow: 'Eyewear',
+    isMannequin: true,
+  },
+  'noir-leather-dress-watch': {
+    group: 'watches',
+    eyebrow: 'Watches',
+    isMannequin: false,
+  },
+  'black-nylon-messenger-sling': {
+    group: 'bags',
+    eyebrow: 'Bags',
+    isMannequin: false,
+  },
+  'black-slouchy-leather-shoulder-bag': {
+    group: 'bags',
+    eyebrow: 'Bags',
+    isMannequin: false,
+  },
+  'silver-buckle-black-leather-belt': {
+    group: 'bags',
+    eyebrow: 'Leather Goods',
+    isMannequin: false,
+  },
+  'natural-canvas-everyday-tote': {
+    group: 'bags',
+    eyebrow: 'Bags',
+    isMannequin: false,
+  },
+  'black-buckled-mini-shoulder-bag': {
+    group: 'bags',
+    eyebrow: 'Bags',
+    isMannequin: false,
+  },
+  'oversized-black-soft-messenger-tote': {
+    group: 'bags',
+    eyebrow: 'Bags',
+    isMannequin: false,
+  },
 };
 
 function classifyAccessory(product: ProductItem): AccessoryClassification {

@@ -47,6 +47,8 @@ const NEW_COLLECTION_SHOE_SLUGS = new Set([
   'crisp-white-leather-sneaker',
   'chunky-lace-up-platform-boot',
   'pointed-ivory-stiletto-pump',
+  'obsidian-leather-penny-loafer',
+  'white-contrast-sole-sneaker',
 ]);
 
 function chunkProducts<T>(items: T[], size: number): T[][] {

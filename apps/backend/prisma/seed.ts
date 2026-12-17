@@ -1420,6 +1420,479 @@ const REFERENCE_PRODUCTS: SeedProductSpec[] = [
       { sku: 'VST-PIS-IVR-39', size: '39', color: 'Ivory', stockOnHand: 7 },
     ],
   },
+  // --- New Curated Try-the-Look Collection (6 New Models) ---
+  {
+    name: 'Ivory Long-Sleeve Henley',
+    slug: 'ivory-long-sleeve-henley',
+    description:
+      'Relaxed soft-washed cotton jersey long-sleeve henley featuring a clean buttonless V-notch neckline and natural drape.',
+    categorySlug: 'men',
+    subcategorySlug: 'tops',
+    basePrice: 349000,
+    images: [
+      {
+        fileName: 'prod-ivory-long-sleeve-henley.webp',
+        filePath: 'catalog/prod-ivory-long-sleeve-henley.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-ILH-IVR-S', size: 'S', color: 'Ivory', stockOnHand: 10 },
+      { sku: 'VST-ILH-IVR-M', size: 'M', color: 'Ivory', stockOnHand: 14 },
+      { sku: 'VST-ILH-IVR-L', size: 'L', color: 'Ivory', stockOnHand: 12 },
+      { sku: 'VST-ILH-IVR-XL', size: 'XL', color: 'Ivory', stockOnHand: 8 },
+    ],
+  },
+  {
+    name: 'White Ribbed Knit Polo',
+    slug: 'white-ribbed-knit-polo',
+    description:
+      'Fine vertical-rib cotton-blend short-sleeve knit polo tailored with a crisp open resort collar and clean hem.',
+    categorySlug: 'men',
+    subcategorySlug: 'tops',
+    basePrice: 389000,
+    images: [
+      {
+        fileName: 'prod-white-ribbed-knit-polo.webp',
+        filePath: 'catalog/prod-white-ribbed-knit-polo.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-WRP-WHT-S', size: 'S', color: 'White', stockOnHand: 9 },
+      { sku: 'VST-WRP-WHT-M', size: 'M', color: 'White', stockOnHand: 13 },
+      { sku: 'VST-WRP-WHT-L', size: 'L', color: 'White', stockOnHand: 11 },
+      { sku: 'VST-WRP-WHT-XL', size: 'XL', color: 'White', stockOnHand: 7 },
+    ],
+  },
+  {
+    name: 'Black Collared Zip Utility Jacket',
+    slug: 'black-collared-zip-utility-jacket',
+    description:
+      'Oversized matte obsidian technical cotton-nylon blouson jacket with structured shirt collar, storm placket, and elasticated cuffs.',
+    categorySlug: 'men',
+    subcategorySlug: 'tops',
+    basePrice: 729000,
+    images: [
+      {
+        fileName: 'prod-black-collared-zip-utility-jacket.webp',
+        filePath: 'catalog/prod-black-collared-zip-utility-jacket.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-BCU-BLK-S', size: 'S', color: 'Obsidian Black', stockOnHand: 8 },
+      { sku: 'VST-BCU-BLK-M', size: 'M', color: 'Obsidian Black', stockOnHand: 12 },
+      { sku: 'VST-BCU-BLK-L', size: 'L', color: 'Obsidian Black', stockOnHand: 10 },
+      { sku: 'VST-BCU-BLK-XL', size: 'XL', color: 'Obsidian Black', stockOnHand: 6 },
+    ],
+  },
+  {
+    name: 'Cropped Black Leather Moto Jacket',
+    slug: 'cropped-black-leather-moto-jacket',
+    description:
+      'Supple matte-sheen black calfskin cropped jacket finished with a pointed shirt collar, silver front zip, and ribbed waist.',
+    categorySlug: 'women',
+    subcategorySlug: 'tops',
+    basePrice: 889000,
+    images: [
+      {
+        fileName: 'prod-cropped-black-leather-moto-jacket.webp',
+        filePath: 'catalog/prod-cropped-black-leather-moto-jacket.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-CBM-BLK-S', size: 'S', color: 'Black', stockOnHand: 9 },
+      { sku: 'VST-CBM-BLK-M', size: 'M', color: 'Black', stockOnHand: 11 },
+      { sku: 'VST-CBM-BLK-L', size: 'L', color: 'Black', stockOnHand: 7 },
+    ],
+  },
+  {
+    name: 'Midnight Navy Oversized Crewneck',
+    slug: 'midnight-navy-oversized-crewneck',
+    description:
+      'Heavyweight brushed loopback cotton sweatshirt cut in a relaxed dropped-shoulder silhouette in deep midnight navy.',
+    categorySlug: 'women',
+    subcategorySlug: 'tops',
+    basePrice: 429000,
+    images: [
+      {
+        fileName: 'prod-midnight-navy-oversized-crewneck.webp',
+        filePath: 'catalog/prod-midnight-navy-oversized-crewneck.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-MNC-NVY-S', size: 'S', color: 'Midnight Navy', stockOnHand: 12 },
+      { sku: 'VST-MNC-NVY-M', size: 'M', color: 'Midnight Navy', stockOnHand: 15 },
+      { sku: 'VST-MNC-NVY-L', size: 'L', color: 'Midnight Navy', stockOnHand: 10 },
+    ],
+  },
+  {
+    name: 'Ivory Striped Zip Track Hoodie',
+    slug: 'ivory-striped-zip-track-hoodie',
+    description:
+      'Cropped ivory-white cotton fleece zip hoodie accented with crisp twin black contrast stripes along both outer sleeves.',
+    categorySlug: 'women',
+    subcategorySlug: 'tops',
+    basePrice: 499000,
+    images: [
+      {
+        fileName: 'prod-ivory-striped-zip-track-hoodie.webp',
+        filePath: 'catalog/prod-ivory-striped-zip-track-hoodie.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-ISH-IVR-S', size: 'S', color: 'Ivory White', stockOnHand: 10 },
+      { sku: 'VST-ISH-IVR-M', size: 'M', color: 'Ivory White', stockOnHand: 13 },
+      { sku: 'VST-ISH-IVR-L', size: 'L', color: 'Ivory White', stockOnHand: 9 },
+    ],
+  },
+  {
+    name: 'Washed Black Baggy Denim',
+    slug: 'washed-black-baggy-denim',
+    description:
+      'Heavyweight wide-leg baggy denim in subtle vintage-washed obsidian black with relaxed full-length stacking.',
+    categorySlug: 'men',
+    subcategorySlug: 'bottoms',
+    basePrice: 599000,
+    images: [
+      {
+        fileName: 'prod-washed-black-baggy-denim.webp',
+        filePath: 'catalog/prod-washed-black-baggy-denim.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-WBD-BLK-S', size: 'S', color: 'Washed Black', stockOnHand: 9 },
+      { sku: 'VST-WBD-BLK-M', size: 'M', color: 'Washed Black', stockOnHand: 13 },
+      { sku: 'VST-WBD-BLK-L', size: 'L', color: 'Washed Black', stockOnHand: 11 },
+      { sku: 'VST-WBD-BLK-XL', size: 'XL', color: 'Washed Black', stockOnHand: 7 },
+    ],
+  },
+  {
+    name: 'Slim Tailored Black Slacks',
+    slug: 'slim-tailored-black-slacks',
+    description:
+      'Clean-front slim tailored wool-blend dress trousers pressed with a sharp central crease and refined ankle taper.',
+    categorySlug: 'men',
+    subcategorySlug: 'bottoms',
+    basePrice: 549000,
+    images: [
+      {
+        fileName: 'prod-slim-tailored-black-slacks.webp',
+        filePath: 'catalog/prod-slim-tailored-black-slacks.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-SBS-BLK-S', size: 'S', color: 'Black', stockOnHand: 10 },
+      { sku: 'VST-SBS-BLK-M', size: 'M', color: 'Black', stockOnHand: 14 },
+      { sku: 'VST-SBS-BLK-L', size: 'L', color: 'Black', stockOnHand: 11 },
+      { sku: 'VST-SBS-BLK-XL', size: 'XL', color: 'Black', stockOnHand: 8 },
+    ],
+  },
+  {
+    name: 'Light Heather Fleece Joggers',
+    slug: 'light-heather-fleece-joggers',
+    description:
+      'Relaxed heavyweight cotton fleece joggers in soft light heather grey with tonal drawstring waist and cuffed ankles.',
+    categorySlug: 'men',
+    subcategorySlug: 'bottoms',
+    basePrice: 429000,
+    images: [
+      {
+        fileName: 'prod-light-heather-fleece-joggers.webp',
+        filePath: 'catalog/prod-light-heather-fleece-joggers.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-LFJ-GRY-S', size: 'S', color: 'Light Heather', stockOnHand: 11 },
+      { sku: 'VST-LFJ-GRY-M', size: 'M', color: 'Light Heather', stockOnHand: 15 },
+      { sku: 'VST-LFJ-GRY-L', size: 'L', color: 'Light Heather', stockOnHand: 12 },
+      { sku: 'VST-LFJ-GRY-XL', size: 'XL', color: 'Light Heather', stockOnHand: 8 },
+    ],
+  },
+  {
+    name: 'Vintage Slate Wide Jeans',
+    slug: 'vintage-slate-wide-jeans',
+    description:
+      'High-waisted wide-leg cotton denim finished in a stone-washed vintage slate blue with soft thigh fading.',
+    categorySlug: 'women',
+    subcategorySlug: 'bottoms',
+    basePrice: 579000,
+    images: [
+      {
+        fileName: 'prod-vintage-slate-wide-jeans.webp',
+        filePath: 'catalog/prod-vintage-slate-wide-jeans.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-VSW-SLT-S', size: 'S', color: 'Washed Slate', stockOnHand: 10 },
+      { sku: 'VST-VSW-SLT-M', size: 'M', color: 'Washed Slate', stockOnHand: 13 },
+      { sku: 'VST-VSW-SLT-L', size: 'L', color: 'Washed Slate', stockOnHand: 9 },
+    ],
+  },
+  {
+    name: 'Heather Grey Wide Sweatpants',
+    slug: 'heather-grey-wide-sweatpants',
+    description:
+      'Drapey open-hem wide-leg sweatpants spun from plush heather grey cotton fleece with elasticated comfort waistband.',
+    categorySlug: 'women',
+    subcategorySlug: 'bottoms',
+    basePrice: 449000,
+    images: [
+      {
+        fileName: 'prod-heather-grey-wide-sweatpants.webp',
+        filePath: 'catalog/prod-heather-grey-wide-sweatpants.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-HGS-GRY-S', size: 'S', color: 'Heather Grey', stockOnHand: 12 },
+      { sku: 'VST-HGS-GRY-M', size: 'M', color: 'Heather Grey', stockOnHand: 15 },
+      { sku: 'VST-HGS-GRY-L', size: 'L', color: 'Heather Grey', stockOnHand: 10 },
+    ],
+  },
+  {
+    name: 'Charcoal Faded Ultra-Flare Jeans',
+    slug: 'charcoal-faded-ultra-flare-jeans',
+    description:
+      'High-rise sweeping palazzo ultra-flare denim cut in faded washed charcoal for a bold elongated silhouette.',
+    categorySlug: 'women',
+    subcategorySlug: 'bottoms',
+    basePrice: 599000,
+    images: [
+      {
+        fileName: 'prod-charcoal-faded-ultra-flare-jeans.webp',
+        filePath: 'catalog/prod-charcoal-faded-ultra-flare-jeans.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-CFU-CHR-S', size: 'S', color: 'Washed Charcoal', stockOnHand: 9 },
+      { sku: 'VST-CFU-CHR-M', size: 'M', color: 'Washed Charcoal', stockOnHand: 12 },
+      { sku: 'VST-CFU-CHR-L', size: 'L', color: 'Washed Charcoal', stockOnHand: 8 },
+    ],
+  },
+  {
+    name: 'Obsidian Leather Penny Loafer',
+    slug: 'obsidian-leather-penny-loafer',
+    description:
+      'Polished obsidian-black calfskin penny loafer set on a modern sculpted sole with hand-stitched apron detailing.',
+    categorySlug: 'men',
+    subcategorySlug: 'shoes',
+    basePrice: 749000,
+    images: [
+      {
+        fileName: 'prod-obsidian-leather-penny-loafer.webp',
+        filePath: 'catalog/prod-obsidian-leather-penny-loafer.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-OPL-BLK-40', size: '40', color: 'Obsidian Black', stockOnHand: 8 },
+      { sku: 'VST-OPL-BLK-41', size: '41', color: 'Obsidian Black', stockOnHand: 10 },
+      { sku: 'VST-OPL-BLK-42', size: '42', color: 'Obsidian Black', stockOnHand: 11 },
+      { sku: 'VST-OPL-BLK-43', size: '43', color: 'Obsidian Black', stockOnHand: 7 },
+    ],
+  },
+  {
+    name: 'White Contrast-Sole Sneaker',
+    slug: 'white-contrast-sole-sneaker',
+    description:
+      'Clean white smooth leather low-top court sneaker grounded by a crisp matte charcoal contrast outsole.',
+    categorySlug: 'women',
+    subcategorySlug: 'shoes',
+    basePrice: 629000,
+    images: [
+      {
+        fileName: 'prod-white-contrast-sole-sneaker.webp',
+        filePath: 'catalog/prod-white-contrast-sole-sneaker.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-WCS-WHT-37', size: '37', color: 'White', stockOnHand: 10 },
+      { sku: 'VST-WCS-WHT-38', size: '38', color: 'White', stockOnHand: 12 },
+      { sku: 'VST-WCS-WHT-39', size: '39', color: 'White', stockOnHand: 9 },
+    ],
+  },
+  {
+    name: 'Matte Black Square Glasses',
+    slug: 'matte-black-square-glasses',
+    description:
+      'Lightweight matte-black square acetate optical frames crafted for clean everyday studio styling.',
+    categorySlug: 'men',
+    subcategorySlug: 'accessories',
+    basePrice: 329000,
+    images: [
+      {
+        fileName: 'prod-matte-black-square-glasses.webp',
+        filePath: 'catalog/prod-matte-black-square-glasses.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-MSG-BLK-OS', size: 'One Size', color: 'Matte Black', stockOnHand: 16 },
+    ],
+  },
+  {
+    name: 'Gloss Black Optical Glasses',
+    slug: 'gloss-black-optical-glasses',
+    description:
+      'Bold oversized glossy-black thick-rim optical frames finished with subtle silver temple pins.',
+    categorySlug: 'women',
+    subcategorySlug: 'accessories',
+    basePrice: 339000,
+    images: [
+      {
+        fileName: 'prod-gloss-black-optical-glasses.webp',
+        filePath: 'catalog/prod-gloss-black-optical-glasses.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-GOG-BLK-OS', size: 'One Size', color: 'Gloss Black', stockOnHand: 15 },
+    ],
+  },
+  {
+    name: 'Black Nylon Messenger Sling',
+    slug: 'black-nylon-messenger-sling',
+    description:
+      'Compact matte black technical nylon crossbody sling bag with front zip organizer and wide webbing strap.',
+    categorySlug: 'men',
+    subcategorySlug: 'accessories',
+    basePrice: 429000,
+    images: [
+      {
+        fileName: 'prod-black-nylon-messenger-sling.webp',
+        filePath: 'catalog/prod-black-nylon-messenger-sling.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-BNM-BLK-OS', size: 'One Size', color: 'Black', stockOnHand: 14 },
+    ],
+  },
+  {
+    name: 'Noir Leather Dress Watch',
+    slug: 'noir-leather-dress-watch',
+    description:
+      'Minimalist 38mm brushed silver dress watch paired with a crisp white baton dial and smooth black calfskin strap.',
+    categorySlug: 'men',
+    subcategorySlug: 'accessories',
+    basePrice: 499000,
+    images: [
+      {
+        fileName: 'prod-noir-leather-dress-watch.webp',
+        filePath: 'catalog/prod-noir-leather-dress-watch.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-NLW-BLK-OS', size: 'One Size', color: 'Black', stockOnHand: 12 },
+    ],
+  },
+  {
+    name: 'Black Slouchy Leather Shoulder Bag',
+    slug: 'black-slouchy-leather-shoulder-bag',
+    description:
+      'Soft pebbled black calfskin slouchy shoulder bag finished with polished silver ring hardware and top zip closure.',
+    categorySlug: 'women',
+    subcategorySlug: 'accessories',
+    basePrice: 549000,
+    images: [
+      {
+        fileName: 'prod-black-slouchy-leather-shoulder-bag.webp',
+        filePath: 'catalog/prod-black-slouchy-leather-shoulder-bag.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-BSB-BLK-OS', size: 'One Size', color: 'Black', stockOnHand: 11 },
+    ],
+  },
+  {
+    name: 'Silver Buckle Black Leather Belt',
+    slug: 'silver-buckle-black-leather-belt',
+    description:
+      'Classic 28mm full-grain black calfskin waist belt anchored by a sleek brushed silver rectangular frame buckle.',
+    categorySlug: 'women',
+    subcategorySlug: 'accessories',
+    basePrice: 269000,
+    images: [
+      {
+        fileName: 'prod-silver-buckle-black-leather-belt.webp',
+        filePath: 'catalog/prod-silver-buckle-black-leather-belt.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-SBB-BLK-OS', size: 'One Size', color: 'Black', stockOnHand: 18 },
+    ],
+  },
+  {
+    name: 'Natural Canvas Everyday Tote',
+    slug: 'natural-canvas-everyday-tote',
+    description:
+      'Heavyweight unbleached natural cotton canvas vertical tote with reinforced flat base and long shoulder straps.',
+    categorySlug: 'women',
+    subcategorySlug: 'accessories',
+    basePrice: 289000,
+    images: [
+      {
+        fileName: 'prod-natural-canvas-everyday-tote.webp',
+        filePath: 'catalog/prod-natural-canvas-everyday-tote.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-NCT-CRM-OS', size: 'One Size', color: 'Natural Cream', stockOnHand: 20 },
+    ],
+  },
+  {
+    name: 'Black Buckled Mini Shoulder Bag',
+    slug: 'black-buckled-mini-shoulder-bag',
+    description:
+      'Structured smooth black calfskin mini flap shoulder bag accented with an adjustable silver pin-buckle strap.',
+    categorySlug: 'women',
+    subcategorySlug: 'accessories',
+    basePrice: 479000,
+    images: [
+      {
+        fileName: 'prod-black-buckled-mini-shoulder-bag.webp',
+        filePath: 'catalog/prod-black-buckled-mini-shoulder-bag.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-BMB-BLK-OS', size: 'One Size', color: 'Black', stockOnHand: 13 },
+    ],
+  },
+  {
+    name: 'Oversized Black Soft Messenger Tote',
+    slug: 'oversized-black-soft-messenger-tote',
+    description:
+      'Spacious crinkled matte-black cotton-nylon everyday tote featuring exterior side pockets and soft wide straps.',
+    categorySlug: 'men',
+    subcategorySlug: 'accessories',
+    basePrice: 459000,
+    images: [
+      {
+        fileName: 'prod-oversized-black-soft-messenger-tote.webp',
+        filePath: 'catalog/prod-oversized-black-soft-messenger-tote.webp',
+        isPrimary: true,
+      },
+    ],
+    variants: [
+      { sku: 'VST-OMT-BLK-OS', size: 'One Size', color: 'Black', stockOnHand: 14 },
+    ],
+  },
 ];
 
 async function main() {
@@ -1803,6 +2276,95 @@ async function main() {
           'navy-half-zip-knit-polo',
           'double-pleated-black-trouser',
           'steel-chrono-dress-watch',
+          'crisp-white-leather-sneaker',
+        ],
+      },
+      {
+        slug: 'ivory-henley-street-look',
+        name: 'Ivory Henley Street Look',
+        description:
+          'Relaxed ivory long-sleeve henley paired with washed black baggy denim, nylon crossbody sling, matte square frames, and chunky black leather derbies.',
+        genderTag: GenderTag.MEN,
+        coverImagePath: 'catalog/outfit-ivory-henley-street-look.webp',
+        productSlugs: [
+          'ivory-long-sleeve-henley',
+          'washed-black-baggy-denim',
+          'black-nylon-messenger-sling',
+          'matte-black-square-glasses',
+          'chunky-black-leather-derby',
+        ],
+      },
+      {
+        slug: 'ribbed-knit-smart-edit',
+        name: 'Ribbed Knit Smart Edit',
+        description:
+          'Crisp white ribbed short-sleeve knit polo tucked into slim tailored black slacks with leather dress watch, dark frames, and obsidian penny loafers.',
+        genderTag: GenderTag.MEN,
+        coverImagePath: 'catalog/outfit-ribbed-knit-smart-edit.webp',
+        productSlugs: [
+          'white-ribbed-knit-polo',
+          'slim-tailored-black-slacks',
+          'noir-leather-dress-watch',
+          'acetate-frames',
+          'obsidian-leather-penny-loafer',
+        ],
+      },
+      {
+        slug: 'noir-moto-denim-edit',
+        name: 'Noir Moto Denim Edit',
+        description:
+          'Cropped black calfskin moto jacket styled over vintage washed slate wide jeans, silver-buckle leather belt, slouchy leather shoulder bag, and lug ankle boots.',
+        genderTag: GenderTag.WOMEN,
+        coverImagePath: 'catalog/outfit-noir-moto-denim-edit.webp',
+        productSlugs: [
+          'cropped-black-leather-moto-jacket',
+          'vintage-slate-wide-jeans',
+          'black-slouchy-leather-shoulder-bag',
+          'silver-buckle-black-leather-belt',
+          'chelsea-boot',
+        ],
+      },
+      {
+        slug: 'midnight-lounge-daily',
+        name: 'Midnight Lounge Daily',
+        description:
+          'Effortless off-duty pairing of an oversized midnight navy crewneck, heather grey wide sweatpants, natural canvas tote, gloss optical frames, and crisp white sneakers.',
+        genderTag: GenderTag.WOMEN,
+        coverImagePath: 'catalog/outfit-midnight-lounge-daily.webp',
+        productSlugs: [
+          'midnight-navy-oversized-crewneck',
+          'heather-grey-wide-sweatpants',
+          'natural-canvas-everyday-tote',
+          'gloss-black-optical-glasses',
+          'crisp-white-leather-sneaker',
+        ],
+      },
+      {
+        slug: 'track-stripe-flare-look',
+        name: 'Track Stripe Flare Look',
+        description:
+          'Sport-editorial silhouette combining an ivory twin-stripe zip hoodie, dramatic charcoal faded ultra-flare jeans, buckled mini shoulder bag, and contrast-sole sneakers.',
+        genderTag: GenderTag.WOMEN,
+        coverImagePath: 'catalog/outfit-track-stripe-flare-look.webp',
+        productSlugs: [
+          'ivory-striped-zip-track-hoodie',
+          'charcoal-faded-ultra-flare-jeans',
+          'black-buckled-mini-shoulder-bag',
+          'white-contrast-sole-sneaker',
+        ],
+      },
+      {
+        slug: 'obsidian-blouson-lounge',
+        name: 'Obsidian Blouson Lounge',
+        description:
+          'Oversized black collared zip utility jacket layered with light heather fleece joggers, spacious black soft messenger tote, round wire frames, and white sneakers.',
+        genderTag: GenderTag.MEN,
+        coverImagePath: 'catalog/outfit-obsidian-blouson-lounge.webp',
+        productSlugs: [
+          'black-collared-zip-utility-jacket',
+          'light-heather-fleece-joggers',
+          'oversized-black-soft-messenger-tote',
+          'round-wire-optical-frames',
           'crisp-white-leather-sneaker',
         ],
       },

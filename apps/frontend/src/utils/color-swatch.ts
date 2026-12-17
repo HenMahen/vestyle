@@ -8,6 +8,7 @@ const COLOR_SWATCH_MAP: Record<string, string> = {
   grey: '#9E9E9C',
   gray: '#9E9E9C',
   'heather grey': '#A5A4A0',
+  'light heather': '#D4D6D9',
   ash: '#B9B7B1',
   silver: '#C8C6C2',
   white: '#FFFFFF',
