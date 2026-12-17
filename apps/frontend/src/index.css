@@ -697,47 +697,140 @@
   animation: routeProgressSweep 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-@keyframes openingWordmark {
+@keyframes openingHookDrop {
   0% {
     opacity: 0;
-    letter-spacing: 0.42em;
-    transform: translateY(8px);
+    transform: translate3d(0, -34px, 0) scale(0.86);
   }
   100% {
     opacity: 1;
-    letter-spacing: 0.24em;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes openingLeftInnerGlide {
+  0% {
+    opacity: 0;
+    transform: translate3d(-48px, 16px, 0) rotate(-7deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes openingRightInnerGlide {
+  0% {
+    opacity: 0;
+    transform: translate3d(48px, 16px, 0) rotate(7deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes openingLeftOuterGlide {
+  0% {
+    opacity: 0;
+    transform: translate3d(-84px, 26px, 0) rotate(-10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes openingRightOuterGlide {
+  0% {
+    opacity: 0;
+    transform: translate3d(84px, 26px, 0) rotate(10deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes openingLogoLock {
+  0%,
+  72% {
+    transform: scale(1);
+  }
+  86% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.opening-logo-lock {
+  animation: openingLogoLock 880ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center center;
+}
+
+.opening-part-hook {
+  transform-box: fill-box;
+  transform-origin: center top;
+  animation: openingHookDrop 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.opening-part-left-inner {
+  transform-box: fill-box;
+  transform-origin: right top;
+  animation: openingLeftInnerGlide 480ms cubic-bezier(0.22, 1, 0.36, 1) 140ms
+    both;
+}
+
+.opening-part-right-inner {
+  transform-box: fill-box;
+  transform-origin: left top;
+  animation: openingRightInnerGlide 480ms cubic-bezier(0.22, 1, 0.36, 1) 140ms
+    both;
+}
+
+.opening-part-left-outer {
+  transform-box: fill-box;
+  transform-origin: right top;
+  animation: openingLeftOuterGlide 520ms cubic-bezier(0.22, 1, 0.36, 1) 200ms
+    both;
+}
+
+.opening-part-right-outer {
+  transform-box: fill-box;
+  transform-origin: left top;
+  animation: openingRightOuterGlide 520ms cubic-bezier(0.22, 1, 0.36, 1) 200ms
+    both;
+}
+
+@keyframes openingWordmark {
+  0% {
+    opacity: 0;
+    letter-spacing: 0.4em;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    letter-spacing: 0.26em;
     transform: translateY(0);
   }
 }
 
 .opening-wordmark-reveal {
-  animation: openingWordmark 620ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-@keyframes openingHairline {
-  0% {
-    transform: scaleX(0);
-  }
-  100% {
-    transform: scaleX(1);
-  }
-}
-
-.opening-hairline-fill {
-  transform-origin: left center;
-  animation: openingHairline 920ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation: openingWordmark 440ms cubic-bezier(0.22, 1, 0.36, 1) 520ms both;
 }
 
 .opening-curtain {
   transition:
-    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform, opacity;
 }
 
 .opening-curtain.is-leaving {
   opacity: 0;
-  transform: scale(1.015);
+  transform: scale(1.018);
 }
 
 @keyframes navBagCatch {
