@@ -65,14 +65,6 @@ const SUBCATEGORY_META: Record<
   },
 };
 
-const SUBCATEGORY_TABS = [
-  { label: 'All', path: '/', slug: '' },
-  { label: 'Tops', path: '/categories/tops', slug: 'tops' },
-  { label: 'Bottoms', path: '/categories/bottoms', slug: 'bottoms' },
-  { label: 'Shoes', path: '/categories/shoes', slug: 'shoes' },
-  { label: 'Accessories', path: '/categories/accessories', slug: 'accessories' },
-];
-
 type SortOptionValue =
   | 'createdAt:DESC'
   | 'price:ASC'
@@ -442,30 +434,7 @@ export function CatalogPage() {
                 </p>
               ) : null}
 
-              <nav
-                aria-label="Product categories"
-                className="mt-4 flex flex-wrap items-center justify-center gap-2"
-              >
-                {SUBCATEGORY_TABS.map((tab) => {
-                  const isActive = tab.slug === activeSubcategory;
-                  return (
-                    <Link
-                      key={tab.label}
-                      to={tab.path}
-                      aria-current={isActive ? 'page' : undefined}
-                      className={`inline-flex min-h-10 items-center rounded-full px-5 py-2 text-[13px] font-medium transition-colors duration-150 ${
-                        isActive
-                          ? 'bg-primary text-on-primary'
-                          : 'bg-surface-container-low text-on-surface-variant hover:bg-surface-container hover:text-on-surface'
-                      }`}
-                    >
-                      {tab.label}
-                    </Link>
-                  );
-                })}
-              </nav>
-
-              <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
                 {(['all', 'women', 'men'] as const).map((gender) => {
                   const active = categorySlug === gender;
                   return (
@@ -528,50 +497,24 @@ export function CatalogPage() {
         >
           {!currentMeta ? (
             <ScrollReveal className="relative z-20">
-              <div className="mb-6 flex flex-col justify-between gap-3 md:flex-row md:items-end">
-                <div>
+              <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+                <div className="flex flex-wrap items-baseline gap-3">
                   <h2
                     id="catalog-products-heading"
                     className="font-headline text-[26px] font-semibold leading-[1.15] tracking-[-0.025em] text-on-surface md:text-[32px]"
                   >
                     {urlSearch ? `Results for "${urlSearch}"` : 'All Products'}
                   </h2>
+                  {urlSearch ? (
+                    <span className="text-[13px] font-medium tabular-nums text-on-surface-variant">
+                      {isLoading
+                        ? 'Searching...'
+                        : `${totalItems} result${totalItems === 1 ? '' : 's'}`}
+                    </span>
+                  ) : null}
                 </div>
-                {urlSearch ? (
-                  <span className="text-[13px] font-medium tabular-nums text-on-surface-variant">
-                    {isLoading
-                      ? 'Searching...'
-                      : `${totalItems} result${totalItems === 1 ? '' : 's'}`}
-                  </span>
-                ) : null}
-              </div>
 
-              {/* Pill Category Tabs + Sleek Filter Dropdown */}
-              <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-center">
-                <nav
-                  aria-label="Product categories"
-                  className="flex flex-wrap items-center gap-2"
-                >
-                  {SUBCATEGORY_TABS.map((tab) => {
-                    const isActive = tab.slug === activeSubcategory;
-                    return (
-                      <Link
-                        key={tab.label}
-                        to={tab.path}
-                        aria-current={isActive ? 'page' : undefined}
-                        className={`press-scale inline-flex min-h-10 items-center rounded-full px-5 py-2 text-[13px] font-medium ${
-                          isActive
-                            ? 'bg-primary text-on-primary'
-                            : 'bg-surface-container-low text-on-surface hover:bg-surface-container'
-                        }`}
-                      >
-                        {tab.label}
-                      </Link>
-                    );
-                  })}
-                </nav>
-
-                <div ref={sortMenuRef} className="relative self-start md:self-auto">
+                <div ref={sortMenuRef} className="relative self-start sm:self-auto">
                   <button
                     type="button"
                     onClick={() => setShowSortMenu((prev) => !prev)}

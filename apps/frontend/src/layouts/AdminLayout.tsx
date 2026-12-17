@@ -72,9 +72,17 @@ export function AdminLayout({ children }: AdminLayoutProps) {
         <div>
           <Link
             to="/admin/dashboard"
-            className="block font-headline text-[24px] font-medium uppercase leading-none tracking-[0.16em] text-on-surface"
+            className="inline-flex items-center gap-2 font-headline text-[22px] font-bold uppercase leading-none tracking-[0.16em] text-on-surface"
           >
-            VESTYLE
+            <img
+              src="/images/brand/vestyle-logo.png"
+              alt=""
+              width={26}
+              height={26}
+              aria-hidden="true"
+              className="h-6 w-6 shrink-0 object-contain"
+            />
+            <span>VESTYLE</span>
           </Link>
           <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[1.2px] text-primary">
             Admin Console
@@ -112,9 +120,17 @@ export function AdminLayout({ children }: AdminLayoutProps) {
           <div className="hidden border-b border-outline px-6 py-6 lg:block">
             <Link
               to="/admin/dashboard"
-              className="block font-headline text-[28px] font-medium uppercase leading-tight tracking-[0.16em] text-on-surface transition-colors duration-150 hover:text-primary"
+              className="inline-flex items-center gap-2.5 font-headline text-[24px] font-bold uppercase leading-tight tracking-[0.16em] text-on-surface transition-colors duration-150 hover:text-primary"
             >
-              VESTYLE
+              <img
+                src="/images/brand/vestyle-logo.png"
+                alt=""
+                width={30}
+                height={30}
+                aria-hidden="true"
+                className="h-7 w-7 shrink-0 object-contain"
+              />
+              <span>VESTYLE</span>
             </Link>
             <span className="mt-0.5 block text-[11px] font-medium uppercase tracking-[1.2px] text-primary">
               Admin Console

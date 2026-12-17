@@ -660,7 +660,7 @@ export function AccessoriesShowcase({
           {/* Top gallery header */}
           <div className="mb-8 flex flex-wrap items-center justify-between gap-2 border-b border-[#DED9CE] pb-4">
             <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-on-surface">
-              VESTYLE Atelier Alcoves · Recessed Gallery Display
+              VESTYLE Atelier Alcoves
             </span>
             <span className="text-[11px] tracking-[0.04em] text-on-surface-variant">
               {filteredItems.length}{' '}

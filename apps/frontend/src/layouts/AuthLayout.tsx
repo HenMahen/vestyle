@@ -13,9 +13,17 @@ export function AuthLayout({ children }: AuthLayoutProps) {
         <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-4 sm:px-8 lg:px-12">
           <Link
             to="/"
-            className="inline-flex min-h-11 items-center font-headline text-[20px] font-bold uppercase tracking-[0.18em] text-on-surface transition-opacity duration-150 hover:opacity-75 md:text-[22px]"
+            className="inline-flex min-h-11 items-center gap-2.5 font-headline text-[20px] font-bold uppercase tracking-[0.18em] text-on-surface transition-opacity duration-150 hover:opacity-75 md:text-[22px]"
           >
-            VESTYLE
+            <img
+              src="/images/brand/vestyle-logo.png"
+              alt=""
+              width={30}
+              height={30}
+              aria-hidden="true"
+              className="h-7 w-7 shrink-0 object-contain md:h-[30px] md:w-[30px]"
+            />
+            <span>VESTYLE</span>
           </Link>
 
           <Link

@@ -606,7 +606,7 @@ export function ShoesShowcase({
         {/* Top gallery wall header strip */}
         <div className="mb-8 flex flex-wrap items-center justify-between gap-2 border-b border-[#DED9CE] pb-4">
           <span className="text-[11px] font-semibold uppercase tracking-[0.16em] text-on-surface">
-            VESTYLE Footwear Wall · Architectural Walnut Shelves
+            VESTYLE Footwear Wall
           </span>
           <span className="text-[11px] tracking-[0.04em] text-on-surface-variant">
             {products.length} {products.length === 1 ? 'pair' : 'pairs'} · Click any shoe to inspect
