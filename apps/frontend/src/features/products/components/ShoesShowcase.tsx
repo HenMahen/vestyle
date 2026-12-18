@@ -275,13 +275,13 @@ export function ShoesShowcase({
           </div>
 
           {/* Center Expanded Shoe + Floating Prev/Next Arrows */}
-          <div className="relative my-2 flex flex-1 items-center justify-center py-2">
+          <div className="relative my-2 flex h-[270px] shrink-0 items-center justify-center py-2 sm:h-[340px]">
             <button
               type="button"
               disabled={products.length <= 1}
               onClick={() => stepFocus(-1)}
               aria-label="Previous shoe"
-              className="press-scale absolute left-0 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline bg-white/95 text-on-surface shadow-sm hover:border-on-surface disabled:opacity-30 sm:h-11 sm:w-11"
+              className="press-scale absolute left-0 top-1/2 z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-outline bg-white/95 text-on-surface shadow-sm hover:border-on-surface disabled:opacity-30 sm:h-11 sm:w-11"
             >
               <span
                 className="material-symbols-outlined text-[20px]"
@@ -315,7 +315,7 @@ export function ShoesShowcase({
               disabled={products.length <= 1}
               onClick={() => stepFocus(1)}
               aria-label="Next shoe"
-              className="press-scale absolute right-0 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline bg-white/95 text-on-surface shadow-sm hover:border-on-surface disabled:opacity-30 sm:h-11 sm:w-11"
+              className="press-scale absolute right-0 top-1/2 z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-outline bg-white/95 text-on-surface shadow-sm hover:border-on-surface disabled:opacity-30 sm:h-11 sm:w-11"
             >
               <span
                 className="material-symbols-outlined text-[20px]"

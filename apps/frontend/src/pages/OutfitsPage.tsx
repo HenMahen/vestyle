@@ -575,7 +575,7 @@ export function OutfitsPage() {
       ) : (
         /* Pure-white split runway stage that blurs behind the in-page spotlight */
         <div
-          className={`mx-auto grid min-h-[calc(100dvh-5rem)] w-full max-w-[1480px] grid-cols-1 bg-surface-container-lowest transition-[filter,opacity,transform] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] lg:grid-cols-[1fr_376px] ${
+          className={`mx-auto grid min-h-[calc(100dvh-5rem)] w-full max-w-[1480px] grid-cols-1 bg-surface-container-lowest transition-[filter,opacity,transform] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] lg:grid-cols-[1fr_376px] lg:items-start ${
             isFullScreen
               ? 'pointer-events-none scale-[0.985] opacity-40 blur-[10px]'
               : 'scale-100 opacity-100 blur-0'
@@ -584,10 +584,10 @@ export function OutfitsPage() {
           {/* LEFT STAGE: Editorial Title + Commanding HD Model Runway + Minimal Stepper */}
           <section
             aria-labelledby="try-look-heading"
-            className="flex flex-col justify-between overflow-hidden bg-surface-container-lowest px-4 pt-6 pb-5 sm:px-8 lg:px-10"
+            className="flex flex-col justify-between overflow-hidden bg-surface-container-lowest px-4 pt-6 pb-5 sm:px-8 lg:sticky lg:top-[81px] lg:h-[calc(100dvh-81px)] lg:min-h-[640px] lg:max-h-[920px] lg:px-10"
           >
             {/* Top Row: Clean Editorial Headline + Pill Gender Toggle + In-Page Full Screen Trigger */}
-            <div className="relative z-20 flex flex-wrap items-center justify-between gap-4">
+            <div className="relative z-20 flex shrink-0 flex-wrap items-center justify-between gap-4">
               <h1
                 id="try-look-heading"
                 className="font-display text-[34px] font-semibold leading-[1.06] tracking-[-0.03em] text-on-surface md:text-[42px]"
@@ -646,7 +646,7 @@ export function OutfitsPage() {
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerEnd}
               onPointerCancel={handlePointerEnd}
-              className="look-stage-3d relative my-2 h-[500px] w-full select-none overflow-hidden touch-pan-y sm:h-[585px] lg:h-[635px] xl:h-[675px] cursor-grab active:cursor-grabbing"
+              className="look-stage-3d relative my-2 h-[500px] w-full select-none overflow-hidden touch-pan-y sm:h-[585px] lg:my-0 lg:min-h-0 lg:flex-1 cursor-grab active:cursor-grabbing"
             >
               {/* Soft Studio Horizon Glow so models feel grounded in depth */}
               <div
@@ -654,7 +654,7 @@ export function OutfitsPage() {
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-[radial-gradient(ellipse_62%_75%_at_50%_100%,rgba(20,20,24,0.038)_0%,rgba(20,20,24,0)_74%)]"
               />
 
-              {/* Outer Left & Right Stage Arrows (Clear of Side Models! Subtle Transparent -> Vivid on Hover) */}
+              {/* Outer Left & Right Stage Arrows (Fixed Locked Coordinates Across Every Slide) */}
               {outfits.length > 1 ? (
                 <>
                   <button
@@ -662,7 +662,7 @@ export function OutfitsPage() {
                     data-stage-ctrl="true"
                     onClick={() => selectLookIndex(safeIndex - 1)}
                     aria-label="Previous look"
-                    className="press-scale absolute left-2 top-[46%] z-40 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-outline bg-white/95 text-on-surface opacity-70 shadow-xs transition-[opacity,background-color,color,border-color,transform,box-shadow] duration-200 hover:scale-105 hover:border-on-surface hover:bg-[#141416] hover:text-white hover:opacity-100 hover:shadow-lg sm:left-4 md:opacity-35 lg:left-5"
+                    className="press-scale absolute left-2 top-1/2 z-40 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-outline bg-white/95 text-on-surface opacity-70 shadow-xs transition-[opacity,background-color,color,border-color,transform,box-shadow] duration-200 hover:scale-105 hover:border-on-surface hover:bg-[#141416] hover:text-white hover:opacity-100 hover:shadow-lg sm:left-4 md:opacity-35 lg:left-5"
                   >
                     <span
                       className="material-symbols-outlined text-[22px]"
@@ -677,7 +677,7 @@ export function OutfitsPage() {
                     data-stage-ctrl="true"
                     onClick={() => selectLookIndex(safeIndex + 1)}
                     aria-label="Next look"
-                    className="press-scale absolute right-2 top-[46%] z-40 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-outline bg-white/95 text-on-surface opacity-70 shadow-xs transition-[opacity,background-color,color,border-color,transform,box-shadow] duration-200 hover:scale-105 hover:border-on-surface hover:bg-[#141416] hover:text-white hover:opacity-100 hover:shadow-lg sm:right-4 md:opacity-35 lg:right-5"
+                    className="press-scale absolute right-2 top-1/2 z-40 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-outline bg-white/95 text-on-surface opacity-70 shadow-xs transition-[opacity,background-color,color,border-color,transform,box-shadow] duration-200 hover:scale-105 hover:border-on-surface hover:bg-[#141416] hover:text-white hover:opacity-100 hover:shadow-lg sm:right-4 md:opacity-35 lg:right-5"
                   >
                     <span
                       className="material-symbols-outlined text-[22px]"
@@ -822,8 +822,8 @@ export function OutfitsPage() {
             </div>
 
             {/* Bottom editorial stepper bar */}
-            <div className="relative z-20 flex items-center justify-center gap-4 pt-2">
-              <div className="flex max-w-full items-center gap-3.5 overflow-x-auto px-2 pb-1">
+            <div className="relative z-20 flex h-[56px] shrink-0 items-center justify-center gap-4 pt-2">
+              <div className="flex max-w-full items-center gap-3.5 overflow-x-auto px-2 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
                 {outfits.map((look, index) => {
                   const isCurrent = index === safeIndex;
                   return (
@@ -860,7 +860,7 @@ export function OutfitsPage() {
           {/* RIGHT SIDEBAR: Clean "In this look" Panel */}
           <aside
             aria-labelledby="in-this-look-title"
-            className="flex flex-col justify-between border-t border-outline/80 bg-surface-container-lowest lg:border-t-0 lg:border-l"
+            className="flex flex-col justify-between border-t border-outline/80 bg-surface-container-lowest lg:min-h-[calc(100dvh-81px)] lg:border-t-0 lg:border-l"
           >
             <div key={activeOutfit.id} className="motion-page-enter flex flex-col gap-2 p-6">
               <div className="flex items-center justify-between gap-2 border-b border-outline/70 pb-4">

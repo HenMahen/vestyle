@@ -588,7 +588,7 @@ export function BottomsHangingRail({
               {String(products.length).padStart(2, '0')}
             </span>
 
-            <h2 className="mt-1 font-headline text-[21px] font-semibold tracking-[-0.02em] text-on-surface sm:text-[24px]">
+            <h2 className="mt-1 max-w-full truncate font-headline text-[21px] font-semibold tracking-[-0.02em] text-on-surface sm:text-[24px]">
               {activeProduct.name}
             </h2>
 
@@ -721,14 +721,14 @@ export function BottomsHangingRail({
                   </div>
 
                   {/* Center Expanded Front-Facing Bottom Piece + Prev/Next Arrows */}
-                  <div className="relative my-2 flex flex-1 items-center justify-center py-1">
+                  <div className="relative my-2 flex h-[315px] shrink-0 items-center justify-center py-1 sm:h-[375px]">
                     <button
                       type="button"
                       data-rail-ui="true"
                       disabled={clampedActive === 0}
                       onClick={() => stepBy(-1)}
                       aria-label="Previous bottom"
-                      className="press-scale absolute left-0 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline bg-white/95 text-on-surface shadow-sm hover:border-on-surface disabled:opacity-30 sm:h-11 sm:w-11"
+                      className="press-scale absolute left-0 top-1/2 z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-outline bg-white/95 text-on-surface shadow-sm hover:border-on-surface disabled:opacity-30 sm:h-11 sm:w-11"
                     >
                       <span
                         className="material-symbols-outlined text-[20px]"
@@ -778,7 +778,7 @@ export function BottomsHangingRail({
                       disabled={clampedActive === products.length - 1}
                       onClick={() => stepBy(1)}
                       aria-label="Next bottom"
-                      className="press-scale absolute right-0 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full border border-outline bg-white/95 text-on-surface shadow-sm hover:border-on-surface disabled:opacity-30 sm:h-11 sm:w-11"
+                      className="press-scale absolute right-0 top-1/2 z-20 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-outline bg-white/95 text-on-surface shadow-sm hover:border-on-surface disabled:opacity-30 sm:h-11 sm:w-11"
                     >
                       <span
                         className="material-symbols-outlined text-[20px]"

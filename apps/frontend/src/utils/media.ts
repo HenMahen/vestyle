@@ -1,8 +1,8 @@
 import { getApiBaseUrl } from '@/services/api-client';
 
 const BACKEND_ORIGIN = getApiBaseUrl().replace(/\/api\/v\d+$/i, '');
-const OUTFIT_ASSET_PATTERN = /\/catalog\/outfit-[^/?#]+\.webp$/i;
-const OUTFIT_ASSET_VERSION = 'hd2k';
+const CATALOG_ASSET_PATTERN = /\/catalog\/(?:outfit|prod)-[^/?#]+\.webp$/i;
+const CATALOG_ASSET_VERSION = 'hd3';
 
 export function resolveAssetUrl(path: string | null | undefined): string | null {
   if (!path) {
@@ -12,8 +12,8 @@ export function resolveAssetUrl(path: string | null | undefined): string | null 
     return path;
   }
   const normalized = path.startsWith('/') ? path : `/${path}`;
-  const versioned = OUTFIT_ASSET_PATTERN.test(normalized)
-    ? `${normalized}?v=${OUTFIT_ASSET_VERSION}`
+  const versioned = CATALOG_ASSET_PATTERN.test(normalized)
+    ? `${normalized}?v=${CATALOG_ASSET_VERSION}`
     : normalized;
   return `${BACKEND_ORIGIN}${versioned}`;
 }
