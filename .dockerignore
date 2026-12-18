@@ -1,0 +1,16 @@
+# Ignore heavy dev/local artifacts from Docker build context
+**/node_modules
+**/dist
+**/coverage
+**/.git
+.env
+.env.*
+apps/backend/.env
+apps/backend/.env.*
+apps/frontend/.env
+apps/frontend/.env.*
+apps/backend/uploads/*
+!apps/backend/uploads/.gitkeep
+apps/frontend/src
+docs
+*.log
