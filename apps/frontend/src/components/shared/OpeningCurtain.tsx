@@ -33,6 +33,10 @@ export function OpeningCurtain() {
     return 'visible';
   });
 
+  const [isTabVisible, setIsTabVisible] = useState<boolean>(
+    () => typeof document === 'undefined' || document.visibilityState === 'visible',
+  );
+
   useEffect(() => {
     if (phase === 'done') return;
 
@@ -40,22 +44,43 @@ export function OpeningCurtain() {
     const preloadImg = new Image();
     preloadImg.src = '/images/hero-model-light.webp?v=webp1';
 
-    const leaveTimer = window.setTimeout(() => {
-      setPhase('leaving');
-      try {
-        window.sessionStorage.setItem(SESSION_KEY, '1');
-      } catch {
-        // Ignore storage access restrictions
-      }
-    }, 1120);
+    let leaveTimer: number | undefined;
+    let doneTimer: number | undefined;
 
-    const doneTimer = window.setTimeout(() => {
-      setPhase('done');
-    }, 1580);
+    const startTimers = () => {
+      if (leaveTimer !== undefined) return;
+
+      leaveTimer = window.setTimeout(() => {
+        setPhase('leaving');
+        try {
+          window.sessionStorage.setItem(SESSION_KEY, '1');
+        } catch {
+          // Ignore storage access restrictions
+        }
+      }, 1650);
+
+      doneTimer = window.setTimeout(() => {
+        setPhase('done');
+      }, 2110);
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        setIsTabVisible(true);
+        startTimers();
+      }
+    };
+
+    if (document.visibilityState === 'visible') {
+      startTimers();
+    } else {
+      document.addEventListener('visibilitychange', handleVisibilityChange);
+    }
 
     return () => {
-      window.clearTimeout(leaveTimer);
-      window.clearTimeout(doneTimer);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      if (leaveTimer !== undefined) window.clearTimeout(leaveTimer);
+      if (doneTimer !== undefined) window.clearTimeout(doneTimer);
     };
     // Run once on mount so transitioning to 'leaving' never cancels doneTimer.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -72,25 +97,27 @@ export function OpeningCurtain() {
         phase === 'leaving' ? 'is-leaving pointer-events-none' : ''
       }`}
     >
-      <div className="flex flex-col items-center justify-center gap-5 select-none">
-        <svg
-          viewBox="0 0 512 512"
-          width={148}
-          height={148}
-          fill="#141416"
-          className="opening-logo-lock h-32 w-32 overflow-visible sm:h-40 sm:w-40"
-        >
-          <path d={LOGO_HOOK_PATH} className="opening-part-hook" />
-          <path d={LOGO_LEFT_LAPEL_PATH} className="opening-part-left-inner" />
-          <path d={LOGO_RIGHT_LAPEL_PATH} className="opening-part-right-inner" />
-          <path d={LOGO_LEFT_OUTER_PATH} className="opening-part-left-outer" />
-          <path d={LOGO_RIGHT_OUTER_PATH} className="opening-part-right-outer" />
-        </svg>
+      {isTabVisible ? (
+        <div className="flex flex-col items-center justify-center gap-5 select-none">
+          <svg
+            viewBox="0 0 512 512"
+            width={148}
+            height={148}
+            fill="#141416"
+            className="opening-logo-lock h-32 w-32 overflow-visible sm:h-40 sm:w-40"
+          >
+            <path d={LOGO_HOOK_PATH} className="opening-part-hook" />
+            <path d={LOGO_LEFT_LAPEL_PATH} className="opening-part-left-inner" />
+            <path d={LOGO_RIGHT_LAPEL_PATH} className="opening-part-right-inner" />
+            <path d={LOGO_LEFT_OUTER_PATH} className="opening-part-left-outer" />
+            <path d={LOGO_RIGHT_OUTER_PATH} className="opening-part-right-outer" />
+          </svg>
 
-        <span className="opening-wordmark-reveal font-headline text-[20px] font-bold uppercase tracking-[0.26em] text-[#141416] sm:text-[24px]">
-          VESTYLE
-        </span>
-      </div>
+          <span className="opening-wordmark-reveal font-headline text-[20px] font-bold uppercase tracking-[0.26em] text-[#141416] sm:text-[24px]">
+            VESTYLE
+          </span>
+        </div>
+      ) : null}
     </div>
   );
 }
