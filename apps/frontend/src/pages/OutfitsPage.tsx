@@ -117,7 +117,6 @@ export function OutfitsPage() {
 
   const [genderFilter, setGenderFilter] = useState<'ALL' | GenderTag>('ALL');
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(false);
   const [isFullScreen, setIsFullScreen] = useState(false);
   const [focusZoom, setFocusZoom] = useState(1);
   const [focusPan, setFocusPan] = useState({ x: 0, y: 0 });
@@ -249,15 +248,6 @@ export function OutfitsPage() {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [outfits.length, safeIndex, selectLookIndex, isFullScreen]);
-
-  // Optional smooth auto-play slideshow controlled by the play/pause button
-  useEffect(() => {
-    if (!isAutoPlaying || isFullScreen || outfits.length <= 1) return;
-    const timer = window.setInterval(() => {
-      selectLookIndex(safeIndex + 1);
-    }, 4200);
-    return () => window.clearInterval(timer);
-  }, [isAutoPlaying, isFullScreen, outfits.length, safeIndex, selectLookIndex]);
 
   useEffect(() => {
     if (!activeOutfit) return;
@@ -685,30 +675,6 @@ export function OutfitsPage() {
                     >
                       chevron_right
                     </span>
-                  </button>
-
-                  {/* Floating Play / Pause Pill Centered Below the Model (Ghost Transparent -> Crystal Clear on Hover) */}
-                  <button
-                    type="button"
-                    data-stage-ctrl="true"
-                    onClick={() => setIsAutoPlaying((prev) => !prev)}
-                    aria-label={
-                      isAutoPlaying ? 'Pause look rotation' : 'Auto-play looks'
-                    }
-                    aria-pressed={isAutoPlaying}
-                    className={`press-scale absolute bottom-3 left-1/2 z-40 inline-flex min-h-11 -translate-x-1/2 items-center gap-1.5 rounded-full border px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em] transition-[opacity,background-color,color,border-color,transform,box-shadow] duration-200 hover:scale-105 hover:border-[#141416] hover:bg-[#141416] hover:text-white hover:opacity-100 hover:shadow-lg ${
-                      isAutoPlaying
-                        ? 'border-[#141416]/40 bg-[#141416]/90 text-white opacity-85 md:opacity-55'
-                        : 'border-outline bg-white/95 text-on-surface opacity-75 md:opacity-35'
-                    }`}
-                  >
-                    <span
-                      className="material-symbols-outlined text-[17px]"
-                      aria-hidden="true"
-                    >
-                      {isAutoPlaying ? 'pause' : 'play_arrow'}
-                    </span>
-                    <span>{isAutoPlaying ? 'Pause' : 'Play'}</span>
                   </button>
                 </>
               ) : null}
