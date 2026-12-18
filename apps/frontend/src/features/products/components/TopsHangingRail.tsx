@@ -268,12 +268,33 @@ export function TopsHangingRail({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [stepBy, isFocused]);
 
-  if (products.length === 0) {
+  const clampedActive =
+    products.length > 0 ? Math.min(activeIndex, products.length - 1) : 0;
+  const activeProduct = products[clampedActive] ?? null;
+
+  // Ordered images for focused garment (primary first) so FRONT | BACK toggle works cleanly when >= 2 images exist
+  const focusedOrderedImages = useMemo(() => {
+    if (!activeProduct) return [];
+    const imgs = [...activeProduct.images];
+    imgs.sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary));
+    return imgs;
+  }, [activeProduct]);
+
+  const focusedColors = useMemo(() => {
+    if (!activeProduct) return [];
+    return Array.from(
+      new Set(
+        activeProduct.variants
+          .map((v) => v.color)
+          .filter((c): c is string => Boolean(c)),
+      ),
+    );
+  }, [activeProduct]);
+
+  if (!activeProduct) {
     return null;
   }
 
-  const clampedActive = Math.min(activeIndex, products.length - 1);
-  const activeProduct = products[clampedActive];
   // Continuous virtual index while dragging so garments rotate smoothly into 0deg as they pass center
   const dragSlotDelta = -dragOffsetPx / 130;
   const virtualIndex = Math.max(
@@ -343,25 +364,6 @@ export function TopsHangingRail({
 
   const progressRatio =
     products.length > 1 ? clampedActive / (products.length - 1) : 1;
-
-  // Ordered images for focused garment (primary first) so FRONT | BACK toggle works cleanly when >= 2 images exist
-  const focusedOrderedImages = useMemo(() => {
-    const imgs = [...activeProduct.images];
-    imgs.sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary));
-    return imgs;
-  }, [activeProduct]);
-
-  const focusedColors = useMemo(
-    () =>
-      Array.from(
-        new Set(
-          activeProduct.variants
-            .map((v) => v.color)
-            .filter((c): c is string => Boolean(c)),
-        ),
-      ),
-    [activeProduct],
-  );
 
   const focusedStyleMeta = RAIL_CUTOUT_MAP[activeProduct.slug];
   const focusedGarmentSrc =

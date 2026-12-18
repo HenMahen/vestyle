@@ -107,7 +107,7 @@ export function AdminInventoryPage() {
               <p className="text-[14px] text-on-surface-variant">
                 {outOfStockCount} variant{outOfStockCount === 1 ? ' is' : 's are'}{' '}
                 currently out of stock and {lowOnlyCount} variant
-                {lowOnlyCount === 1 ? ' is' : 's are'} below the 5-unit
+                {lowOnlyCount === 1 ? ' is' : 's are'} below the 10-unit
                 threshold.
               </p>
             </div>

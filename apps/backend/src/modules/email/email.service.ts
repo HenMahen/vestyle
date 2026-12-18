@@ -402,7 +402,7 @@ export class EmailService {
       greeting: 'VESTYLE Inventory Team,',
       bodyHtml: `
         <p style="margin: 0 0 14px; color: #5F5E5B;">
-          The following active product variant(s) have dropped below the low-stock threshold (5 available units):
+          The following active product variant(s) have dropped below the low-stock threshold (10 available units):
         </p>
         <table style="width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px;">
           <thead>
@@ -453,7 +453,7 @@ export class EmailService {
           <li><strong>Valid Paid Orders:</strong> ${summary.validOrdersCount}</li>
           <li><strong>Units Sold:</strong> ${summary.totalProductsSold}</li>
           <li><strong>Cancellation Rate:</strong> ${summary.cancellationRate}%</li>
-          <li><strong>Low Stock Variants (&lt; 5):</strong> ${summary.lowStockCount}</li>
+          <li><strong>Low Stock Variants (&lt; 10):</strong> ${summary.lowStockCount}</li>
         </ul>
         <p style="margin: 0 0 8px; font-size: 13px; font-weight: 600;">Best-Selling Products (by Units Sold):</p>
         <ul style="margin: 0 0 14px; padding-left: 18px; font-size: 13px; line-height: 1.6;">

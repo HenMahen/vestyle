@@ -739,6 +739,23 @@ describe('Dashboard, Store Settings, Reviews & Outfits (e2e)', () => {
       .set('Authorization', `Bearer ${adminToken}`)
       .expect(200);
 
+    // Admin can trigger the Weekly Sales Summary email; Customer is forbidden (403).
+    await request(app.getHttpServer())
+      .post('/api/v1/admin/dashboard/weekly-summary-email')
+      .set('Authorization', `Bearer ${customerAToken}`)
+      .expect(403);
+
+    const weeklyRes = await request(app.getHttpServer())
+      .post('/api/v1/admin/dashboard/weekly-summary-email')
+      .set('Authorization', `Bearer ${adminToken}`)
+      .expect(200);
+    expect(weeklyRes.body.data).toEqual(
+      expect.objectContaining({
+        delivered: expect.any(Boolean),
+        skipped: expect.any(Boolean),
+      }),
+    );
+
     // Update store settings and confirm public store settings reflect new flat shipping rate.
     await request(app.getHttpServer())
       .patch('/api/v1/admin/settings')

@@ -73,6 +73,17 @@ export async function fetchDashboardLowStock(): Promise<
   return response.data;
 }
 
+export async function sendAdminWeeklySalesSummaryEmail(): Promise<{
+  delivered: boolean;
+  skipped: boolean;
+}> {
+  const response = await apiRequest<{ delivered: boolean; skipped: boolean }>(
+    '/admin/dashboard/weekly-summary-email',
+    { method: 'POST' },
+  );
+  return response.data;
+}
+
 export async function fetchAdminSettings(): Promise<StoreSettings> {
   const response = await apiRequest<StoreSettings>('/admin/settings');
   return response.data;

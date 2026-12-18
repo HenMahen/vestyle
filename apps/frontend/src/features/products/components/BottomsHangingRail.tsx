@@ -297,12 +297,32 @@ export function BottomsHangingRail({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [stepBy, isFocused]);
 
-  if (products.length === 0) {
+  const clampedActive =
+    products.length > 0 ? Math.min(activeIndex, products.length - 1) : 0;
+  const activeProduct = products[clampedActive] ?? null;
+
+  const focusedOrderedImages = useMemo(() => {
+    if (!activeProduct) return [];
+    const imgs = [...activeProduct.images];
+    imgs.sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary));
+    return imgs;
+  }, [activeProduct]);
+
+  const focusedColors = useMemo(() => {
+    if (!activeProduct) return [];
+    return Array.from(
+      new Set(
+        activeProduct.variants
+          .map((v) => v.color)
+          .filter((c): c is string => Boolean(c)),
+      ),
+    );
+  }, [activeProduct]);
+
+  if (!activeProduct) {
     return null;
   }
 
-  const clampedActive = Math.min(activeIndex, products.length - 1);
-  const activeProduct = products[clampedActive];
   const dragSlotDelta = -dragOffsetPx / 195;
   const virtualIndex = Math.max(
     -0.45,
@@ -370,24 +390,6 @@ export function BottomsHangingRail({
 
   const progressRatio =
     products.length > 1 ? clampedActive / (products.length - 1) : 1;
-
-  const focusedOrderedImages = useMemo(() => {
-    const imgs = [...activeProduct.images];
-    imgs.sort((a, b) => Number(b.isPrimary) - Number(a.isPrimary));
-    return imgs;
-  }, [activeProduct]);
-
-  const focusedColors = useMemo(
-    () =>
-      Array.from(
-        new Set(
-          activeProduct.variants
-            .map((v) => v.color)
-            .filter((c): c is string => Boolean(c)),
-        ),
-      ),
-    [activeProduct],
-  );
 
   const focusedStyleMeta = BOTTOMS_RAIL_MAP[activeProduct.slug];
   const focusedGarmentSrc =

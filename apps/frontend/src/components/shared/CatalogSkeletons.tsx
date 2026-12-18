@@ -20,7 +20,8 @@ function VestyleLoadingStage({
   );
 }
 
-export function CatalogGridSkeleton(_props?: { count?: number }) {
+export function CatalogGridSkeleton({ count }: { count?: number } = {}) {
+  void count;
   return (
     <VestyleLoadingStage
       ariaLabel="Loading products"

@@ -2,6 +2,7 @@ import { Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
+import { existsSync } from 'fs';
 import { join } from 'path';
 import { AppModule } from './app.module';
 import { configureApp } from './app.setup';
@@ -18,6 +19,21 @@ async function bootstrap(): Promise<void> {
   app.useStaticAssets(join(process.cwd(), uploadDir), {
     prefix: '/uploads/',
   });
+
+  // Fallback to tracked frontend catalog images in cloud monorepo deploys where uploads/* is gitignored
+  const fallbackCatalogDir = join(
+    process.cwd(),
+    '..',
+    'frontend',
+    'public',
+    'images',
+    'catalog',
+  );
+  if (existsSync(fallbackCatalogDir)) {
+    app.useStaticAssets(fallbackCatalogDir, {
+      prefix: '/uploads/catalog/',
+    });
+  }
 
   const port = configService.get<number>('PORT') || DEFAULT_PORT;
   await app.listen(port);

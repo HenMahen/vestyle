@@ -92,7 +92,7 @@ describe('InventoryService', () => {
     ).rejects.toThrow(NotFoundException);
   });
 
-  it('returns only active variants with availableStock < 5 for low-stock alerts', async () => {
+  it('returns only active variants with availableStock < 10 for low-stock alerts', async () => {
     prismaMock.productVariant.findMany.mockResolvedValue([
       {
         id: 'v1',
@@ -101,7 +101,7 @@ describe('InventoryService', () => {
         size: 'M',
         color: 'Ivory',
         price: 200000,
-        stockOnHand: 10,
+        stockOnHand: 15,
         stockReserved: 2,
         product: { id: 'p1', name: 'Tee', status: 'ACTIVE' },
       },
@@ -112,7 +112,7 @@ describe('InventoryService', () => {
         size: 'L',
         color: 'Black',
         price: 200000,
-        stockOnHand: 5,
+        stockOnHand: 9,
         stockReserved: 2,
         product: { id: 'p1', name: 'Tee', status: 'ACTIVE' },
       },
@@ -121,41 +121,41 @@ describe('InventoryService', () => {
     const low = await service.getLowStockVariants();
     expect(low).toHaveLength(1);
     expect(low[0].sku).toBe('SKU-LOW');
-    expect(low[0].availableStock).toBe(3);
+    expect(low[0].availableStock).toBe(7);
     expect(low[0].status).toBe('LOW_STOCK');
   });
 
-  it('triggers low-stock email alert when downward stock adjustment drops below 5 units', async () => {
+  it('triggers low-stock email alert when downward stock adjustment drops below 10 units', async () => {
     prismaMock.productVariant.findUnique.mockResolvedValue({
       id: 'v1',
       sku: 'VST-LOW-1',
       size: 'M',
       color: 'Black',
-      stockOnHand: 6,
+      stockOnHand: 12,
       stockReserved: 0,
       product: { name: 'Heavyweight Tee' },
     });
     prismaMock.productVariant.update.mockResolvedValue({
       id: 'v1',
       sku: 'VST-LOW-1',
-      stockOnHand: 3,
+      stockOnHand: 8,
       stockReserved: 0,
     });
     prismaMock.inventoryMovement.create.mockResolvedValue({});
 
     const result = await service.adjustStock('v1', {
-      quantity: -3,
+      quantity: -4,
       reason: 'DAMAGED',
     });
 
-    expect(result.availableStock).toBe(3);
+    expect(result.availableStock).toBe(8);
     expect(emailMock.sendLowStockAlertEmail).toHaveBeenCalledWith([
       {
         productName: 'Heavyweight Tee',
         sku: 'VST-LOW-1',
         color: 'Black',
         size: 'M',
-        availableStock: 3,
+        availableStock: 8,
       },
     ]);
   });

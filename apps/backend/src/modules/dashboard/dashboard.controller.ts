@@ -2,7 +2,10 @@ import {
   Body,
   Controller,
   Get,
+  HttpCode,
+  HttpStatus,
   Patch,
+  Post,
   Query,
   UseGuards,
 } from '@nestjs/common';
@@ -72,6 +75,19 @@ export class DashboardController {
   @ResponseMessage('Order status summary retrieved successfully')
   getOrderStatusSummary() {
     return this.dashboardService.getOrderStatusSummary();
+  }
+
+  @Post('admin/dashboard/weekly-summary-email')
+  @HttpCode(HttpStatus.OK)
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(UserRole.ADMIN)
+  @ResponseMessage('Weekly sales summary email processed')
+  async sendWeeklySalesSummaryEmail() {
+    const result = await this.dashboardService.dispatchWeeklySalesSummary();
+    return {
+      delivered: result?.delivered ?? false,
+      skipped: result?.skipped ?? true,
+    };
   }
 
   @Get('admin/settings')

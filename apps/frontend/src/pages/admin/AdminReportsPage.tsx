@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery } from '@tanstack/react-query';
 import {
   fetchDashboardSales,
   fetchDashboardSummary,
   fetchTopProducts,
+  sendAdminWeeklySalesSummaryEmail,
 } from '@/services/dashboard.service';
+import { useToastStore } from '@/stores/toast.store';
 import type { DashboardPeriod } from '@/types/admin-analytics.types';
 import { formatIDR } from '@/utils/currency';
 
@@ -23,6 +25,24 @@ const BAR_TONES = [
 
 export function AdminReportsPage() {
   const [period, setPeriod] = useState<DashboardPeriod>('monthly');
+  const pushToast = useToastStore((state) => state.pushToast);
+
+  const weeklyEmailMutation = useMutation({
+    mutationFn: () => sendAdminWeeklySalesSummaryEmail(),
+    onSuccess: (result) => {
+      if (result.delivered) {
+        pushToast('Weekly sales summary email sent to Admin inbox.', 'success');
+      } else {
+        pushToast(
+          'Weekly summary generated (SMTP skipped in current environment).',
+          'info',
+        );
+      }
+    },
+    onError: () => {
+      pushToast('Unable to send weekly sales summary email.', 'error');
+    },
+  });
 
   const summaryQuery = useQuery({
     queryKey: ['admin-report-summary', period],
@@ -61,30 +81,51 @@ export function AdminReportsPage() {
           </h1>
         </div>
 
-        <div
-          role="tablist"
-          aria-label="Revenue timeframe"
-          className="flex items-center gap-1.5"
-        >
-          {PERIODS.map((option) => {
-            const active = period === option.value;
-            return (
-              <button
-                key={option.value}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setPeriod(option.value)}
-                className={`min-h-10 border px-4 py-1.5 text-[11px] font-medium uppercase tracking-[1.1px] transition-colors duration-150 ${
-                  active
-                    ? 'border-on-surface bg-secondary text-on-secondary'
-                    : 'border-outline bg-surface-container-lowest text-on-surface-variant hover:border-on-surface hover:text-on-surface'
-                }`}
-              >
-                {option.label}
-              </button>
-            );
-          })}
+        <div className="flex flex-wrap items-center gap-3">
+          <div
+            role="tablist"
+            aria-label="Revenue timeframe"
+            className="flex items-center gap-1.5"
+          >
+            {PERIODS.map((option) => {
+              const active = period === option.value;
+              return (
+                <button
+                  key={option.value}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setPeriod(option.value)}
+                  className={`min-h-10 border px-4 py-1.5 text-[11px] font-medium uppercase tracking-[1.1px] transition-colors duration-150 ${
+                    active
+                      ? 'border-on-surface bg-secondary text-on-secondary'
+                      : 'border-outline bg-surface-container-lowest text-on-surface-variant hover:border-on-surface hover:text-on-surface'
+                  }`}
+                >
+                  {option.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <button
+            type="button"
+            disabled={weeklyEmailMutation.isPending}
+            onClick={() => weeklyEmailMutation.mutate()}
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-primary bg-primary px-4 py-1.5 text-[11px] font-medium uppercase tracking-[1.1px] text-on-primary transition-colors duration-150 hover:bg-secondary disabled:opacity-60"
+          >
+            <span
+              className="material-symbols-outlined text-[16px]"
+              aria-hidden="true"
+            >
+              mail
+            </span>
+            <span>
+              {weeklyEmailMutation.isPending
+                ? 'Sending...'
+                : 'Email Weekly Summary'}
+            </span>
+          </button>
         </div>
       </header>
 
