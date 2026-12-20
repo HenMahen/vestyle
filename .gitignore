@@ -44,3 +44,7 @@ panduan-demo-presentasi.pdf
 
 # Course assignment prompt PDF (removed from GitHub, kept local)
 Tugas Akhir Framework Programming.pdf
+
+# Internal AI agent docs & audits (keep local only, do not push)
+docs/AGENTS.md
+anti-slop/
