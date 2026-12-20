@@ -3,7 +3,9 @@
 # VESTYLE — Fashion E-Commerce Platform
 
 **Version:** 1.0
-**Status:** Final Draft — Product Scope and Requirements Agreed
+**Status:** Implemented & Deployed (December 2026)
+
+> **Catatan Sinkronisasi (Desember 2026):** Seluruh fitur inti telah diimplementasikan dan di-deploy live pada Vercel (`https://vestyle.vercel.app`), Azure App Service Linux Node 22 LTS (`vestyle-api-mahen`), dan Supabase PostgreSQL. Pembaruan utama dibanding draft awal: katalog berisi 89 produk hasil seed (90 produk aktif live termasuk item uji Admin `Black Leather Jacket`) dengan seluruh harga di bawah Rp 1.000.000 untuk kompatibilitas QRIS, 16 outfit *Try the Look* (maks. 8 produk/outfit), ambang stok rendah `< 10` unit, pembayaran Midtrans Snap Sandbox, email nyata via Gmail SMTP (8 event), serta fitur AI Cutout client-side di Admin Studio.
 **Project Type:** Individual Final Project — Framework Programming
 **Application Type:** Single-Vendor Fashion E-Commerce
 **Primary Language:** Indonesian documentation; English identifiers in code

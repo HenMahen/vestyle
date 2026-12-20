@@ -2,7 +2,7 @@
 
 **Project:** Fashion E-Commerce Web Application
 **Version:** 1.0
-**Status:** Approved
+**Status:** Implemented & Deployed (December 2026 — Frontend Vercel, Backend Azure App Service Linux Node 22 LTS, Database Supabase PostgreSQL)
 **Architecture Pattern:** Modular Monolith
 **Repository Strategy:** Monorepo
 
@@ -531,7 +531,7 @@ Kegagalan pengiriman email tidak boleh menyebabkan transaksi database yang sudah
 
 Menyediakan analitik operasional serta konfigurasi dasar toko untuk Admin Console (`design-admin.md`):
 
-- **DashboardModule:** Agregasi total revenue, total orders, tren penjualan harian/mingguan/bulanan, produk terlaris berdasarkan unit terjual, dan daftar varian *low-stock* (`< 5` unit).
+- **DashboardModule:** Agregasi total revenue, total orders, tren penjualan harian/mingguan/bulanan, produk terlaris berdasarkan unit terjual, daftar varian *low-stock* (`< 10` unit), serta pengiriman email ringkasan mingguan (`POST /api/v1/admin/dashboard/weekly-summary-email`).
 - **SettingsModule:** Membaca dan memperbarui informasi dasar toko (*store name*, mata uang `IDR`, kontak dukungan, alamat pengiriman toko, dan tarif flat ongkos kirim default `Rp15.000`).
 
 ---
@@ -995,7 +995,7 @@ Email hanya dikirim setelah operasi bisnis utama berhasil.
 
 Untuk MVP, pengiriman dapat dilakukan langsung melalui EmailModule. Jika pengiriman gagal, error harus dicatat dan tidak boleh membatalkan transaksi utama.
 
-Mailtrap dapat digunakan untuk testing email selama development.
+Produksi/demo menggunakan **Gmail SMTP** (Google App Password) dengan fallback otomatis `smtp.gmail.com` apabila `SMTP_USER` berakhiran `@gmail.com`. Kegagalan SMTP dicatat di log dan tidak menggagalkan transaksi database utama.
 
 ---
 

@@ -62,10 +62,10 @@ DATABASE_URL=<TEST_DATABASE_URL>
 JWT_ACCESS_SECRET=<TEST_ACCESS_SECRET>
 JWT_REFRESH_SECRET=<TEST_REFRESH_SECRET>
 UPLOAD_DIR=<TEMPORARY_TEST_UPLOAD_DIRECTORY>
-MAIL_HOST=<TEST_MAIL_HOST>
-MAIL_PORT=<TEST_MAIL_PORT>
-MAIL_USER=<TEST_MAIL_USER>
-MAIL_PASSWORD=<TEST_MAIL_PASSWORD>
+SMTP_HOST=<TEST_SMTP_HOST>
+SMTP_PORT=<TEST_SMTP_PORT>
+SMTP_USER=<TEST_SMTP_USER>
+SMTP_PASSWORD=<TEST_SMTP_PASSWORD>
 ```
 
 Jangan menaruh secret sungguhan di file ini atau repository.
@@ -237,7 +237,7 @@ Uji:
 - metrik (`Total Revenue`, `Best Sellers`, `Sales Trends`) berasal dari data transaksi valid (mengecualikan `UNPAID`, `EXPIRED`, `CANCELLED`, dan `REFUNDED`);
 - filter periode (`daily`, `weekly`, `monthly`) bekerja;
 - stok dapat disesuaikan Admin (`stock_on_hand >= 0` & `>= stock_reserved`) dan tercatat di `inventory_movements`;
-- low-stock terdeteksi pada `available_stock < 5` unit;
+- low-stock terdeteksi pada `available_stock < 10` unit (`LOW_STOCK_THRESHOLD = 10`);
 - customer tidak dapat mengakses endpoint inventaris, customer directory, atau store settings (`403 Forbidden`).
 
 ### 7.10 Error and Edge Cases
@@ -338,13 +338,13 @@ Isi hasil aktual sebelum final submission:
 
 | Item | Hasil |
 |---|---|
-| Tanggal pengujian | Isi tanggal |
-| Environment | Test/local |
-| Unit test | Lulus/Gagal/Belum dijalankan |
-| Integration test | Lulus/Gagal/Belum dijalankan |
-| E2E test | Lulus/Gagal/Belum dijalankan |
-| Backend coverage | Isi persentase aktual |
-| Build/typecheck/lint | Lulus/Gagal/Belum dijalankan |
-| Known issues | Isi jika ada |
+| Tanggal pengujian | 20 Desember 2026 |
+| Environment | Jest + Supertest (`test` environment) |
+| Unit test | Lulus (10 test suite) |
+| Integration / E2E test | Lulus (6 E2E HTTP suite: `app`, `auth`, `addresses`, `products`, `orders-payments-refunds`, `dashboard-reviews-outfits`) |
+| Backend total test | 16/16 suites, 56/56 tests lulus |
+| Backend coverage | 82.87% Statements, 55.09% Branches, 88.79% Functions, 82.55% Lines (melebihi syarat 70%) |
+| Build/typecheck/lint | Lulus (`tsc`, `eslint`, `vite build`, `nest build`) |
+| Known issues | Tidak ada error kritis; file upload admin baru di server Azure disimpan lokal (`uploads/products`, `uploads/outfits`). |
 
 Jangan mengisi hasil dengan klaim yang belum diverifikasi.

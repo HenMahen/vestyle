@@ -2,7 +2,7 @@
 # DATABASE DESIGN — FASHION E-COMMERCE
 
 > **Version:** 1.1
-> **Status:** Draft Technical Design
+> **Status:** Implemented in `apps/backend/prisma/schema.prisma` (Supabase PostgreSQL, December 2026)
 > **DBMS:** PostgreSQL
 > **ORM:** Prisma ORM
 > **Related Documents:** USER_STORIES.md, TECH_STACK.md
@@ -1011,6 +1011,6 @@ Business rules yang berhubungan dengan stok, order, pembayaran, dan refund harus
 
 ---
 
-**Document Status:** Draft Version 1.1
+**Document Status:** Implemented (19 Prisma models, migrated cleanly on Supabase PostgreSQL)
 **DBMS:** PostgreSQL
 **ORM:** Prisma ORM

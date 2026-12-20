@@ -37,3 +37,10 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# Personal presentation cue sheet (keep local only, do not push)
+panduan-demo-presentasi.typ
+panduan-demo-presentasi.pdf
+
+# Course assignment prompt PDF (removed from GitHub, kept local)
+Tugas Akhir Framework Programming.pdf

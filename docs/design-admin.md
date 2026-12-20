@@ -15,7 +15,7 @@ Dokumen ini mendefinisikan rancangan antarmuka panel **Admin Console** untuk pen
 - Menyediakan dashboard operasional yang tenang, mudah dipindai, dan konsisten dengan identitas editorial storefront.
 - Menyediakan alur CRUD terstruktur untuk produk, varian, gambar multi-sudut, inventaris, dan koleksi outfit.
 - Memfasilitasi pengelolaan siklus hidup pesanan dan persetujuan/penolakan refund secara akurat.
-- Menampilkan metrik penjualan, produk terlaris, dan peringatan stok rendah (`< 5` unit) secara real-time dari backend tanpa data dummy.
+- Menampilkan metrik penjualan, produk terlaris, dan peringatan stok rendah (`< 10` unit) secara real-time dari backend tanpa data dummy.
 
 ### Target Pengguna
 
@@ -27,8 +27,8 @@ Dokumen ini mendefinisikan rancangan antarmuka panel **Admin Console** untuk pen
 
 Admin Console menggunakan **Design System Token yang sama persis** dengan sisi User (`docs/design-reference/admin/*.html`) agar transisi antar-antarmuka tetap kohesif:
 
-- **Color Palette:** Background `surface` Warm Ivory (`#F7F5F0`), permukaan panel/sidebar `surface-container-lowest` Pure White (`#FFFFFF`), container sekunder `#EAE7E0` / `#E4E2DD`, primary `muted-olive` (`#68745E`), teks utama `dark-charcoal` (`#252525`), teks sekunder `#5F5E5B`, border `1px` `#DDD9D1`, status positif `#E8F5DA` / `#141E0E`, status error `#BA1A1A`.
-- **Typography:** `"Cormorant Garamond"` untuk header halaman, judul section, dan angka KPI utama; `"Inter"` (`tabular-nums`) untuk tabel data, form, filter, dan badge status; ikon `Material Symbols Outlined`.
+- **Color Palette (Produksi):** Dominan Pure White (`#FFFFFF`), Cool Studio Grey (`#F7F7F8` / `#F3F4F6`), Ink Black (`#141416`), teks sekunder (`#565861`), border `1px` (`#E6E7EB`), accent (`#2F54EB`), dan status error (`#C81E1E`). *(Referensi mockup awal menggunakan `#F7F5F0` / `#68745E`).*
+- **Typography (Produksi):** `"Plus Jakarta Sans"` untuk header halaman, judul section, dan angka KPI utama; `"Inter"` (`tabular-nums`) untuk tabel data, form, filter, dan badge status; ikon `Material Symbols Outlined`.
 - **Layout Shell Konsisten:**
   - **Left Sidebar (`lg:w-64`, `bg-surface-container-lowest border-r border-outline`):** Header `VESTYLE Admin Console`, daftar menu navigasi vertikal dengan active state indicator, serta footer sidebar berisi identitas admin yang login dan tautan eksternal `View Storefront`.
   - **Top Page Header:** Sub-label kategori halaman (`label-sm` uppercase), judul halaman (`headline-lg`), dan kontrol aksi utama di sisi kanan (mis. pemilih periode atau tombol `+ Add New Product`).
@@ -104,7 +104,7 @@ Admin Console (/admin)
   4. `Total Customers` (jumlah akun Customer terdaftar).
 - **Sales Performance Chart:** Grafik batang vertikal pendapatan bulanan (dalam juta `IDR`) dari data backend.
 - **Best-Selling Products:** Daftar ranking produk terlaris berdasarkan **jumlah unit terjual** (disertai nominal gross revenue) + tautan `Manage All`.
-- **Low Stock Alerts:** Daftar varian dengan `available_stock < 5` atau `0` (`Out of Stock`), lengkap dengan tombol `Update` / `Restock` yang mengarah ke halaman Inventory.
+- **Low Stock Alerts:** Daftar varian dengan `available_stock < 10` atau `0` (`Out of Stock`), lengkap dengan tombol `Update` / `Restock` yang mengarah ke halaman Inventory.
 - **Recent Orders Table:** 4–5 transaksi terbaru menampilkan `Order ID`, `Customer`, `Payment Method`, `Status` badge, dan `Total (Rp)`.
 
 ---
@@ -135,7 +135,7 @@ Admin Console (/admin)
 
 **Komponen:**
 - **Header:** Sub-judul `Stock & Variants / Inventory Management` dan label gudang/pusat stok.
-- **Notification Banner:** Peringatan otomatis jumlah varian yang `Out of Stock (0)` dan `Low Stock (< 5 unit)` disertai tombol cepat `View Alerts Only`.
+- **Notification Banner:** Peringatan otomatis jumlah varian yang `Out of Stock (0)` dan `Low Stock (< 10 unit)` disertai tombol cepat `View Alerts Only`.
 - **Filter Tabs:** `All Variants (N)`, `In Stock (N)`, `Low Stock (N)`, `Out of Stock (N)` + pencarian SKU/nama produk.
 - **Inventory Table:**
   - `Product & SKU` (SKU varian), `Color`, `Size`.
@@ -271,6 +271,6 @@ Semua pembatasan wajib ditegakkan di backend menggunakan JWT Auth Guard dan Role
 ## 8. Definition of Done
 
 Sisi Admin siap apabila:
-- Seluruh 8 area halaman Admin konsisten dengan design tokens (`#F7F5F0` / `#68745E` / `#252525`, `Cormorant Garamond` + `Inter`).
-- Admin dapat melakukan CRUD produk, upload multi-gambar dengan validasi (JPG/PNG maks. 5MB), mengelola varian & stok, mengelola outfit (maks. 4 produk + 1 cover image), memperbarui status order valid, memproses refund secara idempotent, memoderasi review + 1 balasan, serta membaca analitik dari data backend nyata.
+- Seluruh 9 area halaman Admin (termasuk `/admin/dashboard`, `/admin/products`, `/admin/inventory`, `/admin/orders`, `/admin/customers`, `/admin/outfits`, `/admin/reviews`, `/admin/reports`, dan `/admin/settings`) konsisten dengan design tokens produksi Seoul Studio (`#FFFFFF` / `#F7F7F8` / `#141416` / `#2F54EB`, `Plus Jakarta Sans` + `Inter`).
+- Admin dapat melakukan CRUD produk (studio upload-first + preview 3D + **AI Cutout / Instant Cutout / WebP** client-side via `@imgly/background-removal`), upload multi-gambar dengan validasi (JPG/PNG/WebP maks. 5MB), mengelola varian (termasuk XL) & stok (`low-stock < 10`), mengelola outfit (maks. **8 produk** + 1 cover image), memperbarui status order valid, memproses refund secara idempotent, memoderasi review + 1 balasan, serta membaca analitik dan mengirim *Weekly Sales Summary Email* dari data backend nyata.
 - Seluruh endpoint Admin terlindungi guard otorisasi backend dan tidak memuat fitur diskon ataupun CRUD kategori.

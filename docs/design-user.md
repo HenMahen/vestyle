@@ -2,7 +2,7 @@
 
 > **Referensi Visual:** `docs/design-reference/user/*.html`
 > **Acuan Fungsional:** `PRD.md`, `USER_STORIES.md`
-> **Brand Produksi:** VESTYLE *(referensi prototipe HTML menggunakan nama `BLANC` / `BLANC — Atelier Véra` sebagai mockup visual; implementasi produksi menggunakan identitas **VESTYLE** dan mata uang **IDR / `Rp`** secara konsisten).*
+> **Brand Produksi:** VESTYLE *(identitas produksi menggunakan palet **Contemporary Seoul Studio**: `#FFFFFF` / `#F7F7F8` / `#141416` / aksen `#2F54EB`, tipografi `Plus Jakarta Sans` + `Inter`, dan mata uang **IDR / `Rp`**; nilai `#F7F5F0` / `#68745E` merupakan referensi mockup awal).*
 
 ---
 
@@ -32,11 +32,11 @@ Seluruh halaman User mengadopsi sistem visual editorial yang didefinisikan pada 
 
 | Token | Hex | Penggunaan |
 | --- | --- | --- |
-| `surface` / `warm-ivory` | `#F7F5F0` | Latar utama halaman (*Warm Ivory*) |
+| `surface` / `warm-ivory` | `#F7F7F8` | Latar sekunder halaman (*Cool Studio Grey*, di-override dari referensi awal `#F7F5F0`) |
 | `surface-container-low` / `secondary-background` | `#EAE7E0` | Latar sekunder, placeholder media, container halus |
 | `surface-container` | `#E4E2DD` | Elemen container netral / hover surface |
 | `surface-container-lowest` / `pure-white` | `#FFFFFF` | Header sticky, card, Side Drawer, modal |
-| `primary` / `muted-olive` | `#68745E` | Aksen utama, tombol CTA primer, active state |
+| `primary` / `muted-olive` | `#141416` | Aksen utama (*Ink Black*), tombol CTA primer, active state (aksen biru: `#2F54EB`) |
 | `on-primary` | `#FFFFFF` | Teks/ikon di atas `primary` |
 | `primary-container` | `#E8F5DA` | Latar badge status positif (`In Stock`, `Delivered`) |
 | `on-primary-container` | `#141E0E` | Teks di atas `primary-container` |
@@ -49,7 +49,7 @@ Seluruh halaman User mengadopsi sistem visual editorial yang didefinisikan pada 
 
 ### 2.2 Typography
 
-- **Display / Headline / Title Font:** `"Cormorant Garamond"` (`400`, `500`, `600`, italic `400`) — digunakan untuk wordmark, judul halaman editorial, kutipan kategori, dan judul drawer/modal.
+- **Display / Headline / Title Font:** `"Plus Jakarta Sans"` (`"Inter"` fallback; `"Cormorant Garamond"` tetap dimuat sebagai aksen editorial sekunder).
 - **Body / Label Font:** `"Inter"` (`400`, `500`, `600`) — digunakan untuk navigasi, deskripsi produk, harga (`tabular-nums`), form, dan status badge.
 - **Iconography:** `Material Symbols Outlined`.
 
@@ -419,7 +419,7 @@ My Orders → Order Details Drawer
 ## 9. Definition of Done
 
 Sisi User siap apabila:
-- Seluruh halaman user (`Homepage`, `Tops`, `Bottoms`, `Shoes`, `Accessories`, `Outfits`, `Product Detail`, `Wishlist`, `Cart`, `Checkout`, `My Orders`, `My Account`, dan `Auth`) mengikuti palet `#F7F5F0` / `#68745E` / `#252525` dan tipografi `Cormorant Garamond` + `Inter`.
-- Liquid Blob Masking di Homepage, Hanging Rail / Display visual per kategori, Garment Flip, dan Side Drawer berjalan responsif.
+- Seluruh halaman user (`Homepage`, `Tops`, `Bottoms`, `Shoes`, `Accessories`, `Outfits`, `Product Detail`, `Wishlist`, `Cart`, `Checkout`, `My Orders`, `My Account`, dan `Auth`) mengikuti palet produksi **Seoul Studio** (`#FFFFFF` / `#F7F7F8` / `#141416` / `#2F54EB`) dan tipografi `Plus Jakarta Sans` + `Inter`.
+- Animasi pembuka `OpeningCurtain` pure-SVG (`1.65s`), *New Collection* infinite banner, *3D Chrome Hanging Rail* (`Tops` & `Bottoms`), *Footwear Wall* (`Shoes`), *Atelier Alcoves* (`Accessories`), *Try the Look* spotlight zoom (16 look, panah terkunci), dan `GarmentDetailsDrawer` berjalan responsif.
 - Alur Cart/Wishlist (terisolasi per `userId` di Local Storage), Checkout (dengan validasi harga & stok backend + reservasi 1 jam), Simulasi Pembayaran, Pembatalan/Refund, dan Review (`DELIVERED`) berjalan sesuai `USER_STORIES.md`.
 - Tidak ada fitur diskon/promo/fitur di luar MVP yang ditampilkan secara aktif.

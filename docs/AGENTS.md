@@ -73,13 +73,13 @@ Periksa dampak perubahan terhadap database/migration, DTO, validation, service, 
 - Quantity pembelian tidak boleh melebihi `available_stock = stock_on_hand - stock_reserved`.
 - Validasi ulang stok, status produk (`ACTIVE`), dan harga terbaru di backend saat checkout. Jangan mempercayai data Local Storage atau total dari client.
 - Operasi stok dan pembuatan order harus dijalankan dalam database transaction untuk mencegah stok negatif/overselling.
-- Low-stock threshold final adalah `available_stock < 5` unit.
-- Satu outfit (`Outfits`) berisi maksimal **4 produk**, memiliki tag gender (`Men`/`Women`), 1 foto cover editorial, dan total harga dinamis akumulasi produk aktif **tanpa diskon bundle**.
+- Low-stock threshold final adalah `available_stock < 10` unit.
+- Satu outfit (`Outfits`) berisi maksimal **8 produk** (`MAX_OUTFIT_PRODUCTS = 8`), memiliki tag gender (`Men`/`Women`), 1 foto cover editorial, dan total harga dinamis akumulasi produk aktif **tanpa diskon bundle**.
 
 ### 4.3 Cart, checkout, pembayaran simulasi, order, dan refund
 - Cart dan Wishlist disimpan di **Local Storage** browser yang terisolasi berdasarkan identitas `userId` Customer.
 - Subtotal, ongkos kirim flat (default `Rp15.000`, dapat dikonfigurasi di Store Settings), dan total dihitung di backend.
-- Pembayaran menggunakan **simulasi** (`BANK_TRANSFER` / `E_WALLET` melalui aksi *Simulate Successful Payment*), tanpa payment gateway sungguhan maupun kartu kredit.
+- Pembayaran menggunakan **Midtrans Snap Sandbox** (QRIS, E-Wallet, Virtual Account) dengan verifikasi webhook SHA-512 serta endpoint sinkronisasi status (`/api/v1/payments/:id/sync-midtrans`), dan tetap memiliki opsi simulasi sukses untuk pengujian backend. Tidak ada uang nyata yang terpotong (`MIDTRANS_IS_PRODUCTION=false`).
 - Status order, pembayaran, dan refund disimpan terpisah:
   - Order: `UNPAID` (UI: Pending Payment), `PAID`, `PROCESSING`, `SHIPPED`, `DELIVERED`, `CANCELLED`, `EXPIRED`.
   - Payment: `PENDING`, `PAID`, `FAILED`.
@@ -91,7 +91,7 @@ Periksa dampak perubahan terhadap database/migration, DTO, validation, service, 
 - Order history/detail hanya menampilkan pesanan milik customer, kecuali akses admin yang diizinkan.
 
 ### 4.4 Email
-Email pada MVP digunakan untuk **Welcome email** setelah registrasi, **Order confirmation email**, dan **Password reset email** (token berlaku 5 menit, sekali pakai) menggunakan Nodemailer + Mailtrap.
+Email pada produksi/demo menggunakan **Nodemailer + Gmail SMTP** (Google App Password, fallback otomatis `smtp.gmail.com` saat `SMTP_USER` berakhiran `@gmail.com`) untuk 8 event notifikasi: Welcome email, Password reset (token 5 menit), Order confirmation, Order status update, Refund status update, New order admin alert, Low-stock alert (`< 10`), dan Weekly sales summary (`POST /api/v1/admin/dashboard/weekly-summary-email`).
 - Kirim email setelah operasi utama berhasil disimpan.
 - Kegagalan email tidak boleh membuat transaksi menjadi tidak konsisten.
 - Jangan menaruh kredensial email di kode atau repository.
@@ -137,7 +137,7 @@ Email pada MVP digunakan untuk **Welcome email** setelah registrasi, **Order con
 
 ## 7. Frontend Guidelines
 
-- Ikuti `design-user.md` untuk storefront dan `design-admin.md` untuk panel admin (termasuk palet `#F7F5F0` / `#68745E` / `#252525`, tipografi `Cormorant Garamond` + `Inter`, Liquid Blob Masking CSS+SVG, Category Showcases, dan Side Drawer).
+- Ikuti `design-user.md` untuk storefront dan `design-admin.md` untuk panel admin (palet Seoul Studio `#FFFFFF` / `#F7F7F8` / `#141416` / accent `#2F54EB`, tipografi `Plus Jakarta Sans` + `Inter`, animasi opening pure-SVG `OpeningCurtain` 1.65s, 3D Chrome Hanging Rails, Footwear Wall, Atelier Alcoves, dan `GarmentDetailsDrawer`).
 - Pertahankan gaya editorial, clean, minimal, dan fashion-oriented dengan mata uang **IDR (`Rp`)**.
 - Foto produk menjadi elemen visual utama di sisi customer.
 - Pastikan responsif pada desktop, tablet, dan mobile.

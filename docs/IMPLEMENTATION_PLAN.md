@@ -3,7 +3,7 @@
 
 **Project:** Fashion E-Commerce Web Application
 **Version:** 1.0
-**Status:** Development Planning
+**Status:** Completed & Deployed (December 2026)
 
 ---
 
@@ -23,7 +23,7 @@ The development process will prioritize:
 
 AI agents may assist with development, code generation, debugging, and testing. However, all generated code must be reviewed and understood by the developer.
 
-**AI is used exclusively as a development tool. The application itself will not contain AI-powered features.**
+**AI is used as a development tool, and the Admin Studio also provides an optional client-side AI Cutout (`@imgly/background-removal`) executed entirely in the admin browser to produce transparent WebP assets without paid APIs.**
 
 ---
 

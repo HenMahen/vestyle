@@ -255,7 +255,7 @@ Aturan alur:
 
 ### 4.8 Email
 
-Email pada MVP menggunakan layanan pengujian email seperti Mailtrap.
+Email pada implementasi produksi/demo menggunakan **Nodemailer + Gmail SMTP** (Google App Password, 8 event notifikasi aktif).
 
 Email yang dikirim:
 
@@ -976,7 +976,7 @@ atau mengelola kategori maupun subkategori.
 
 ### 7.5 Email
 
-1.  Pengiriman email diuji menggunakan layanan seperti Mailtrap.
+1.  Pengiriman email produksi menggunakan **Nodemailer + Gmail SMTP** (dan di-mock saat unit/E2E test).
 2.  Sistem mengirim welcome email setelah registrasi berhasil.
 3.  Sistem mengirim konfirmasi order setelah order dibuat.
 4.  Sistem mengirim tautan reset password dengan token yang berlaku
@@ -1209,7 +1209,7 @@ diselesaikan.
   12                      Template & pengirim     `[DIPUTUSKAN]` Pengirim
                           email                   menggunakan `SMTP_FROM`
                                                   toko (VESTYLE) via
-                                                  Nodemailer + Mailtrap
+                                                  Nodemailer + Gmail SMTP
                                                   dengan template HTML
                                                   ringkas untuk Welcome,
                                                   Order Confirmation, dan

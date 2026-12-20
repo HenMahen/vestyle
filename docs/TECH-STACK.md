@@ -1,7 +1,7 @@
 # TECH STACK — FASHION E-COMMERCE
 
 > **Version:** 1.0
-> **Status:** Proposed / Recommended
+> **Status:** Implemented & Deployed (December 2026)
 > **Project:** Fashion E-Commerce Web Application
 > **Primary Goal:** Build a modern, maintainable, and cost-efficient e-commerce web application.
 
@@ -19,7 +19,7 @@ Aplikasi menggunakan arsitektur frontend dan backend yang terpisah:
 2. **Backend:** Menangani REST API, autentikasi, otorisasi, business logic, dan validasi data.
 3. **Database:** Menyimpan data pengguna, produk, pesanan, pembayaran, dan informasi lainnya.
 
-AI Agent hanya digunakan sebagai alat bantu selama proses development. Tidak ada fitur AI yang menjadi bagian dari aplikasi pada MVP.
+AI Agent digunakan sebagai alat bantu selama proses development. Di sisi aplikasi, panel **Admin** juga menyertakan fitur opsional **AI Cutout client-side** (`@imgly/background-removal` + WebAssembly/ONNX di browser) untuk menghapus latar belakang foto produk/outfit secara lokal sebelum diunggah sebagai `.webp`.
 
 ## 2. Technology Selection Principles
 
@@ -55,7 +55,10 @@ Pemilihan teknologi didasarkan pada prinsip berikut:
 | Validation         | class-validator              | Request validation              |
 | File Upload        | Multer                       | File upload handling            |
 | Email              | Nodemailer                   | Sending application emails      |
-| Email Testing      | Mailtrap                     | Testing email delivery          |
+| Email & SMTP       | Nodemailer + Gmail SMTP      | Transactional & admin emails    |
+| Payment Gateway    | Midtrans Snap Sandbox        | QRIS, E-Wallet & VA simulation  |
+| Background Removal | `@imgly/background-removal`  | Client-side Admin AI Cutout     |
+| Deployment         | Vercel + Azure + Supabase    | Frontend CDN, API Linux, PG DB  |
 | Testing            | Jest + Supertest             | Unit and E2E testing            |
 | Package Manager    | pnpm                         | Dependency management           |
 | Version Control    | Git + GitHub                 | Source code management          |
@@ -351,6 +354,6 @@ Tidak ada jaminan bahwa seluruh layanan hosting akan selalu gratis tanpa batas.
 
 ---
 
-**Document Status:** Proposed Stack
+**Document Status:** Implemented & Deployed (Frontend: Vercel `https://vestyle.vercel.app`, Backend: Azure App Service Linux Node 22 LTS `vestyle-api-mahen`, Database: Supabase PostgreSQL)
 **Related Documents:** `DATABASE.md`, `ARCHITECTURE.md`, `API_SPESIFICATION.md`, `design-user.md`, `design-admin.md`
 

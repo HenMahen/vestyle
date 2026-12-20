@@ -3,7 +3,13 @@
 
 **Project:** Fashion E-Commerce Web Application
 **Version:** 1.0
-**Status:** Initial Specification
+**Status:** Implemented Specification (December 2026)
+
+> **Additional Implemented Endpoints (December 2026):**
+> - `POST /api/v1/payments/midtrans/notification` — Midtrans Snap webhook handler (SHA-512 signature verification)
+> - `POST /api/v1/payments/:id/midtrans-token` — Generate Midtrans Snap Sandbox token (`CUSTOMER`)
+> - `POST /api/v1/payments/:id/sync-midtrans` — Manual/client-triggered sync with Midtrans Sandbox status (`CUSTOMER`)
+> - `POST /api/v1/admin/dashboard/weekly-summary-email` — Send Weekly Sales Summary email to Admin (`ADMIN`)
 **API Style:** RESTful API
 **Base URL:** `/api/v1`
 **Content Type:** `application/json`
@@ -911,7 +917,7 @@ Response `200 OK`:
 A variant is considered low stock when:
 
 ```text
-availableStock < 5
+availableStock < 10
 ```
 
 This threshold follows the current project requirement and can be configured later if necessary.
