@@ -1,109 +1,195 @@
-# VESTYLE - Fashion E-Commerce Platform
+<div align="center">
 
-Aplikasi web fashion e-commerce bergaya *Seoul Contemporary Minimalist & Streetwear* (*single-vendor*, unisex, mata uang **IDR / Rp**) dengan Customer Storefront editorial dan Admin Console operasional lengkap. Proyek ini dikembangkan untuk memenuhi Final Project mata kuliah **Pemrograman Framework (Departemen Informatika ITS)**.
+# VESTYLE
 
----
+**Seoul Contemporary Minimalist & Streetwear Fashion E-Commerce Platform**
 
-## 1. Fitur Utama yang Diimplementasikan
+Single-vendor fashion e-commerce web application built with React, NestJS, Prisma, and PostgreSQL for **Final Project Pemrograman Framework**, Departemen Informatika, Institut Teknologi Sepuluh Nopember (ITS).
 
-### Customer Storefront (`apps/frontend`)
-- **Brand Identity & Motion:** Logo khusus *Blazer-Hanger V* (navbar, favicon, loading wave), animasi pembuka pure-SVG 60fps tanpa video MP4 (`OpeningCurtain`), transisi pindah halaman halus, serta animasi *fly-to-bag* dan feedback wishlist.
-- **Catalog & Interactive Showcases:**
-  - Halaman utama dengan Hero interaktif Light/Dark Studio, strip *Popular Outfits*, banner *New Collection* infinite-loop, dan grid *All Products* dengan infinite pagination (12 item/halaman), pencarian real-time, filter gender/harga/stok, serta pengurutan.
-  - Showcase khusus tiap kategori: **3D Chrome Hanging Rail** untuk `Tops` dan `Bottoms` (drag/swipe/klik detail), **VESTYLE Footwear Wall** untuk `Shoes`, serta **VESTYLE Atelier Alcoves** (manekin kepala untuk *Eyewear/Headwear* dan display langsung untuk *Bags/Watches/Leather Goods*) untuk `Accessories`.
-  - **89 produk katalog aktif** (format `.webp` HD, harga di bawah Rp 1.000.000 agar kompatibel dengan QRIS).
-- **Try the Look (`/outfits`):** **16 koleksi outfit terkurasi** (7 Men + 9 Women, format cutout 2K HD `1440x2160` transparan, hingga **8 produk per look**) dengan filter `All`/`Men`/`Women`, mode *Full Screen Spotlight* in-page, pemilihan varian per item, deteksi stok habis, dan tombol tambah seluruh look ke keranjang.
-- **Authentication & Account:** Registrasi (auto-login + Welcome Email Gmail), login, silent refresh via `HttpOnly` Cookie, logout (termasuk pop-up profil cepat di navbar), forgot/reset password via Gmail (token 5 menit sekali pakai), kelola profil, ganti password, serta buku alamat pengiriman (CRUD + set default).
-- **Wishlist & Shopping Cart:** Tersimpan di Local Storage terpisah per identitas Customer (`vestyle:customer:<userId>:*`), dengan validasi ulang harga & stok live dari backend sebelum checkout, pemilihan checkbox per item, deteksi perubahan harga, dan skip otomatis item habis stok.
-- **Checkout, Midtrans Sandbox & Orders:** Pemilihan alamat tersimpan atau alamat baru, tarif ongkir flat dari `StoreSetting`, pembayaran via **Midtrans Snap Sandbox** (QRIS, GoPay, ShopeePay, Bank Transfer Virtual Account) dengan webhook notification handler + sync status otomatis, reservasi stok **60 menit** dengan countdown real-time, pembatalan sebelum `PROCESSING`, pengajuan refund sebelum `DELIVERED`, serta penulisan/edit/hapus ulasan terverifikasi untuk pesanan `DELIVERED`.
+<p>
+  <a href="https://vestyle.vercel.app">
+    <img src="https://img.shields.io/badge/Live_Website-vestyle.vercel.app-111111?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Website" />
+  </a>
+  <a href="https://vestyle-api-mahen-ewgvh9bcbbe6b6dx.eastasia-01.azurewebsites.net/api/v1/health">
+    <img src="https://img.shields.io/badge/API_Health-Online-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white" alt="API Health" />
+  </a>
+  <a href="./docs/laporan-vestyle.pdf">
+    <img src="https://img.shields.io/badge/Laporan_PDF-docs%2Flaporan--vestyle.pdf-9A5B37?style=for-the-badge" alt="Laporan PDF" />
+  </a>
+</p>
 
-### Admin Console (`/admin`)
-- **Executive Dashboard (`/admin/dashboard`):** 4 kartu KPI live, grafik penjualan bulanan, produk terlaris berdasarkan unit terjual, peringatan stok rendah (**`< 10` unit**), dan tabel pesanan terbaru.
-- **Product Management (`/admin/products`):** Studio tambah/edit produk dengan preview langsung, CRUD produk (`DRAFT`/`ACTIVE`/`ARCHIVED`), arsip otomatis untuk produk yang pernah dipesan, kelola varian (`size`/`color`/`sku`/`price`), serta upload multi-gambar (validasi magic bytes JPG/PNG/WebP maks. 5 MB + pemotong latar otomatis).
-- **Inventory Management (`/admin/inventory`):** Pemantauan `stockOnHand`, `stockReserved`, dan `availableStock`, penyesuaian stok manual dengan audit trail `InventoryMovement`, serta alert stok rendah otomatis (`< 10` unit).
-- **Order & Refund Management (`/admin/orders`):** Filter status pesanan, inspeksi snapshot alamat & item, transisi status pengiriman valid (`PAID -> PROCESSING -> SHIPPED -> DELIVERED`), serta persetujuan/penolakan refund (pengembalian stok tepat 1 kali secara idempotent saat disetujui).
-- **Customer Directory (`/admin/customers`):** Daftar pelanggan read-only beserta kontak, alamat utama, total belanja valid, dan riwayat pesanan.
-- **Outfits Studio (`/admin/outfits`):** CRUD koleksi *Try the Look* (hingga 8 produk per outfit + upload cover image).
-- **Review Moderation (`/admin/reviews`):** Moderasi ulasan pelanggan dan kelola maksimal 1 balasan resmi Admin per ulasan.
-- **Sales Reports (`/admin/reports`):** Analitik `Daily` / `Weekly` / `Monthly`, proporsi pendapatan per subkategori, ranking produk terlaris, serta tombol **Email Weekly Summary** untuk mengirim ringkasan penjualan mingguan ke email Admin.
-- **Admin & Store Settings (`/admin/settings`):** Profil Admin, ganti password, dan konfigurasi toko (termasuk tarif flat ongkir IDR).
+<a href="https://vestyle.vercel.app">
+  <img src="./docs/report-assets/01-home.png" alt="VESTYLE Home Page Preview" width="100%" />
+</a>
 
-### Email Notifications (Nodemailer + Gmail SMTP)
-Seluruh 8 jenis email berjalan *fault-tolerant* (kegagalan SMTP tidak menggagalkan transaksi database):
-1. Welcome Email (Customer baru)
-2. Password Reset Email (tautan token 5 menit)
-3. Order Confirmation Email (Customer)
-4. Order Status Update Email (Customer: `PAID`, `PROCESSING`, `SHIPPED`, `DELIVERED`, `CANCELLED`, `EXPIRED`)
-5. Refund Status Update Email (Customer: `APPROVED` / `REJECTED`)
-6. New Order Notification (Admin)
-7. Low-Stock Alert Email (Admin saat stok tersedia turun `< 10` unit)
-8. Weekly Sales Summary Email (Admin via `/admin/reports` -> `POST /api/v1/admin/dashboard/weekly-summary-email`)
+<p><sub>Klik gambar di atas untuk membuka aplikasi live di <a href="https://vestyle.vercel.app"><strong>vestyle.vercel.app</strong></a></sub></p>
+
+</div>
 
 ---
 
-## 2. Tech Stack & Keputusan Arsitektur
+## Tech Stack
 
-| Layer | Teknologi | Alasan Pemilihan |
+### Frontend
+<p>
+  <img src="https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React 19" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Vite_7-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 7" />
+  <img src="https://img.shields.io/badge/Tailwind_CSS_v4-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS v4" />
+  <img src="https://img.shields.io/badge/React_Router_7-CA4245?style=flat-square&logo=reactrouter&logoColor=white" alt="React Router 7" />
+  <img src="https://img.shields.io/badge/TanStack_Query_5-FF4154?style=flat-square&logo=reactquery&logoColor=white" alt="TanStack Query 5" />
+  <img src="https://img.shields.io/badge/Zustand_5-443E38?style=flat-square&logo=react&logoColor=white" alt="Zustand 5" />
+  <img src="https://img.shields.io/badge/Motion-0055FF?style=flat-square&logo=framer&logoColor=white" alt="Motion" />
+</p>
+
+### Backend & Database
+<p>
+  <img src="https://img.shields.io/badge/NestJS_11-E0234E?style=flat-square&logo=nestjs&logoColor=white" alt="NestJS 11" />
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+  <img src="https://img.shields.io/badge/Prisma_6-2D3748?style=flat-square&logo=prisma&logoColor=white" alt="Prisma 6" />
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase" />
+  <img src="https://img.shields.io/badge/Nodemailer_(Gmail_SMTP)-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Gmail SMTP" />
+  <img src="https://img.shields.io/badge/Midtrans_Snap_Sandbox-002855?style=flat-square&logo=mastercard&logoColor=white" alt="Midtrans Snap Sandbox" />
+</p>
+
+### Testing, Tooling & Deployment
+<p>
+  <img src="https://img.shields.io/badge/Jest_30-C21325?style=flat-square&logo=jest&logoColor=white" alt="Jest 30" />
+  <img src="https://img.shields.io/badge/Supertest-1A1A1A?style=flat-square&logo=testinglibrary&logoColor=white" alt="Supertest" />
+  <img src="https://img.shields.io/badge/pnpm_Workspace-F69220?style=flat-square&logo=pnpm&logoColor=white" alt="pnpm" />
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white" alt="Vercel" />
+  <img src="https://img.shields.io/badge/Microsoft_Azure-0078D4?style=flat-square&logo=microsoftazure&logoColor=white" alt="Microsoft Azure" />
+</p>
+
+| Layer | Teknologi | Peran dalam Proyek |
 | --- | --- | --- |
-| Frontend | React 19, TypeScript, Vite 7, Tailwind CSS v4, React Router, TanStack Query, Zustand, Motion | SPA cepat dengan code-splitting rute (`React.lazy`), server-state caching otomatis (TanStack Query), dan state lokal ringan (Zustand). |
-| Backend | NestJS 11 (*Modular Monolith*), TypeScript, Prisma ORM 6, `class-validator`, `@nestjs/throttler` | Struktur domain modular yang rapi (14 modul bisnis) dalam satu backend tanpa kompleksitas operasional microservices untuk proyek individu. |
-| Database | PostgreSQL (Supabase Cloud atau Docker PG 16 lokal) | Database relasional ACID untuk integritas transaksi stok, reservasi, pembayaran, dan 19 tabel berelasi dengan skema terkelola Prisma Migrate. |
-| Auth & Security | JWT Access Token (in-memory) + HttpOnly Refresh Cookie (`SameSite=None; Secure` di prod), Argon2, CORS, Origin check | Access token di memory terlindung dari pencurian XSS `localStorage`; refresh token di cookie `HttpOnly` mendukung silent refresh, rotasi token, dan deteksi reuse. |
-| Cart & Wishlist | Local Storage per-user (`vestyle:customer:<userId>:*`) + revalidasi backend sebelum checkout | Interaksi tambah/ubah keranjang terasa instan tanpa beban query DB berlebih, namun harga & stok selalu diverifikasi ulang di server saat checkout (anti manipulasi client). |
-| Payment | Midtrans Snap Sandbox (QRIS, E-Wallet, Virtual Account) + Webhook Signature Verification | Simulasi pembayaran realistis menggunakan payment gateway standar Indonesia dengan verifikasi SHA-512 signature tanpa memotong dana nyata. |
-| File Upload | Multer `memoryStorage` + validasi magic bytes & ukuran maks. 5 MB (`apps/backend/uploads/`) | Penyimpanan berkas lokal dengan fallback otomatis ke katalog statis saat deploy monorepo. |
-| Email | Nodemailer + Gmail SMTP (Google App Password) | Pengiriman email nyata langsung masuk ke inbox Gmail saat demo registrasi, forgot password, dan transaksi. |
-| Testing | Jest, Supertest, `@nestjs/testing` (**82%+ backend code coverage**) | 10 unit test suite + 6 E2E HTTP test suite melampaui standar minimal 70%. |
+| Frontend | React 19, TypeScript, Vite 7, Tailwind CSS v4, React Router 7, TanStack Query, Zustand, Motion | SPA dengan code-splitting (`React.lazy`), server-state caching, state keranjang/wishlist per akun, serta animasi transisi dan *fly-to-bag*. |
+| AI Image Tooling | `@imgly/background-removal` | Pemotong latar otomatis berbasis browser pada studio tambah/edit produk & outfit Admin. |
+| Backend | NestJS 11 (*Modular Monolith*), Prisma ORM 6, `class-validator`, `@nestjs/throttler` | 14 modul bisnis REST API (`/api/v1`), validasi DTO ketat, dan rate limiting global. |
+| Database | PostgreSQL (Supabase Cloud / Docker PG 16) | Penyimpanan relasional ACID dengan 19 tabel terkelola Prisma Migrate. |
+| Security & Auth | JWT Access Token (in-memory), `HttpOnly` Refresh Cookie, Argon2, CORS | Proteksi dari XSS pada `localStorage`, rotasi refresh token, deteksi reuse token, dan RBAC `CUSTOMER`/`ADMIN`. |
+| Payment | Midtrans Snap Sandbox | Pembayaran simulasi QRIS, E-Wallet, dan Virtual Account dengan verifikasi SHA-512 webhook signature. |
+| File Upload | Multer `memoryStorage` + validasi magic bytes (`apps/backend/uploads/`) | Upload multi-gambar produk & cover outfit (JPG/PNG/WebP maks. 5 MB) yang disimpan di server lokal. |
+| Email | Nodemailer + Gmail SMTP | Pengiriman 8 jenis email transaksional dan ringkasan mingguan secara *fault-tolerant*. |
+| Testing | Jest, Supertest, `@nestjs/testing` | Pengujian unit dan E2E HTTP nyata dengan cakupan kode backend di atas 82%. |
 
 ---
 
-## 3. Ringkasan Skema Basis Data (19 Tabel Relasional)
+## Tentang Proyek & Identitas
 
-Skema lengkap didefinisikan di [`apps/backend/prisma/schema.prisma`](./apps/backend/prisma/schema.prisma) dan dijelaskan detail di [`docs/DATABASE.md`](./docs/DATABASE.md):
+- **Nama:** Mahendra Agung Darmawan (`5025241032`)
+- **Mata Kuliah:** Pemrograman Framework (Final Project `[X02]` - Kategori **Advanced Project: E-commerce Dashboard**)
+- **Dosen Pengampu:** Moch. Nafkhan Alzamzami, S.T., M.T.
+- **Institusi:** Departemen Informatika, FTEIC, Institut Teknologi Sepuluh Nopember (ITS), Surabaya (2026)
+
+---
+
+## Pemenuhan Persyaratan Tugas (`[X02] Final Project`)
+
+### 1. Persyaratan Umum (Common Requirements)
+
+| Persyaratan | Implementasi di VESTYLE |
+| --- | --- |
+| **User Registration** | Registrasi akun pelanggan dengan validasi format email, kekuatan password, dan field wajib; password di-hash menggunakan **Argon2** (tidak pernah disimpan plain text). |
+| **User Login with JWT** | Autentikasi berbasis **JWT Access Token** (disimpan di memory, berumur pendek) + **Refresh Token** (`HttpOnly` cookie, rotasi token, deteksi reuse) untuk sesi diperpanjang. |
+| **Authorization & RBAC** | Role-Based Access Control (`CUSTOMER` dan `ADMIN`) menggunakan NestJS Guard (`JwtAuthGuard`, `RolesGuard`) dengan kode status `401 Unauthorized` dan `403 Forbidden`. |
+| **Security Best Practices** | Validasi dan sanitasi input global (`class-validator` + `ValidationPipe`), konfigurasi CORS & Origin check, rate limiting (`@nestjs/throttler`), dan query parameterized via Prisma ORM. |
+| **File Upload** | Upload multi-gambar produk dan cover outfit (validasi magic bytes JPG/PNG/WebP, maks. 5 MB) ke penyimpanan lokal server (`apps/backend/uploads/`) dan terhubung ke tabel `product_images` / `outfits`. |
+| **Search, Filter & Pagination** | Pencarian produk berdasarkan nama/deskripsi, filter kategori/subkategori/gender/rentang harga/ketersediaan, pengurutan (terbaru, harga, nama, popularitas), serta paginasi di katalog & riwayat pesanan. |
+| **Backend E2E Testing & Coverage** | **Jest + Supertest + `@nestjs/testing`** dengan siklus `beforeAll`, `beforeEach`, `afterAll`, mencakup **16/16 suite (56/56 test lulus)** dan melampaui syarat minimal 70%. |
+
+### 2. Spesifikasi Advanced Project: E-commerce Dashboard (10 User Stories)
+
+| # | User Story | Implementasi Utama |
+| --- | --- | --- |
+| 1 | **Manage Products (CREATE)** | Admin membuat produk (nama, deskripsi, harga, kategori/subkategori, varian ukuran/warna, stok), SKU otomatis, upload multi-gambar, dan pemotong latar AI. |
+| 2 | **Browse & Search Products (READ)** | Katalog responsif dengan paginasi 12 item/halaman, pencarian real-time, filter gender/harga/stok, pengurutan, serta etalase khusus (`Tops`/`Bottoms` 3D Rail, `Shoes` Wall, `Accessories` Alcoves). |
+| 3 | **Shopping Cart (CREATE)** | Tambah item/varian atau seluruh look (*Try the Look*) ke keranjang, ubah jumlah, hapus item, pilih checkbox per item, dan revalidasi harga & stok live dari server sebelum checkout. |
+| 4 | **Place Orders (CREATE)** | Checkout dengan alamat pengiriman tersimpan/baru, ongkir flat dari `StoreSetting`, nomor pesanan unik, pembayaran **Midtrans Snap Sandbox** (QRIS, E-Wallet, VA), reservasi stok 60 menit, dan alur status lengkap (`UNPAID`, `PAID`, `PROCESSING`, `SHIPPED`, `DELIVERED`, `CANCELLED`, `EXPIRED`). |
+| 5 | **Manage Orders (UPDATE)** | Admin melihat seluruh pesanan, memeriksa snapshot alamat & item, memperbarui status pengiriman (`PAID -> PROCESSING -> SHIPPED -> DELIVERED`), serta menyetujui/menolak pengajuan refund secara idempotent. |
+| 6 | **Order History (READ)** | Pelanggan melihat riwayat pesanan dengan paginasi, detail status & countdown pembayaran, filter status, serta menulis ulasan terverifikasi pada pesanan `DELIVERED`. |
+| 7 | **Sales Dashboard (READ)** | Ringkasan KPI live, total pendapatan & jumlah pesanan (`Daily` / `Weekly` / `Monthly`), grafik tren penjualan, produk terlaris, peringatan stok rendah (`< 10` unit), dan rincian status pesanan. |
+| 8 | **Manage Inventory (UPDATE)** | Pembaruan `stockOnHand` manual, pelacakan `stockReserved` & `availableStock`, audit trail `InventoryMovement`, dan peringatan stok rendah otomatis (`< 10` unit). |
+| 9 | **Edit & Delete Content (UPDATE & DELETE)** | Admin dapat mengubah atau mengarsipkan/menghapus produk, outfit, dan memoderasi ulasan; pelanggan dapat membatalkan pesanan sebelum `PROCESSING` serta mengelola alamat/ulasan milik sendiri. |
+| 10 | **Email Notifications (Email)** | 8 email *fault-tolerant* via Nodemailer + Gmail SMTP: Welcome, Reset Password (token 5 menit), Konfirmasi Pesanan, Update Status Pesanan, Update Refund, Notifikasi Pesanan Baru Admin, Peringatan Stok Rendah Admin (`< 10` unit), dan Ringkasan Penjualan Mingguan Admin. |
+
+---
+
+## Fitur Unggulan Tambahan
+
+- **Interactive Homepage:** Hero banner interaktif dengan mode **Light / Dark Studio** (klik langsung pada banner), strip *Popular Outfits*, banner *New Collection* tanpa jeda, dan animasi pembuka SVG 60fps (`OpeningCurtain`).
+- **Category Showcases:** **3D Chrome Hanging Rail** untuk `Tops` dan `Bottoms`, **VESTYLE Footwear Wall** untuk `Shoes`, serta **VESTYLE Atelier Alcoves** untuk `Accessories`, lengkap dengan pop-up inspeksi detail.
+- **Try the Look (`/outfits`):** Panggung model 3D dengan mode **Full Screen Spotlight** (latar blur, zoom & pan HD), filter `All` / `Men` / `Women`, pemilihan varian per item, dan tambah seluruh look sekaligus ke keranjang.
+- **Data Katalog Live:** **95 produk aktif** (23 *Tops*, 23 *Bottoms*, 13 *Shoes*, 36 *Accessories*, seluruh harga di bawah Rp 1.000.000 agar kompatibel dengan QRIS Sandbox) dan **17 koleksi Try the Look** pada database produksi (`seed.ts` menyertakan 89 produk HD & 16 outfit awal).
+
+---
+
+## Hasil Pengujian Backend (Jest + Supertest)
+
+Pengujian dijalankan terhadap 6 suite E2E HTTP nyata (`app`, `auth`, `products`, `addresses`, `orders-payments-refunds`, `dashboard-reviews-outfits`) dan 10 suite unit test (total **16 dari 16 suite lulus, 56 dari 56 test lulus**):
+
+| Metrik Code Coverage | Hasil Aktual | Syarat Minimal | Status |
+| --- | :---: | :---: | :---: |
+| Statements | **82.87%** | 70.00% | Lulus |
+| Functions | **88.79%** | 70.00% | Lulus |
+| Lines | **82.55%** | 70.00% | Lulus |
+| Branches | **55.09%** | Tidak dibatasi | Tercatat |
+
+---
+
+## Skema Basis Data (19 Tabel Relasional)
+
+Didefinisikan di [`apps/backend/prisma/schema.prisma`](./apps/backend/prisma/schema.prisma):
 - **Autentikasi & Akun:** `users`, `refresh_tokens`, `password_reset_tokens`, `customer_addresses`
 - **Katalog & Media:** `categories`, `subcategories`, `products`, `product_variants`, `product_images`
 - **Outfits (*Try the Look*):** `outfits`, `outfit_products`
-- **Transaksi, Pembayaran & Refund:** `orders`, `order_items`, `payments`, `refunds`
-- **Inventaris & Audit Stok:** `inventory_movements`
+- **Transaksi & Pembayaran:** `orders`, `order_items`, `payments`, `refunds`
+- **Inventaris & Audit:** `inventory_movements`
 - **Ulasan & Pengaturan Toko:** `reviews`, `review_replies`, `store_settings`
 
 ---
 
-## 4. Struktur Proyek
+## Struktur Proyek
 
 ```text
 Vestyle/
 ├── apps/
 │   ├── frontend/
-│   │   ├── public/              # Brand logo, favicon, 106+ catalog WebP HD
+│   │   ├── public/              # Logo, favicon, katalog WebP HD
 │   │   ├── src/
-│   │   │   ├── components/
-│   │   │   ├── features/
-│   │   │   ├── layouts/
-│   │   │   ├── pages/           # Storefront + pages/admin/ + pages/auth/
-│   │   │   ├── routes/
-│   │   │   ├── services/
-│   │   │   ├── stores/
+│   │   │   ├── components/      # Shared UI (OpeningCurtain, BoutiqueImage, Toast, Loader)
+│   │   │   ├── features/        # Fitur per domain (products, outfits, admin, dll.)
+│   │   │   ├── layouts/         # StorefrontLayout, AdminLayout, AuthLayout
+│   │   │   ├── pages/           # Storefront, auth/, dan admin/
+│   │   │   ├── routes/          # AppRouter & route guards
+│   │   │   ├── services/        # API client & service layer
+│   │   │   ├── stores/          # Zustand stores (auth, cart, wishlist, motion, toast)
 │   │   │   ├── types/
 │   │   │   └── utils/
 │   │   ├── .env.example
-│   │   ├── vercel.json          # SPA rewrite untuk deploy Vercel
+│   │   ├── vercel.json
 │   │   └── vite.config.ts
 │   └── backend/
 │       ├── prisma/
 │       │   ├── migrations/
-│       │   ├── schema.prisma    # 19 tabel + relasi & constraints
-│       │   └── seed.ts          # Seed Admin, Kategori, 89 Produk, 16 Outfit, StoreSetting
+│       │   ├── schema.prisma    # 19 tabel + enum & index
+│       │   └── seed.ts          # Seed admin, kategori, produk & outfit
 │       ├── src/
-│       │   ├── common/          # Guards, decorators, global filter & response interceptor
-│       │   ├── config/          # Environment validation
+│       │   ├── common/          # Guards, decorators, filters, interceptors
+│       │   ├── config/          # Validasi environment
 │       │   ├── database/        # PrismaService
-│       │   └── modules/         # 14 domain modules (auth, products, inventory, orders, payments, refunds, outfits, dashboard, email, uploads, dll.)
-│       ├── test/                # 6 Real HTTP E2E suites (Supertest)
-│       ├── uploads/             # Local product & outfit image storage (gitignored)
+│       │   └── modules/         # 14 modul (addresses, auth, dashboard, email, health, inventory, orders, outfits, payments, products, refunds, reviews, uploads, users)
+│       ├── test/                # 6 HTTP E2E test suites (Supertest)
+│       ├── uploads/             # Penyimpanan lokal file upload (gitignored)
 │       └── .env.example
 ├── docker/
-├── docs/                        # PRD, User Stories, Architecture, Database, API Spec, Testing, UI Specs
+├── docs/
+│   ├── laporan-vestyle.pdf             # Laporan akhir (PDF)
+│   ├── laporan-vestyle.typ             # Sumber laporan (Typst)
+│   ├── VESTYLE-System-Design.figcraft  # Desain sistem & diagram alur (FigCraft)
+│   └── report-assets/                  # Tangkapan layar & ekspor diagram
 ├── docker-compose.yml
 ├── package.json
 └── pnpm-workspace.yaml
@@ -111,7 +197,7 @@ Vestyle/
 
 ---
 
-## 5. Cara Instalasi & Menjalankan Lokal
+## Cara Instalasi & Menjalankan Lokal
 
 ### Prasyarat
 - **Node.js** `>= 20` & **pnpm** `>= 10`
@@ -119,14 +205,14 @@ Vestyle/
 
 ### Langkah Menjalankan
 ```bash
-# 1. Install seluruh dependencies monorepo
+# 1. Install dependencies monorepo
 pnpm install
 
-# 2. Salin template env jika belum ada
+# 2. Salin template environment
 cp apps/backend/.env.example apps/backend/.env
 cp apps/frontend/.env.example apps/frontend/.env
 
-# 3. Generate Prisma Client, jalankan migrasi, dan isi seed 89 produk + 16 outfit
+# 3. Generate Prisma Client, jalankan migrasi, dan isi seed awal
 pnpm db:generate
 pnpm --filter @vestyle/backend exec prisma migrate deploy
 pnpm db:seed
@@ -138,9 +224,7 @@ pnpm dev:backend
 pnpm dev:frontend
 ```
 
----
-
-## 6. Perintah Pengujian & Validasi
+### Perintah Pengujian & Validasi
 
 | Perintah | Fungsi |
 | --- | --- |
@@ -149,15 +233,14 @@ pnpm dev:frontend
 | `pnpm build` | Build production frontend (`vite build`) & backend (`nest build`) |
 | `pnpm test:backend` | Menjalankan 10 unit test suite backend |
 | `pnpm test:backend:e2e` | Menjalankan 6 E2E HTTP test suite backend (Supertest) |
-| `pnpm test:backend:cov` | Menjalankan seluruh 16 suite test + laporan code coverage (`82%+`) |
+| `pnpm test:backend:cov` | Menjalankan 16 suite test + laporan code coverage (`82.87%` statements) |
 
 ---
 
-## 7. Dokumentasi Teknis Lengkap
+## Dokumentasi di Repository
 
-Seluruh dokumen spesifikasi tersedia di folder [`docs/`](./docs/):
-- [`PRD.md`](./docs/PRD.md), [`USER_STORIES.md`](./docs/USER_STORIES.md)
-- [`ARCHITECTURE.md`](./docs/ARCHITECTURE.md), [`TECH-STACK.md`](./docs/TECH-STACK.md)
-- [`DATABASE.md`](./docs/DATABASE.md), [`API_SPESIFICATION.md`](./docs/API_SPESIFICATION.md)
-- [`IMPLEMENTATION_PLAN.md`](./docs/IMPLEMENTATION_PLAN.md), [`TESTING.md`](./docs/TESTING.md)
-- [`design-user.md`](./docs/design-user.md), [`design-admin.md`](./docs/design-admin.md)
+- **Laporan Akhir:** [`docs/laporan-vestyle.pdf`](./docs/laporan-vestyle.pdf) (sumber Typst: [`docs/laporan-vestyle.typ`](./docs/laporan-vestyle.typ))
+- **Desain Sistem & Diagram Alur (FigCraft):** [`docs/VESTYLE-System-Design.figcraft`](./docs/VESTYLE-System-Design.figcraft)
+- **Skema Database (Prisma):** [`apps/backend/prisma/schema.prisma`](./apps/backend/prisma/schema.prisma)
+- **Live Website (Vercel):** [https://vestyle.vercel.app](https://vestyle.vercel.app)
+- **Backend Health Check (Azure):** [https://vestyle-api-mahen-ewgvh9bcbbe6b6dx.eastasia-01.azurewebsites.net/api/v1/health](https://vestyle-api-mahen-ewgvh9bcbbe6b6dx.eastasia-01.azurewebsites.net/api/v1/health)

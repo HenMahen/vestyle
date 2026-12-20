@@ -48,3 +48,8 @@ Tugas Akhir Framework Programming.pdf
 # Internal docs & audits (keep local only, do not push; README.md stays tracked)
 docs/*.md
 anti-slop/
+
+# Promo video and video-creation workspace (keep local only, do not push)
+promo-video/
+.vct/
+vestyle-promo-16x9-hd.mp4
