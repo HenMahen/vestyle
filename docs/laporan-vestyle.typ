@@ -608,9 +608,9 @@ Data *cart* (keranjang) dan *wishlist* sengaja tidak disimpan sebagai tabel data
 == Hasil Pengujian Otomatis Backend dan Cakupan Kode (*Coverage*)
 Sesuai persyaratan tugas akhir Pemrograman Framework, pengujian otomatis sisi server dilakukan menggunakan *Jest*, *Supertest* (alat simulasi permintaan HTTP nyata ke server), dan `@nestjs/testing` dengan target *code coverage* (persentase baris kode yang ikut teruji) minimal 70%.
 
-Pada pengujian ulang tanggal 20 Desember 2026 melalui perintah `pnpm --filter @vestyle/backend run test:cov`, seluruh rangkaian uji lulus tanpa kesalahan:
+Pada pengujian ulang tanggal 20 Desember 2026 pukul 20.55 WIB melalui perintah `pnpm --filter @vestyle/backend run test:cov` (waktu eksekusi `32,604` detik), seluruh rangkaian uji lulus tanpa kesalahan:
 - *Unit Test* (uji fungsi terpisah): 10 *test suite* lulus.
-- *E2E Test* (uji *End-to-End*, yaitu simulasi alur permintaan HTTP penuh dari awal sampai akhir): 6 *test suite* lulus (`app`, `auth`, `addresses`, `products`, `orders-payments-refunds`, dan `dashboard-reviews-outfits`).
+- *E2E Test* (uji *End-to-End*, yaitu simulasi alur permintaan HTTP penuh dari awal sampai akhir): 6 *test suite* lulus (`app`, `auth`, `addresses`, `products`, `orders-payments-refunds`, dan `dashboard-reviews-outfits`; pada eksekusi terpisah `test:e2e` tercatat `18/18` pengujian lulus dalam `70,4` detik).
 - *Total*: *16 dari 16 suite lulus (56 dari 56 test lulus)*.
 
 #figure(
@@ -623,7 +623,17 @@ Pada pengujian ulang tanggal 20 Desember 2026 melalui perintah `pnpm --filter @v
     [Lines (Baris Kode)], [82,55%], [70,00%], [Lulus],
     [Branches (Percabangan Logika)], [55,09%], [Tidak dibatasi], [Tercatat],
   ),
-  caption: [Ringkasan hasil code coverage backend VESTYLE (Jest, 20 Desember 2026)],
+  caption: [Ringkasan hasil code coverage backend VESTYLE (Jest, 20 Desember 2026 pukul 20.55 WIB)],
+)
+
+#figure(
+  image("report-assets/10-backend-coverage-test.png", width: 88%),
+  caption: [Bukti output terminal code coverage backend Jest (`test:cov`, 16/16 suite, 56/56 test lulus)],
+)
+
+#figure(
+  image("report-assets/09-backend-e2e-test.png", width: 92%),
+  caption: [Bukti output terminal pengujian End-to-End (E2E) backend menggunakan Jest dan Supertest (6/6 suite, 18/18 test lulus)],
 )
 
 Selain pengujian backend, pemeriksaan kode sisi *frontend* dan *backend* menggunakan `eslint` (pemeriksa kerapian kode), `tsc` (pemeriksa tipe data TypeScript), `vite build`, dan `nest build` juga seluruhnya lulus tanpa *error*.
