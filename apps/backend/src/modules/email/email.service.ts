@@ -89,9 +89,14 @@ export class EmailService {
   private readonly isDevMode: boolean;
 
   constructor(private readonly configService: ConfigService) {
-    const host = this.configService.get<string>('SMTP_HOST')?.trim();
-    const port = Number(this.configService.get<string>('SMTP_PORT') || 2525);
     const user = this.configService.get<string>('SMTP_USER')?.trim();
+    const configuredHost = this.configService.get<string>('SMTP_HOST')?.trim();
+    const host =
+      configuredHost ||
+      (user && user.toLowerCase().endsWith('@gmail.com')
+        ? 'smtp.gmail.com'
+        : undefined);
+    const port = Number(this.configService.get<string>('SMTP_PORT') || 2525);
     const rawPass = this.configService.get<string>('SMTP_PASSWORD');
     const pass = rawPass ? rawPass.replace(/\s+/g, '') : '';
     const nodeEnv = this.configService.get<string>('NODE_ENV');
