@@ -5,5 +5,6 @@ Mata Kuliah         : Pemrograman Framework (Final Project [X02])
 
 Link Website Live   : https://vestyle.vercel.app
 Link Video Demo     : https://youtu.be/p1xm-6PNvlk
+Link Demo (Drive)   : https://drive.google.com/file/d/18e8HW2FqXBigZdntc_R-vPbQjIULbLVg/view?usp=drivesdk
 Link Preview Web    : https://youtu.be/yJoS2JZ5DXo
 Link GitHub         : https://github.com/HenMahen/vestyle

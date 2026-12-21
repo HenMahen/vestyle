@@ -146,6 +146,7 @@
   table.header([*Tautan*], [*Alamat URL*]),
   [Website Live], [#link("https://vestyle.vercel.app")[`https://vestyle.vercel.app`]],
   [Video Demo Presentasi], [#link("https://youtu.be/p1xm-6PNvlk")[`https://youtu.be/p1xm-6PNvlk`]],
+  [Video Demo (Alternatif Drive)], [#link("https://drive.google.com/file/d/18e8HW2FqXBigZdntc_R-vPbQjIULbLVg/view?usp=drivesdk")[`https://drive.google.com/file/d/18e8HW2FqXBigZdntc_R-vPbQjIULbLVg/view?usp=drivesdk`]],
   [Video Preview Web], [#link("https://youtu.be/yJoS2JZ5DXo")[`https://youtu.be/yJoS2JZ5DXo`]],
   [Repositori GitHub], [#link("https://github.com/HenMahen/vestyle")[`https://github.com/HenMahen/vestyle`]],
 )
