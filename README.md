@@ -10,7 +10,7 @@ Single-vendor fashion e-commerce web application built with React, NestJS, Prism
   <a href="https://vestyle.vercel.app">
     <img src="https://img.shields.io/badge/Live_Website-vestyle.vercel.app-111111?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Website" />
   </a>
-  <a href="https://youtu.be/p1xm-6PNvlk">
+  <a href="https://youtu.be/KRai1m4uXvI">
     <img src="https://img.shields.io/badge/Video_Demo-YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="Video Demo" />
   </a>
   <a href="https://drive.google.com/file/d/18e8HW2FqXBigZdntc_R-vPbQjIULbLVg/view?usp=drivesdk">
@@ -30,7 +30,7 @@ Single-vendor fashion e-commerce web application built with React, NestJS, Prism
 | Tautan Penting | URL |
 | --- | --- |
 | Website Live | [https://vestyle.vercel.app](https://vestyle.vercel.app) |
-| Video Demo Presentasi | [https://youtu.be/p1xm-6PNvlk](https://youtu.be/p1xm-6PNvlk) |
+| Video Demo Presentasi | [https://youtu.be/KRai1m4uXvI](https://youtu.be/KRai1m4uXvI) |
 | Video Demo (Alternatif Google Drive) | [https://drive.google.com/file/d/18e8HW2FqXBigZdntc_R-vPbQjIULbLVg/view?usp=drivesdk](https://drive.google.com/file/d/18e8HW2FqXBigZdntc_R-vPbQjIULbLVg/view?usp=drivesdk) |
 | Video Preview Web (Showreel) | [https://youtu.be/yJoS2JZ5DXo](https://youtu.be/yJoS2JZ5DXo) |
 | Laporan Akhir (PDF) | [laporan Projek Vestyle - Mahendra Agung.pdf](./laporan%20Projek%20Vestyle%20-%20Mahendra%20Agung.pdf) |
@@ -262,7 +262,7 @@ pnpm dev:frontend
 - **Desain Sistem & Diagram Alur (FigCraft):** [`docs/VESTYLE-System-Design.figcraft`](./docs/VESTYLE-System-Design.figcraft)
 - **Skema Database (Prisma):** [`apps/backend/prisma/schema.prisma`](./apps/backend/prisma/schema.prisma)
 - **Live Website (Vercel):** [https://vestyle.vercel.app](https://vestyle.vercel.app)
-- **Video Demo Presentasi (YouTube):** [https://youtu.be/p1xm-6PNvlk](https://youtu.be/p1xm-6PNvlk)
+- **Video Demo Presentasi (YouTube):** [https://youtu.be/KRai1m4uXvI](https://youtu.be/KRai1m4uXvI)
 - **Video Demo Presentasi (Alternatif Google Drive):** [https://drive.google.com/file/d/18e8HW2FqXBigZdntc_R-vPbQjIULbLVg/view?usp=drivesdk](https://drive.google.com/file/d/18e8HW2FqXBigZdntc_R-vPbQjIULbLVg/view?usp=drivesdk)
 - **Video Preview Web (YouTube):** [https://youtu.be/yJoS2JZ5DXo](https://youtu.be/yJoS2JZ5DXo)
 - **Backend Health Check (Azure):** [https://vestyle-api-mahen-ewgvh9bcbbe6b6dx.eastasia-01.azurewebsites.net/api/v1/health](https://vestyle-api-mahen-ewgvh9bcbbe6b6dx.eastasia-01.azurewebsites.net/api/v1/health)
