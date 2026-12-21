@@ -16,8 +16,8 @@ Single-vendor fashion e-commerce web application built with React, NestJS, Prism
   <a href="https://youtu.be/yJoS2JZ5DXo">
     <img src="https://img.shields.io/badge/Preview_Web-YouTube_60fps-9A5B37?style=for-the-badge&logo=youtube&logoColor=white" alt="Preview Web" />
   </a>
-  <a href="./laporan-vestyle.pdf">
-    <img src="https://img.shields.io/badge/Laporan_PDF-laporan--vestyle.pdf-2A2825?style=for-the-badge" alt="Laporan PDF" />
+  <a href="./laporan%20Projek%20Vestyle%20-%20Mahendra%20Agung.pdf">
+    <img src="https://img.shields.io/badge/Laporan_PDF-laporan_Projek_Vestyle-2A2825?style=for-the-badge" alt="Laporan PDF" />
   </a>
   <a href="https://vestyle-api-mahen-ewgvh9bcbbe6b6dx.eastasia-01.azurewebsites.net/api/v1/health">
     <img src="https://img.shields.io/badge/API_Health-Online-0078D4?style=for-the-badge&logo=microsoftazure&logoColor=white" alt="API Health" />
@@ -29,7 +29,7 @@ Single-vendor fashion e-commerce web application built with React, NestJS, Prism
 | Website Live | [https://vestyle.vercel.app](https://vestyle.vercel.app) |
 | Video Demo Presentasi | [https://youtu.be/p1xm-6PNvlk](https://youtu.be/p1xm-6PNvlk) |
 | Video Preview Web (Showreel) | [https://youtu.be/yJoS2JZ5DXo](https://youtu.be/yJoS2JZ5DXo) |
-| Laporan Akhir (PDF) | [laporan-vestyle.pdf](./laporan-vestyle.pdf) |
+| Laporan Akhir (PDF) | [laporan Projek Vestyle - Mahendra Agung.pdf](./laporan%20Projek%20Vestyle%20-%20Mahendra%20Agung.pdf) |
 
 <a href="https://vestyle.vercel.app">
   <img src="./docs/report-assets/01-home.png" alt="VESTYLE Home Page Preview" width="100%" />
@@ -204,7 +204,7 @@ Vestyle/
 │   └── report-assets/                  # Tangkapan layar & ekspor diagram
 ├── docker-compose.yml
 ├── informasi-pengumpulan.txt           # Nama, NRP, dan seluruh tautan pengumpulan
-├── laporan-vestyle.pdf                 # Laporan akhir siap kumpul (PDF)
+├── laporan Projek Vestyle - Mahendra Agung.pdf  # Laporan akhir siap kumpul (PDF)
 ├── package.json
 ├── pnpm-workspace.yaml
 └── youtube.link                        # Tautan YouTube Unlisted video demo
@@ -254,7 +254,7 @@ pnpm dev:frontend
 
 ## Dokumentasi di Repository
 
-- **Laporan Akhir:** [`laporan-vestyle.pdf`](./laporan-vestyle.pdf) (sumber Typst: [`docs/laporan-vestyle.typ`](./docs/laporan-vestyle.typ))
+- **Laporan Akhir:** [`laporan Projek Vestyle - Mahendra Agung.pdf`](./laporan%20Projek%20Vestyle%20-%20Mahendra%20Agung.pdf) (sumber Typst: [`docs/laporan-vestyle.typ`](./docs/laporan-vestyle.typ))
 - **Desain Sistem & Diagram Alur (FigCraft):** [`docs/VESTYLE-System-Design.figcraft`](./docs/VESTYLE-System-Design.figcraft)
 - **Skema Database (Prisma):** [`apps/backend/prisma/schema.prisma`](./apps/backend/prisma/schema.prisma)
 - **Live Website (Vercel):** [https://vestyle.vercel.app](https://vestyle.vercel.app)
