@@ -126,7 +126,7 @@
 ]
 
 // ============================================================
-// DAFTAR ISI
+// TAUTAN PENTING & DAFTAR ISI
 // ============================================================
 
 #pagebreak()
@@ -136,8 +136,27 @@
 )
 #counter(page).update(1)
 
+#align(center)[
+  #text(size: 13pt, weight: "bold")[TAUTAN PENTING PROYEK]
+]
+#v(0.2cm)
+#table(
+  columns: (30%, 70%),
+  align: (left, left),
+  table.header([*Tautan*], [*Alamat URL*]),
+  [Website Live], [#link("https://vestyle.vercel.app")[`https://vestyle.vercel.app`]],
+  [Video Demo Presentasi], [#link("https://youtu.be/p1xm-6PNvlk")[`https://youtu.be/p1xm-6PNvlk`]],
+  [Video Preview Web], [#link("https://youtu.be/yJoS2JZ5DXo")[`https://youtu.be/yJoS2JZ5DXo`]],
+  [Repositori GitHub], [#link("https://github.com/HenMahen/vestyle")[`https://github.com/HenMahen/vestyle`]],
+)
+#v(0.8cm)
+
+#align(center)[
+  #text(size: 14pt, weight: "bold")[DAFTAR ISI]
+]
+#v(0.3cm)
 #outline(
-  title: align(center)[#text(size: 14pt, weight: "bold")[DAFTAR ISI]],
+  title: none,
   indent: 1.5em,
   depth: 2,
 )

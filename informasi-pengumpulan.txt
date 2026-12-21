@@ -1,0 +1,9 @@
+Nama                : Mahendra Agung Darmawan
+NRP                 : 5025241032
+Proyek              : VESTYLE - Fashion E-Commerce Platform
+Mata Kuliah         : Pemrograman Framework (Final Project [X02])
+
+Link Website Live   : https://vestyle.vercel.app
+Link Video Demo     : https://youtu.be/p1xm-6PNvlk
+Link Preview Web    : https://youtu.be/yJoS2JZ5DXo
+Link GitHub         : https://github.com/HenMahen/vestyle
